@@ -3,6 +3,7 @@ import Link from "next/link";
 import { products } from "@/content/products";
 import { dbConfigurada, dbRpc, dbSelect } from "@/lib/server/db";
 import { panelConfigurado, sesionValida } from "@/lib/server/panelAuth";
+import { Embudo } from "@/components/panel/Embudo";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Panel · Glasspot Lab", robots: { index: false, follow: false } };
@@ -20,7 +21,14 @@ const PASOS: { id: string; nombre: string }[] = [
   { id: "7_reserva", nombre: "Reservó" },
 ];
 
-type Embudo = { producto: string; paso: string; sesiones: number };
+const PASOS_DIRECTO: { id: string; nombre: string }[] = [
+  { id: "1_producto", nombre: "Vio el producto" },
+  { id: "d2_precio", nombre: "Vio el precio" },
+  { id: "d3_quiere_reservar", nombre: "Tocó «Reservar»" },
+  { id: "d4_reserva", nombre: "Reservó" },
+];
+
+type FilaEmbudo = { producto: string; paso: string; sesiones: number };
 type Campania = { campania: string; anuncio: string; visitas: number; resultados: number; reservas: number };
 type Diario = { dia: string; visitas: number; resultados: number; reservas: number };
 type Ia = { producto: string; escenario: string; ok: number; fallidas: number; intentos: number; segundos_prom: number | null };
@@ -67,7 +75,7 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
   let datos;
   try {
     const [embudo, campanias, diario, ia, respuestas, contactos] = await Promise.all([
-      dbRpc<Embudo>("panel_embudo", { desde }),
+      dbRpc<FilaEmbudo>("panel_embudo", { desde }),
       dbRpc<Campania>("panel_campanias", { desde }),
       dbRpc<Diario>("panel_diario", { desde }),
       dbRpc<Ia>("panel_ia", { desde }),
@@ -92,7 +100,7 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
   const reservas = contactos.filter((c) => c.tipo === "reserva").length;
   const novedades = contactos.filter((c) => c.tipo === "novedades").length;
   const costoUnit = Number(process.env.COSTO_IMAGEN_USD || 0);
-  const productosConDatos = products.filter((p) => p.activo && PASOS.some((s) => valor(p.slug, s.id) > 0));
+  const productosConDatos = products.filter((p) => p.activo && [...PASOS, ...PASOS_DIRECTO].some((s) => valor(p.slug, s.id) > 0));
 
   return (
     <div className="mx-auto max-w-5xl px-5 pb-16">
@@ -128,35 +136,30 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
 
       <Seccion titulo="Embudo por producto" nota="Personas únicas que llegaron a cada paso. El % es respecto del paso anterior.">
         {productosConDatos.length === 0 && <Vacio />}
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-6">
           {productosConDatos.map((p) => {
-            const base = valor(p.slug, "1_producto") || 1;
+            const vistos = valor(p.slug, "1_producto");
+            const resIa = valor(p.slug, "7_reserva");
+            const resDir = valor(p.slug, "d4_reserva");
             return (
-              <div key={p.slug} className="rounded-2xl border border-gris-1 bg-white p-4">
-                <h3 className="font-medium">{p.nombre}</h3>
-                <ol className="mt-3 space-y-2">
-                  {PASOS.map((s, i) => {
-                    const v = valor(p.slug, s.id);
-                    const prev = i > 0 ? valor(p.slug, PASOS[i - 1].id) : v;
-                    return (
-                      <li key={s.id} className="text-sm">
-                        <div className="flex justify-between gap-2">
-                          <span className="text-gris-4">{s.nombre}</span>
-                          <span className="tabular-nums">
-                            {v} <span className="text-gris-3">{i > 0 ? `· ${pct(v, prev)}` : ""}</span>
-                          </span>
-                        </div>
-                        <div className="mt-1 h-1.5 rounded-full bg-gris-1">
-                          <div className="h-1.5 rounded-full bg-tinta" style={{ width: `${Math.min(100, (v / base) * 100)}%` }} />
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ol>
-                <p className="mt-3 text-xs text-gris-3">
-                  Fueron directo al precio sin probar la IA: {valor(p.slug, "2b_precio_directo")} · Se anotaron a novedades:{" "}
-                  {valor(p.slug, "8_novedades")}
-                </p>
+              <div key={p.slug} className="rounded-2xl border border-gris-1 bg-white p-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-lg font-medium">{p.nombre}</h3>
+                  <p className="text-xs text-gris-3">
+                    {vistos} vieron el producto · {resIa + resDir} reservas · {valor(p.slug, "8_novedades")} a novedades
+                  </p>
+                </div>
+                <div className="mt-5 grid gap-8 md:grid-cols-2">
+                  <Embudo
+                    nombre="Con la experiencia IA"
+                    pasos={PASOS.map((s) => ({ nombre: s.nombre, valor: valor(p.slug, s.id) }))}
+                  />
+                  <Embudo
+                    nombre="Directo al precio"
+                    pasos={PASOS_DIRECTO.map((s) => ({ nombre: s.nombre, valor: valor(p.slug, s.id) }))}
+                    nota="Personas que tocaron «Ver precio» sin probar la IA (o entraron directo a la página de precio)."
+                  />
+                </div>
               </div>
             );
           })}

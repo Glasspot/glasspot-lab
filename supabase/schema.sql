@@ -77,10 +77,13 @@ language sql stable security definer set search_path = public as $$
         when nombre = 'experience_started' then '2_experiencia'
         when nombre = 'photo_submitted' then '3_foto'
         when nombre = 'image_generation_completed' then '4_resultado'
-        when nombre = 'price_viewed' then '5_precio'
-        when nombre in ('reserve_clicked', 'reservation_form_opened') then '6_quiere_reservar'
-        when nombre = 'reservation_submitted' then '7_reserva'
-        when nombre = 'price_direct_clicked' then '2b_precio_directo'
+        when nombre = 'price_viewed' then
+          case when props->>'path' = 'directo' then 'd2_precio' else '5_precio' end
+        when nombre in ('reserve_clicked', 'reservation_form_opened') then
+          case when props->>'path' = 'directo' then 'd3_quiere_reservar' else '6_quiere_reservar' end
+        when nombre = 'reservation_submitted' then
+          case when props->>'path' = 'directo' then 'd4_reserva' else '7_reserva' end
+        when nombre = 'price_direct_clicked' then 'd1_click_precio'
         when nombre = 'contact_submitted' then '8_novedades'
       end as paso
     from ev
