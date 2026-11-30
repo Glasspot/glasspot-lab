@@ -1,40 +1,44 @@
 /**
  * Registro de eventos del recorrido.
  *
- * Etapa 1: los eventos solo se muestran en la consola del navegador y se guardan
- * en memoria (window.__glasspotEvents) para poder revisarlos.
- * Etapa 3: esta misma función enviará los eventos al backend propio.
+ * Los eventos se acumulan unos segundos y se envían juntos a /api/eventos, que
+ * los guarda en la base de datos. Al salir de la página se envían con
+ * sendBeacon para no perder los últimos. También quedan en
+ * window.__glasspotEvents para revisarlos desde la consola.
  *
  * REGLA: nunca incluir email, teléfono ni otros datos personales en los eventos.
  */
 
-export type EventName =
-  | "page_view"
-  | "product_selected"
-  | "camera_opened"
-  | "photo_captured"
-  | "photo_submitted"
-  | "image_generation_started"
-  | "image_generation_completed"
-  | "image_generation_failed"
-  | "perception_question_answered"
-  | "contact_form_started"
-  | "contact_submitted"
-  | "subscription_consent_given"
-  | "usage_slide_viewed"
-  | "usage_in_my_space_requested"
-  | "usage_generation_completed"
-  | "usage_generation_failed"
-  | "price_viewed"
-  | "reserve_clicked"
-  | "reserve_declined"
-  | "waitlist_opened"
-  | "model3d_viewed"
-  | "experience_started"
-  | "price_direct_clicked"
-  | "reservation_form_opened"
-  | "reservation_submitted"
-  | "other_solutions_clicked";
+export const EVENT_NAMES = [
+  "page_view",
+  "product_selected",
+  "camera_opened",
+  "photo_captured",
+  "photo_submitted",
+  "image_generation_started",
+  "image_generation_completed",
+  "image_generation_failed",
+  "perception_question_answered",
+  "contact_form_started",
+  "contact_submitted",
+  "subscription_consent_given",
+  "usage_slide_viewed",
+  "usage_in_my_space_requested",
+  "usage_generation_completed",
+  "usage_generation_failed",
+  "price_viewed",
+  "reserve_clicked",
+  "reserve_declined",
+  "waitlist_opened",
+  "model3d_viewed",
+  "experience_started",
+  "price_direct_clicked",
+  "reservation_form_opened",
+  "reservation_submitted",
+  "other_solutions_clicked",
+] as const;
+
+export type EventName = (typeof EVENT_NAMES)[number];
 
 type EventProps = Record<string, string | number | boolean | undefined>;
 
@@ -130,6 +134,47 @@ export function track(name: EventName, props: EventProps = {}) {
   };
   window.__glasspotEvents = window.__glasspotEvents ?? [];
   window.__glasspotEvents.push(event);
-  // eslint-disable-next-line no-console
-  console.info(`[Glasspot Lab · evento] ${name}`, event);
+  if (process.env.NODE_ENV !== "production") {
+    // eslint-disable-next-line no-console
+    console.info(`[Glasspot Lab · evento] ${name}`, event);
+  }
+  cola.push(event);
+  instalarEnvioAlSalir();
+  if (cola.length >= 20) enviar();
+  else if (!temporizador) temporizador = setTimeout(enviar, 2500);
+}
+
+const ENDPOINT = "/api/eventos";
+let cola: TrackedEvent[] = [];
+let temporizador: ReturnType<typeof setTimeout> | null = null;
+let alSalirInstalado = false;
+
+function enviar(alSalir = false) {
+  if (temporizador) {
+    clearTimeout(temporizador);
+    temporizador = null;
+  }
+  if (!cola.length) return;
+  const lote = cola.splice(0, 50);
+  const body = JSON.stringify({ eventos: lote });
+  try {
+    if (alSalir && navigator.sendBeacon) {
+      navigator.sendBeacon(ENDPOINT, new Blob([body], { type: "application/json" }));
+    } else {
+      fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
+    }
+  } catch {
+    // la medición nunca debe romper la experiencia
+  }
+  if (cola.length) enviar(alSalir);
+}
+
+function instalarEnvioAlSalir() {
+  if (alSalirInstalado) return;
+  alSalirInstalado = true;
+  const salir = () => enviar(true);
+  window.addEventListener("pagehide", salir);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") salir();
+  });
 }

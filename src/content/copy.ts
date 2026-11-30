@@ -166,6 +166,7 @@ export const copy = {
       "Reserva gratuita. No garantiza disponibilidad ni fecha de entrega. Si lanzamos el producto, respetamos este precio a quienes se registraron.",
     errorFaltaContacto: "Dejanos tu correo o tu teléfono.",
     errorEmail: "Revisá el correo electrónico.",
+    errorGuardado: "No pudimos guardar tus datos. Revisá tu conexión y probá de nuevo.",
     errorTelefono: "Revisá el teléfono: código de área y número.",
     errorConsentimiento: "Para reservar, aceptá que te contactemos sobre este producto.",
     volver: "Volver",

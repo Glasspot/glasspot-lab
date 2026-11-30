@@ -4,7 +4,8 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { copy } from "@/content/copy";
 import type { Product } from "@/content/products";
-import { track } from "@/lib/analytics";
+import { getCampaign, getSessionId, track } from "@/lib/analytics";
+import { enviarContacto } from "@/lib/reservas";
 import { Button } from "@/components/Button";
 import type { ContinueMode } from "./ResultStep";
 
@@ -51,14 +52,27 @@ export function ContactStep({
     track("contact_form_started", { product: product.slug });
   }
 
-  function submit(e: React.FormEvent) {
+  const [enviando, setEnviando] = useState(false);
+
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
     const channel = detectChannel(value);
     if (!channel) return setError(copy.contacto.errorFormato);
     if (!consent) return setError(copy.contacto.errorConsentimiento);
     setError(null);
-    // Etapa 1: no se guarda ni se envía el dato. Solo se registra el evento,
-    // SIN el email o teléfono.
+    setEnviando(true);
+    const ok = await enviarContacto({
+      tipo: "novedades",
+      producto: product.slug,
+      sesion: getSessionId(),
+      origen: getCampaign(),
+      [channel === "email" ? "email" : "telefono"]: value.trim(),
+      consentimientoProducto: true,
+      versionConsentimiento: CONSENT_VERSION,
+    });
+    setEnviando(false);
+    if (!ok) return setError(copy.reserva.errorGuardado);
+    // El evento va SIN el email o teléfono.
     const extra = { mode: "novedades" };
     track("subscription_consent_given", { product: product.slug, channel, consent_version: CONSENT_VERSION, ...extra });
     track("contact_submitted", { product: product.slug, channel, ...extra });
@@ -118,7 +132,7 @@ export function ContactStep({
           </p>
         )}
 
-        <Button type="submit" className="tracking-wide">
+        <Button type="submit" className="tracking-wide" disabled={enviando}>
           {t.boton}
         </Button>
         <p className="text-xs text-gris-3 text-center">{t.aclaracion}</p>

@@ -1,0 +1,68 @@
+/**
+ * POST /api/contacto — guarda una reserva de precio o una suscripción a novedades.
+ * Es la única ruta que recibe datos personales, y solo los guarda en la base
+ * de datos (nunca en eventos ni registros del servidor).
+ */
+
+import { NextResponse } from "next/server";
+import { getProduct } from "@/content/products";
+import { contextoVisitante, dbConfigurada, dbInsert } from "@/lib/server/db";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
+
+const texto = (v: unknown, max: number) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
+const entero = (v: unknown) => (typeof v === "number" && Number.isInteger(v) ? v : null);
+
+export async function POST(req: Request) {
+  let d: Record<string, unknown>;
+  try {
+    d = await req.json();
+  } catch {
+    return NextResponse.json({ ok: false }, { status: 400 });
+  }
+
+  const tipo = d.tipo === "reserva" ? "reserva" : d.tipo === "novedades" ? "novedades" : null;
+  const producto = texto(d.producto, 40);
+  const sesion = texto(d.sesion, 64);
+  if (!tipo || !producto || !getProduct(producto) || !sesion) return NextResponse.json({ ok: false }, { status: 400 });
+
+  let email = texto(d.email, 160);
+  let telefono = texto(d.telefono, 40);
+  if (email && !EMAIL_RE.test(email)) email = null;
+  if (telefono && !/^\+?\d{8,15}$/.test(telefono.replace(/[\s\-().]/g, ""))) telefono = null;
+  if (!email && !telefono) return NextResponse.json({ ok: false, code: "contacto" }, { status: 400 });
+  if (d.consentimientoProducto !== true) return NextResponse.json({ ok: false, code: "consentimiento" }, { status: 400 });
+
+  if (!dbConfigurada()) {
+    console.error("[contacto] base de datos no configurada: el contacto NO se guardó");
+    return NextResponse.json({ ok: false, code: "no_configurado" }, { status: 503 });
+  }
+
+  const origen = (d.origen && typeof d.origen === "object" ? d.origen : {}) as Record<string, unknown>;
+  const { dispositivo, pais } = contextoVisitante(req);
+  const ok = await dbInsert("contactos", {
+    tipo,
+    sesion,
+    producto,
+    nombre: texto(d.nombre, 80),
+    email: email?.toLowerCase() ?? null,
+    telefono,
+    precio: entero(d.precio),
+    moneda: texto(d.moneda, 8),
+    variante_precio: entero(d.variantePrecio),
+    recorrido: texto(d.recorrido, 20),
+    uso_experiencia: typeof d.usoExperiencia === "boolean" ? d.usoExperiencia : null,
+    consentimiento_producto: true,
+    consentimiento_promociones: d.consentimientoPromociones === true,
+    version_consentimiento: texto(d.versionConsentimiento, 40),
+    ...Object.fromEntries(UTM.map((k) => [k, texto(origen[k], 100)])),
+    dispositivo,
+    pais,
+  });
+  if (!ok) return NextResponse.json({ ok: false, code: "db" }, { status: 502 });
+  return NextResponse.json({ ok: true });
+}

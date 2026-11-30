@@ -61,7 +61,7 @@ export function ReserveForm({
     if (!consProducto) return setError(t.errorConsentimiento);
     setError(null);
     setEnviando(true);
-    await registrarReserva(
+    const ok = await registrarReserva(
       armarRegistro({
         producto: product.slug,
         precio,
@@ -77,6 +77,7 @@ export function ReserveForm({
       }),
     );
     setEnviando(false);
+    if (!ok) return setError(t.errorGuardado);
     onDone();
   }
 

@@ -12,9 +12,10 @@
  */
 
 import { createHash } from "node:crypto";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { getProductSpec } from "@/content/productSpecs";
 import { isConfigured, visualize, VisualizerError } from "@/lib/server/visualizer";
+import { contextoVisitante, dbInsert } from "@/lib/server/db";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -94,6 +95,20 @@ export async function POST(req: Request) {
 
   const sesion = String(form.get("sesion") ?? ip);
   const safetyId = createHash("sha256").update(sesion).digest("hex").slice(0, 32);
+  const { dispositivo, pais } = contextoVisitante(req);
+  // Registro del uso de la IA en la base de datos (después de responder).
+  const registrarIa = (nombre: "ia_ok" | "ia_error", props: Record<string, unknown>) =>
+    after(() =>
+      dbInsert("eventos", {
+        sesion: sesion.slice(0, 64),
+        nombre,
+        producto: spec.slug,
+        props: { escenario: escenario ?? "principal", ...props },
+        dispositivo,
+        pais,
+        origen: "servidor",
+      }),
+    );
 
   try {
     const out = await visualize({
@@ -107,6 +122,7 @@ export async function POST(req: Request) {
       escenario,
     });
     if (!MODO_PRUEBA) registrarUso(ip);
+    registrarIa("ia_ok", { intentos: out.intentos, duracion_ms: out.duracionMs });
     return NextResponse.json({
       ok: true,
       imagen: `data:${out.mime};base64,${out.imageBase64}`,
@@ -121,9 +137,11 @@ export async function POST(req: Request) {
     if (e instanceof VisualizerError) {
       const status = e.code === "foto_no_apta" ? 422 : e.code === "calidad" ? 502 : 502;
       console.error("[visualizar]", e.code, e.message, e.detalle ?? "");
+      registrarIa("ia_error", { codigo: e.code });
       return error(status, e.code, e.message, MODO_PRUEBA ? { detalle: e.detalle, imagenRechazada: e.ultimaImagen ? `data:image/jpeg;base64,${e.ultimaImagen}` : undefined } : {});
     }
     console.error("[visualizar] error inesperado", e);
+    registrarIa("ia_error", { codigo: "interno" });
     return error(500, "interno", "Ocurrió un error inesperado.");
   }
 }

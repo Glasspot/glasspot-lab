@@ -6,8 +6,8 @@ import { getCampaign, getSessionId, track } from "@/lib/analytics";
  * NO es una venta: es un registro calificado (vio el precio, manifestó interés
  * en comprar a ese precio y dejó un contacto válido).
  *
- * Etapa 3: `registrarReserva` enviará este objeto a la base de datos.
- * Hoy solo registra el evento, SIN datos personales.
+ * `registrarReserva` envía el registro a /api/contacto, que lo guarda en la base
+ * de datos. El evento de analítica se registra aparte y SIN datos personales.
  */
 export type ReservaRegistro = {
   producto: string;
@@ -41,8 +41,27 @@ export function armarRegistro(
   };
 }
 
-export async function registrarReserva(r: ReservaRegistro): Promise<void> {
-  // Etapa 1: el contacto no se guarda ni se envía. Solo el evento, sin datos personales.
+/** Envía un contacto a /api/contacto. Devuelve true si quedó guardado. */
+export async function enviarContacto(datos: Record<string, unknown>): Promise<boolean> {
+  for (let intento = 0; intento < 2; intento++) {
+    try {
+      const res = await fetch("/api/contacto", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(datos),
+      });
+      if (res.ok) return true;
+      if (res.status < 500) return false;
+    } catch {
+      // reintenta una vez
+    }
+  }
+  return false;
+}
+
+export async function registrarReserva(r: ReservaRegistro): Promise<boolean> {
+  const guardada = await enviarContacto({ tipo: "reserva", ...r });
+  if (!guardada) return false;
   track("reservation_submitted", {
     product: r.producto,
     price: r.precio,
@@ -55,4 +74,5 @@ export async function registrarReserva(r: ReservaRegistro): Promise<void> {
     promo_consent: r.consentimientoPromociones,
     consent_version: r.versionConsentimiento,
   });
+  return true;
 }
