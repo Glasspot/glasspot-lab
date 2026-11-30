@@ -98,6 +98,15 @@ export const copy = {
     salir: "Salir",
   },
 
+  compartir: {
+    boton: "Mandáselo a quien vive con vos",
+    // {producto} se reemplaza por el nombre del producto en minúsculas
+    texto: "Mirá cómo quedaría el {producto} en casa 👀",
+    preparando: "Preparando imagen…",
+    descargada: "Listo: la imagen se descargó.",
+    copiado: "Link copiado. Mantené apretada la imagen para guardarla.",
+  },
+
   resultado: {
     // APROBADO
     aviso:

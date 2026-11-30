@@ -13,6 +13,7 @@ import { PriceBlock } from "@/components/reserva/PriceBlock";
 import { Viewer3D } from "@/components/Viewer3D";
 import { FrasesEspera } from "./FrasesEspera";
 import { UsageCarousel, type UsoEstado } from "./UsageCarousel";
+import { ShareResult } from "./ShareResult";
 
 type Answer = "nueva" | "conocida";
 export type ContinueMode = { modo: "reserva"; precio: number; variante: number } | { modo: "novedades" };
@@ -91,6 +92,7 @@ export function ResultStep({
           {result.esPrueba && <ProvisionalTag forzar className="absolute top-3 left-3">Resultado de prueba</ProvisionalTag>}
         </div>
         <figcaption className="mt-2 text-xs text-gris-3 leading-relaxed">{copy.resultado.aviso}</figcaption>
+        <ShareResult product={product} imageUrl={result.imageUrl} />
       </figure>
 
       {/* Pregunta de percepción: justo después del "wow" */}
@@ -193,6 +195,7 @@ export function ResultStep({
             {estado === "listo" && (
               <figcaption className="mt-2 text-xs text-gris-3">{copy.resultado.aviso}</figcaption>
             )}
+            {estado === "listo" && imagen && <ShareResult product={product} imageUrl={imagen} uso={uso.id} />}
           </figure>
         ))}
       </div>

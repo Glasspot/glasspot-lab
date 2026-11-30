@@ -14,7 +14,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ producto: string }> }) {
   const { producto } = await params;
   const p = getProduct(producto);
-  return { title: p ? `${p.nombre} · Glasspot Lab` : "Glasspot Lab" };
+  if (!p) return { title: "Glasspot Lab" };
+  return {
+    title: `${p.nombre} · Glasspot Lab`,
+    description: p.bajada,
+    openGraph: {
+      title: `${p.nombre} · Glasspot Lab`,
+      description: "Mirá cómo quedaría en tu ventana.",
+      images: [{ url: `/productos/${p.slug}/og.jpg`, width: 1200, height: 630, alt: p.nombre }],
+    },
+  };
 }
 
 // Pantalla 2 — Presentación del producto
