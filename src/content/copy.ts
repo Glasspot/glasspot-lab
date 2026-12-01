@@ -111,9 +111,9 @@ export const copy = {
   },
 
   compartir: {
-    boton: "Mandáselo a quien vive con vos",
+    boton: "Mandáselo a quien no se levanta de la silla",
     // {producto} se reemplaza por el nombre del producto en minúsculas
-    texto: "Mirá cómo quedaría el {producto} en casa 👀",
+    texto: "Me acordé de vos 👀 Un {producto} para trabajar un rato de pie.",
     preparando: "Preparando imagen…",
     descargada: "Listo: la imagen se descargó.",
     copiado: "Link copiado. Mantené apretada la imagen para guardarla.",
@@ -199,8 +199,8 @@ export const copy = {
     destacado: "Si lo lanzamos, te avisamos y respetamos tu precio.",
     gracias: "",
     otras: "Ver otras soluciones",
-    compartir: "Invitá a alguien que también pasa horas sentado",
-    textoCompartir: "Mirá esto: un escritorio para la ventana, para trabajar un rato de pie.",
+    compartir: "Mandáselo a quien no se levanta de la silla",
+    textoCompartir: "Me acordé de vos 👀 Un escritorio de ventana para trabajar un rato de pie.",
   },
 
   contacto: {
