@@ -37,8 +37,8 @@ function colorParaAR(el: HTMLElement): (() => void) | null {
   for (const m of mats) {
     const [r, g, b, a] = m.pbrMetallicRoughness.baseColorFactor;
     const gris = (r + g + b) / 3;
-    const sat = 1.35; // saturación
-    const luz = 0.72; // luminosidad (los colores están en espacio lineal)
+    const sat = 1.2; // saturación
+    const luz = 0.85; // luminosidad (los colores están en espacio lineal)
     const ajustar = (c: number) => Math.min(1, Math.max(0, (gris + (c - gris) * sat) * luz));
     m.pbrMetallicRoughness.setBaseColorFactor([ajustar(r), ajustar(g), ajustar(b), a]);
     m.pbrMetallicRoughness.setRoughnessFactor(Math.min(1, m.pbrMetallicRoughness.roughnessFactor + 0.25));

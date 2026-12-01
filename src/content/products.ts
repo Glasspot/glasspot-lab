@@ -90,7 +90,7 @@ export const products: Product[] = [
     slug: "escritorio",
     activo: true,
     estado: "disponible",
-    modelo3d: "/productos/escritorio/3d/escritorio-v2.glb",
+    modelo3d: "/productos/escritorio/3d/escritorio-v3.glb",
     orbita3d: "305deg 72deg auto",
     ar: true,
     frasesEspera: [
