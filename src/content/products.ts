@@ -45,6 +45,8 @@ export type Product = {
   frasesEspera?: string[];
   /** Vista inicial del visor 3D (camera-orbit de model-viewer). */
   orbita3d?: string;
+  /** Realidad aumentada: true = visible; "prueba" = solo con ?ar=1. Requiere modelo a escala real y ventosas hacia −Z. */
+  ar?: boolean | "prueba";
   /** Línea corta debajo del título en la pantalla de concepto. */
   bajada: string;
   /** Modelo 3D (.glb) para el visor. */
@@ -88,7 +90,9 @@ export const products: Product[] = [
     slug: "escritorio",
     activo: true,
     estado: "disponible",
-    modelo3d: "/productos/escritorio/3d/escritorio.glb",
+    modelo3d: "/productos/escritorio/3d/escritorio-v2.glb",
+    orbita3d: "305deg 72deg auto",
+    ar: "prueba",
     frasesEspera: [
       "Tu ventana puede ser tu escritorio.",
       "Trabajá con luz natural.",

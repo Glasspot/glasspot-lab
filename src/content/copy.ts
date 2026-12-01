@@ -98,6 +98,12 @@ export const copy = {
     salir: "Salir",
   },
 
+  ar: {
+    boton: "Probalo en tu ventana, en tamaño real",
+    ayuda: "Apuntá el celular a la pared o al marco, al lado del vidrio, y movelo despacio hasta que aparezca. El vidrio solo cuesta detectarlo.",
+    fallo: "Tu celular no pudo abrir la realidad aumentada. Probá desde el navegador del teléfono (Chrome o Safari).",
+  },
+
   compartir: {
     boton: "Mandáselo a quien vive con vos",
     // {producto} se reemplaza por el nombre del producto en minúsculas

@@ -37,6 +37,8 @@ export const EVENT_NAMES = [
   "reservation_submitted",
   "other_solutions_clicked",
   "result_shared",
+  "ar_opened",
+  "ar_status",
 ] as const;
 
 export type EventName = (typeof EVENT_NAMES)[number];

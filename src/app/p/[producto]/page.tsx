@@ -76,7 +76,7 @@ export default async function ProductConceptPage({
             )}
           </div>
           {product.modelo3d && (
-            <Viewer3D src={product.modelo3d} alt={`Modelo 3D de ${product.nombre}`} product={product.slug} orbita={product.orbita3d} />
+            <Viewer3D src={product.modelo3d} alt={`Modelo 3D de ${product.nombre}`} product={product.slug} orbita={product.orbita3d} ar={product.ar} />
           )}
           <div className="mt-8 flex flex-col gap-3">
             <ButtonLink href={`/p/${product.slug}/experiencia`}>{copy.concepto.cta}</ButtonLink>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
+import { copy } from "@/content/copy";
 
 /* eslint-disable @typescript-eslint/no-namespace */
 declare module "react" {
@@ -18,15 +19,52 @@ export function Viewer3D({
   alt,
   product,
   orbita = "215deg 72deg auto",
+  ar = false,
 }: {
   src: string;
   alt: string;
   product: string;
   orbita?: string;
+  /** Realidad aumentada: true = visible; "prueba" = solo con ?ar=1 en la URL. */
+  ar?: boolean | "prueba";
 }) {
   const [listo, setListo] = useState(false);
   const ref = useRef<HTMLElement>(null);
   const tocado = useRef(false);
+  const [arDisponible, setArDisponible] = useState(false);
+  const [arAviso, setArAviso] = useState<string | null>(null);
+
+  // ¿Mostramos la opción de realidad aumentada en este dispositivo?
+  useEffect(() => {
+    if (!listo || !ar) return;
+    if (ar === "prueba" && !new URLSearchParams(window.location.search).has("ar")) return;
+    const el = ref.current as (HTMLElement & { canActivateAR?: boolean }) | null;
+    if (!el) return;
+    const ua = navigator.userAgent;
+    // Instagram/Facebook en iPhone no pueden abrir la realidad aumentada.
+    const internoIos = /Instagram|FBAN|FBAV|FB_IAB/i.test(ua) && /iPhone|iPad|iPod/i.test(ua);
+    const revisar = () => setArDisponible(!!el.canActivateAR && !internoIos);
+    revisar();
+    el.addEventListener("load", revisar);
+    const onStatus = (e: Event) => {
+      const status = (e as CustomEvent).detail?.status as string;
+      track("ar_status", { product, status });
+      if (status === "failed") setArAviso(copy.ar.fallo);
+    };
+    el.addEventListener("ar-status", onStatus);
+    return () => {
+      el.removeEventListener("load", revisar);
+      el.removeEventListener("ar-status", onStatus);
+    };
+  }, [listo, ar, product]);
+
+  function abrirAR() {
+    const el = ref.current as (HTMLElement & { activateAR?: () => Promise<void> }) | null;
+    if (!el?.activateAR) return;
+    setArAviso(null);
+    track("ar_opened", { product });
+    el.activateAR().catch(() => setArAviso(copy.ar.fallo));
+  }
 
   useEffect(() => {
     import("@google/model-viewer").then(() => setListo(true)).catch(() => setListo(false));
@@ -69,12 +107,34 @@ export function Viewer3D({
             camera-orbit={orbita}
             interaction-prompt="auto"
             touch-action="pan-y"
+            {...(ar
+              ? { ar: "", "ar-modes": "webxr scene-viewer quick-look", "ar-placement": "wall", "ar-scale": "fixed" }
+              : {})}
             style={{ width: "100%", height: "100%", backgroundColor: "transparent" }}
-          />
+          >
+            {/* ocultamos el botón propio de model-viewer: usamos el nuestro, debajo */}
+            <span slot="ar-button" style={{ display: "none" }} />
+          </model-viewer>
         ) : (
           <div className="h-full w-full flex items-center justify-center text-sm text-gris-3">Cargando modelo 3D…</div>
         )}
       </div>
+      {arDisponible && (
+        <div className="mt-4 flex flex-col items-center gap-2 text-center">
+          <button
+            type="button"
+            onClick={abrirAR}
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-tinta px-6 text-[15px] font-medium text-papel"
+          >
+            <svg aria-hidden viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M12 8l4 2.2v4.6L12 17l-4-2.2v-4.6z" />
+            </svg>
+            {copy.ar.boton}
+          </button>
+          <p className="max-w-xs text-xs text-gris-3 leading-relaxed">{copy.ar.ayuda}</p>
+          {arAviso && <p className="max-w-xs text-xs text-red-700">{arAviso}</p>}
+        </div>
+      )}
     </section>
   );
 }
