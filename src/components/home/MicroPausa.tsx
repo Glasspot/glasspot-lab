@@ -11,15 +11,18 @@ const PASOS = [
   { desde: 22, texto: "Respirá hondo. Dos veces." },
 ];
 
-/** Una micropausa guiada de 30 segundos: valor real, compres o no. */
+/** Micropausa guiada de 30 segundos. Cerrada es solo un link; se abre si la tocás. */
 export function MicroPausa() {
-  const [estado, setEstado] = useState<"inicio" | "corriendo" | "fin">("inicio");
+  const [estado, setEstado] = useState<"cerrada" | "corriendo" | "fin">("cerrada");
   const [seg, setSeg] = useState(0);
   const t = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  useEffect(() => () => {
-    if (t.current) clearInterval(t.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (t.current) clearInterval(t.current);
+    },
+    [],
+  );
 
   function empezar() {
     setEstado("corriendo");
@@ -38,54 +41,42 @@ export function MicroPausa() {
     }, 1000);
   }
 
-  const paso = [...PASOS].reverse().find((p) => seg >= p.desde)!;
-  const r = 52;
-  const c = 2 * Math.PI * r;
+  if (estado === "cerrada") {
+    return (
+      <button type="button" onClick={empezar} className="text-[15px] text-tinta underline underline-offset-4 decoration-gris-2 hover:decoration-tinta">
+        ¿Probamos una pausa de 30 segundos? →
+      </button>
+    );
+  }
 
+  const paso = [...PASOS].reverse().find((p) => seg >= p.desde)!;
+  const r = 26;
+  const c = 2 * Math.PI * r;
   return (
-    <div className="rounded-3xl bg-tinta text-papel p-6 sm:p-10 flex flex-col sm:flex-row items-center gap-6 sm:gap-10">
-      <div className="relative h-32 w-32 shrink-0">
-        <svg viewBox="0 0 120 120" className="h-32 w-32 -rotate-90">
-          <circle cx="60" cy="60" r={r} fill="none" stroke="rgba(247,246,243,.18)" strokeWidth="4" />
+    <div className="flex items-center gap-5 rounded-2xl border border-gris-1 bg-white/70 p-4" aria-live="polite">
+      <div className="relative h-16 w-16 shrink-0">
+        <svg viewBox="0 0 60 60" className="h-16 w-16 -rotate-90">
+          <circle cx="30" cy="30" r={r} fill="none" stroke="#e4e3dc" strokeWidth="2.5" />
           <circle
-            cx="60"
-            cy="60"
+            cx="30"
+            cy="30"
             r={r}
             fill="none"
-            stroke="#f7f6f3"
-            strokeWidth="4"
+            stroke="#171717"
+            strokeWidth="2.5"
             strokeLinecap="round"
             strokeDasharray={c}
             strokeDashoffset={c * (1 - seg / DURACION)}
             style={{ transition: "stroke-dashoffset 1s linear" }}
           />
         </svg>
-        <span className="absolute inset-0 flex items-center justify-center text-3xl font-light tabular-nums">
+        <span className="absolute inset-0 flex items-center justify-center text-lg font-light tabular-nums">
           {estado === "fin" ? "✓" : DURACION - seg}
         </span>
       </div>
-      <div className="text-center sm:text-left" aria-live="polite">
-        {estado === "inicio" && (
-          <>
-            <p className="text-2xl font-light tracking-tight">¿Probamos ahora?</p>
-            <p className="mt-2 text-sm text-papel/70">Una micropausa de 30 segundos. Sin comprar nada.</p>
-            <button
-              type="button"
-              onClick={empezar}
-              className="mt-5 min-h-12 rounded-full bg-papel px-6 text-[15px] font-medium text-tinta"
-            >
-              Empezar la pausa
-            </button>
-          </>
-        )}
-        {estado === "corriendo" && <p className="text-2xl sm:text-3xl font-light tracking-tight frase-espera" key={paso.texto}>{paso.texto}</p>}
-        {estado === "fin" && (
-          <>
-            <p className="text-2xl font-light tracking-tight">Listo. Eso fue todo.</p>
-            <p className="mt-2 text-sm text-papel/70">Así de chico es el cambio. La idea es que te sea fácil repetirlo.</p>
-          </>
-        )}
-      </div>
+      <p key={paso.texto + estado} className="frase-espera text-lg font-light leading-snug">
+        {estado === "fin" ? "Listo. Así de chico es el cambio." : paso.texto}
+      </p>
     </div>
   );
 }

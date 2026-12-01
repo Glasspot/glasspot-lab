@@ -140,3 +140,11 @@ html {
 .carrusel::-webkit-scrollbar {
   display: none;
 }
+
+/* Papel técnico con cuadrícula (lenguaje "cuaderno de proyecto") */
+.cuadricula {
+  background-color: #f4f4ef;
+  background-image: linear-gradient(#e4e3dc 1px, transparent 1px), linear-gradient(90deg, #e4e3dc 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: -1px -1px;
+}

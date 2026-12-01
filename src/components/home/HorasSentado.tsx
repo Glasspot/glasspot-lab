@@ -25,7 +25,7 @@ export function HorasSentado() {
   const dePie = (horas * 10 * DIAS_HABILES) / 60;
 
   return (
-    <div className="rounded-3xl border border-gris-1 bg-white p-6 sm:p-10">
+    <div className="rounded-3xl border border-gris-1 cuadricula p-6 sm:p-10">
       <label htmlFor="horas" className="block text-lg sm:text-2xl font-light tracking-tight">
         ¿Cuántas horas por día trabajás sentado?
       </label>
@@ -47,7 +47,7 @@ export function HorasSentado() {
         className="rango mt-6 w-full"
         aria-valuetext={`${horas} horas`}
       />
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 border-t border-gris-1 pt-6">
+      <div className="mt-8 grid gap-5 sm:grid-cols-2 border-t border-gris-2 pt-6">
         <p className="text-[15px] leading-relaxed text-gris-4">
           Son unas <strong className="text-2xl font-light text-tinta tabular-nums">{fmt(anuales)}</strong> horas por año
           en una silla, solo de trabajo.

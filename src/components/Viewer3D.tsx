@@ -135,7 +135,7 @@ export function Viewer3D({
         <h2 className="text-lg font-medium">Miralo en 3D</h2>
         <span className="text-xs text-gris-3">Arrastrá para girarlo</span>
       </div>
-      <div className="mt-3 rounded-2xl overflow-hidden border border-gris-1 bg-[#f1efea] aspect-[4/3]">
+      <div className="mt-3 rounded-2xl overflow-hidden border border-gris-1 cuadricula aspect-[4/3]">
         {listo ? (
           <model-viewer
             ref={ref}

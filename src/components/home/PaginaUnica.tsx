@@ -6,42 +6,39 @@ import { BotonIr } from "./BotonIr";
 import { HorasSentado } from "./HorasSentado";
 import { MicroPausa } from "./MicroPausa";
 import { ProbarEnTuVentana } from "./ProbarEnTuVentana";
+import { PrototipoReal } from "./PrototipoReal";
 import { ReservaInline } from "./ReservaInline";
 import { CtaFija } from "./CtaFija";
 import { Preguntas, type Pregunta } from "./Preguntas";
 import { Fuente } from "./Fuente";
-import { Carrusel, type FotoCarrusel } from "./Carrusel";
-import { VideoReal } from "./VideoReal";
-import {
-  CajaDeZapatos,
-  LaMesada,
-  Levantate,
-  LibrosApilados,
-  Movete,
-  Sentate,
-} from "./Ilustraciones";
+import { CajaDeZapatos, LaMesada, Levantate, LibrosApilados, Movete, Sentate } from "./Ilustraciones";
+
+/**
+ * Página única — lenguaje "cuaderno de proyecto": papel, cuadrícula y bocetos.
+ * Una idea por pantalla. Las fotos y videos reales quedan detrás de un link.
+ */
 
 function Etiqueta({ children }: { children: React.ReactNode }) {
   return <p className="text-[11px] uppercase tracking-[0.2em] text-gris-3">{children}</p>;
 }
 
-function Titulo({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <h2 className={`mt-3 text-[30px] leading-[1.1] sm:text-5xl font-light tracking-tight ${className}`}>{children}</h2>;
+function Titulo({ children }: { children: React.ReactNode }) {
+  return <h2 className="mt-3 text-[28px] leading-[1.12] sm:text-[44px] font-light tracking-tight">{children}</h2>;
 }
 
-const R = "/productos/escritorio/real/";
-const FOTOS_REALES: FotoCarrusel[] = [
-  { src: R + "ventana-verde.jpg", alt: "Notebook sobre el escritorio en una ventana con árboles", pie: "Con vista a los árboles" },
-  { src: R + "trabajando.jpg", alt: "Persona trabajando con su notebook junto a la ventana", pie: "Un rato de trabajo junto al vidrio" },
-  { src: R + "vista-ciudad.jpg", alt: "Escritorio desplegado frente a la ciudad", pie: "Otra postura, otro paisaje" },
-  { src: R + "notebook-noche.jpg", alt: "Notebook encendida sobre el escritorio, de noche", pie: "También de noche" },
-  { src: R + "desayuno.jpg", alt: "Desayuno sobre el escritorio al sol", pie: "Y para el desayuno" },
-  { src: "/productos/escritorio/usos/decorativo-real.jpg", alt: "Mate y parlante sobre el escritorio", pie: "Un lugar más en tu casa" },
-  { src: R + "living.jpg", alt: "Living con el escritorio instalado en la ventana", pie: "Sin ocupar lugar en el piso" },
-  { src: R + "plegado-lateral.jpg", alt: "Escritorio plegado contra el vidrio, con sus ventosas", pie: "Plegado contra el vidrio" },
-  { src: R + "ventosas.jpg", alt: "Detalle de las ventosas dobles y la bisagra", pie: "Ventosas dobles de vacío" },
-  { src: R + "en-la-mano.jpg", alt: "El escritorio sostenido en la mano", pie: "Compacto: 40 × 30 cm" },
-];
+function Bocetos({ items }: { items: { C: (p: { titulo: string; className?: string }) => React.ReactNode; t: string; d: string }[] }) {
+  return (
+    <div className="mt-7 grid grid-cols-3 gap-3 sm:gap-5">
+      {items.map(({ C, t, d }) => (
+        <div key={t}>
+          <C titulo={t} className="w-full rounded-xl sm:rounded-2xl border border-gris-1" />
+          <p className="mt-2 text-[15px] sm:text-lg font-light leading-tight">{t}</p>
+          <p className="mt-1 text-xs sm:text-sm text-gris-4 leading-snug">{d}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 const PREGUNTAS: Pregunta[] = [
   {
@@ -54,7 +51,7 @@ const PREGUNTAS: Pregunta[] = [
   },
   {
     p: "¿En qué ventanas se puede usar?",
-    r: "En un vidrio liso, limpio y sin polvo ni grasa, donde entren las dos ventosas (la tapa mide 40 × 30 cm). También en azulejo, porcelanato, mármol o metal liso. Si querés comprobarlo, probalo con la foto de tu ventana o con la realidad aumentada.",
+    r: "En un vidrio liso, limpio y sin polvo ni grasa, donde entren las dos ventosas. También en azulejo, porcelanato, mármol o metal liso. Si querés comprobarlo, probalo con la foto de tu ventana o con la realidad aumentada.",
   },
   {
     p: "¿Cuánto peso aguanta?",
@@ -63,10 +60,6 @@ const PREGUNTAS: Pregunta[] = [
   {
     p: "¿Se puede caer?",
     r: "Se fija con ventosas dobles de vacío. Desde 2025 venimos evaluando ventosas, materiales y el efecto del sol y la temperatura, porque sabemos que vas a apoyar tu computadora encima. Junto con el producto van a ir instrucciones claras de instalación y revisión.",
-  },
-  {
-    p: "¿Hay que perforar o usar herramientas?",
-    r: "No se perfora nada. Se coloca a mano sobre el vidrio.",
   },
   {
     p: "¿A qué altura lo pongo?",
@@ -80,6 +73,35 @@ const PREGUNTAS: Pregunta[] = [
     p: "¿Por qué todavía no se puede comprar?",
     r: "Porque estamos en etapa Lab: antes de fabricar queremos saber si de verdad le sirve a la gente, terminar los ensayos de seguridad y ajustar el diseño con lo que nos cuentes.",
   },
+  {
+    p: "¿Qué dice la evidencia?",
+    r: (
+      <ul className="space-y-2">
+        <li>
+          31%: unos 1.800 millones de adultos no alcanzaron en 2022 la actividad física recomendada (no es lo mismo que
+          pasar horas sentado).{" "}
+          <Fuente id="oms" href="https://www.who.int/news/item/26-06-2024-nearly-1.8-billion-adults-at-risk-of-disease-from-not-doing-enough-physical-activity">
+            OMS, 2024
+          </Fuente>
+        </li>
+        <li>
+          63,7 min: ensayo de 12 meses con 756 oficinistas que combinaron un programa de pausas con un escritorio
+          regulable. No es un resultado de Glasspot.{" "}
+          <Fuente id="bmj" href="https://doi.org/10.1136/bmj-2021-069288">
+            BMJ 2022
+          </Fuente>
+        </li>
+        <li>
+          ≤ 10 min: revisión de 22 estudios (2.335 personas); efecto pequeño en energía y fatiga, sin mejora general
+          del rendimiento.{" "}
+          <Fuente id="plos" href="https://doi.org/10.1371/journal.pone.0272460">
+            PLOS ONE 2022
+          </Fuente>
+        </li>
+        <li>Glasspot es una herramienta, no un tratamiento. No reemplaza el ejercicio ni la consulta con un profesional.</li>
+      </ul>
+    ),
+  },
 ];
 
 export function PaginaUnica() {
@@ -91,250 +113,126 @@ export function PaginaUnica() {
       <PageViewTracker page="concepto" product="escritorio" />
 
       {/* 01 · INICIO */}
-      <Seccion id="inicio" etiqueta="Inicio" className="mx-auto max-w-5xl px-5 pt-4 sm:pt-10">
-        <div className="grid items-center gap-8 sm:grid-cols-[1.05fr_1fr] sm:gap-12">
+      <Seccion id="inicio" etiqueta="Inicio" className="mx-auto max-w-5xl px-5 pt-4 sm:pt-12">
+        <div className="grid items-center gap-8 sm:grid-cols-[1.1fr_1fr] sm:gap-14">
           <div className="aparecer">
-            <Etiqueta>Glasspot Lab · Bienestar cotidiano</Etiqueta>
-            <h1 className="mt-4 text-[40px] leading-[1.02] sm:text-[64px] font-light tracking-tight">
+            <Etiqueta>Glasspot Lab</Etiqueta>
+            <h1 className="mt-4 text-[40px] leading-[1.02] sm:text-[60px] font-light tracking-tight">
               No cambies tu escritorio.
               <br />
               Cambiá tu rutina.
             </h1>
-            <p className="mt-5 max-w-md text-[17px] sm:text-xl leading-relaxed text-gris-4">
-              Un escritorio que se fija a tu ventana para que puedas trabajar un rato de pie. Sin perforar y sin
-              ocupar lugar.
+            <p className="mt-5 max-w-md text-[17px] sm:text-lg leading-relaxed text-gris-4">
+              Un escritorio que se fija a tu ventana para trabajar un rato de pie. Sin perforar y sin ocupar lugar.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <BotonIr a="probar">Probalo en tu ventana</BotonIr>
+              <BotonIr a="producto">Conocelo</BotonIr>
               <BotonIr a="reserva" variante="secundario" evento="price_direct_clicked">
                 Reservá tu precio
               </BotonIr>
             </div>
           </div>
-          <figure className="relative overflow-hidden rounded-3xl border border-gris-1 bg-white aparecer">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/productos/escritorio/usos/de-pie.jpg"
-              alt="Persona trabajando de pie con su notebook sobre un escritorio de ventana"
-              className="aspect-[4/4.4] w-full object-cover object-[50%_20%]"
-            />
-            <figcaption className="absolute left-3 top-3 rounded-full bg-papel/90 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-gris-4">
-              Imagen ilustrativa
-            </figcaption>
-          </figure>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/productos/escritorio/tarjeta.jpg"
+            alt="Boceto del escritorio de ventana con sus ventosas"
+            className="aparecer w-full rounded-3xl border border-gris-1"
+          />
         </div>
       </Seccion>
 
-      {/* 02 · IDENTIFICACIÓN */}
-      <Seccion id="identificacion" etiqueta="¿Alguna vez improvisaste un escritorio?" className="mx-auto max-w-5xl px-5 pt-20 sm:pt-28">
+      {/* 02 · EL PROBLEMA */}
+      <Seccion id="identificacion" etiqueta="El problema" className="mx-auto max-w-5xl px-5 pt-24 sm:pt-32">
         <Etiqueta>También nos pasa</Etiqueta>
         <Titulo>¿Alguna vez improvisaste un escritorio para trabajar de pie?</Titulo>
-        <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-4">
-          {[
-            { C: CajaDeZapatos, t: "Una caja de zapatos.", d: "Para levantar la notebook con lo que había a mano." },
-            { C: LibrosApilados, t: "Libros apilados.", d: "Otra altura, sin comprar otro mueble." },
-            { C: LaMesada, t: "La mesada.", d: "Cambiar de lugar para seguir trabajando de pie." },
-          ].map(({ C, t, d }) => (
-            <div key={t}>
-              <C titulo={t} className="w-full rounded-xl sm:rounded-2xl border border-gris-1" />
-              <p className="mt-2 sm:mt-3 text-[15px] sm:text-lg font-light leading-tight">{t}</p>
-              <p className="mt-1 text-xs sm:text-sm text-gris-4 leading-snug">{d}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-8 max-w-2xl text-[17px] leading-relaxed text-gris-4">
-          No nos reímos de esas soluciones: las usamos. Muestran algo valioso, las ganas de cuidarse en medio de una
-          jornada real. Pensamos que tenía que existir una forma más simple.
+        <Bocetos
+          items={[
+            { C: CajaDeZapatos, t: "Una caja de zapatos.", d: "Lo que había a mano." },
+            { C: LibrosApilados, t: "Libros apilados.", d: "Otra altura, sin otro mueble." },
+            { C: LaMesada, t: "La mesada.", d: "Cambiar de lugar." },
+          ]}
+        />
+        <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-gris-4">
+          Nosotros también. Muestran algo valioso: las ganas de cuidarse en medio de una jornada real. Pensamos que
+          tenía que existir una forma más simple.
         </p>
       </Seccion>
 
-      {/* 03 · TUS HORAS */}
-      <Seccion id="horas" etiqueta="Tus horas sentado" className="mx-auto max-w-5xl px-5 pt-20 sm:pt-28">
+      {/* 03 · TUS NÚMEROS */}
+      <Seccion id="horas" etiqueta="Tus horas sentado" className="mx-auto max-w-5xl px-5 pt-16 sm:pt-20">
         <HorasSentado />
+        <div className="mt-6 grid grid-cols-3 gap-3 sm:gap-6">
+          {[
+            ["31%", "de los adultos no llega a la actividad física recomendada", "OMS, 2024"],
+            ["63,7 min", "menos sentados por día, con pausas y un escritorio para estar de pie", "BMJ, 2022"],
+            ["≤ 10 min", "de pausa: un poco más de energía y menos fatiga", "PLOS ONE, 2022"],
+          ].map(([n, t, f]) => (
+            <div key={n} className="border-t border-tinta pt-3">
+              <p className="text-2xl sm:text-4xl font-light tracking-tight">{n}</p>
+              <p className="mt-1 text-xs sm:text-sm leading-snug text-gris-4">{t}</p>
+              <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-gris-3">{f}</p>
+            </div>
+          ))}
+        </div>
       </Seccion>
 
-      {/* 04 · COMPLEMENTO */}
-      <Seccion id="complemento" etiqueta="Un complemento, no un reemplazo" className="mx-auto max-w-5xl px-5 pt-20 sm:pt-28">
+      {/* 04 · LA IDEA */}
+      <Seccion id="complemento" etiqueta="Un complemento, no un reemplazo" className="mx-auto max-w-5xl px-5 pt-24 sm:pt-32">
         <Etiqueta>La idea</Etiqueta>
         <Titulo>Un complemento. No un reemplazo.</Titulo>
-        <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-4">
-          {[
-            { C: Sentate, t: "Sentate.", d: "Tu escritorio de siempre sigue siendo parte de tu día." },
-            { C: Levantate, t: "Levantate.", d: "Glasspot te deja cambiar de postura y seguir con algunas tareas." },
-            { C: Movete, t: "Movete.", d: "Caminá o estirate en las pausas. A tu ritmo." },
-          ].map(({ C, t, d }) => (
-            <div key={t}>
-              <C titulo={t} className="w-full rounded-xl sm:rounded-2xl border border-gris-1" />
-              <p className="mt-2 sm:mt-3 text-lg sm:text-2xl font-light">{t}</p>
-              <p className="mt-1 text-xs sm:text-sm text-gris-4 leading-snug">{d}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-6 text-xs text-gris-3">
-          Alternar posturas no es hacer ejercicio, y estar de pie todo el día tampoco es el objetivo.
-        </p>
-        <div className="mt-10">
+        <Bocetos
+          items={[
+            { C: Sentate, t: "Sentate.", d: "Tu escritorio de siempre." },
+            { C: Levantate, t: "Levantate.", d: "Un rato de pie, en la ventana." },
+            { C: Movete, t: "Movete.", d: "En las pausas, a tu ritmo." },
+          ]}
+        />
+        <div className="mt-7">
           <MicroPausa />
         </div>
       </Seccion>
 
-      {/* 05 · PRODUCTO */}
-      <Seccion id="producto" etiqueta="El escritorio de ventana" className="mx-auto max-w-5xl px-5 pt-20 sm:pt-28">
+      {/* 05 · EL PRODUCTO */}
+      <Seccion id="producto" etiqueta="El escritorio de ventana" className="mx-auto max-w-3xl px-5 pt-24 sm:pt-32">
         <Etiqueta>El escritorio de ventana</Etiqueta>
-        <Titulo>Que levantarte no sea otra tarea pendiente.</Titulo>
-        <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-gris-4">
-          Queda instalado en el vidrio, listo para cuando lo necesitás. Lo desplegás y empezás; cuando terminás, lo
-          plegás y cerrás la cortina. Sin ocupar lugar en el piso, con luz natural y otra vista.
+        <Titulo>Queda en el vidrio. Lo desplegás y empezás.</Titulo>
+        <p className="mt-4 text-[16px] leading-relaxed text-gris-4">
+          Cuando terminás, lo plegás y cerrás la cortina. Guatambú, 40 × 30 cm, ventosas dobles de vacío.
         </p>
-
-        <div className="mx-auto mt-8 grid max-w-3xl grid-cols-2 gap-3 sm:gap-4">
-          <figure>
-            <VideoReal
-              id="ventana"
-              src="/productos/escritorio/real/video-ventana.mp4"
-              poster="/productos/escritorio/real/video-ventana.jpg"
-              alt="Video real: el prototipo instalado en una ventana con una notebook"
-              className="aspect-[9/16]"
-            />
-            <figcaption className="mt-2 text-sm text-gris-4">En la ventana, listo para usar.</figcaption>
-          </figure>
-          <figure>
-            <VideoReal
-              id="plegado"
-              src="/productos/escritorio/real/video-plegado.mp4"
-              poster="/productos/escritorio/real/video-plegado.jpg"
-              alt="Video real: se pliega la tapa y se baja la cortina"
-              className="aspect-[9/16]"
-            />
-            <figcaption className="mt-2 text-sm text-gris-4">Lo plegás y bajás la cortina.</figcaption>
-          </figure>
+        {product.modelo3d && (
+          <Viewer3D
+            src={product.modelo3d}
+            alt="Modelo 3D del escritorio de ventana"
+            product="escritorio"
+            orbita={product.orbita3d}
+            ar={product.ar}
+          />
+        )}
+        <div id="probar" className="mt-8 scroll-mt-6">
+          <ProbarEnTuVentana />
         </div>
-        <p className="mx-auto mt-2 max-w-3xl text-xs text-gris-3">Videos reales del prototipo, sin edición.</p>
-
-        <div className="mx-auto mt-6 max-w-3xl">
-          {product.modelo3d && (
-            <Viewer3D
-              src={product.modelo3d}
-              alt="Modelo 3D del escritorio de ventana"
-              product="escritorio"
-              orbita={product.orbita3d}
-              ar={product.ar}
-            />
-          )}
-        </div>
-
-      </Seccion>
-
-      {/* 06 · PROBARLO */}
-      <Seccion id="probar" etiqueta="Probalo en tu ventana" className="mx-auto max-w-3xl px-5 pt-16 sm:pt-20">
-        <ProbarEnTuVentana />
-      </Seccion>
-
-      {/* 07 · HISTORIA + PROTOTIPOS REALES */}
-      <Seccion id="historia" etiqueta="Nuestra historia" className="mx-auto max-w-5xl px-5 pt-20 sm:pt-28">
-        <Etiqueta>Glasspot Lab</Etiqueta>
-        <Titulo>También nos pasa.</Titulo>
-        <div className="mt-6 grid gap-8 sm:grid-cols-2 sm:gap-12">
-          <p className="text-[17px] leading-relaxed text-gris-4">
-            Nos sentamos a trabajar. Una reunión se convierte en tres. Cuando miramos el reloj, pasaron horas.
-            Glasspot nació de esa experiencia: no queremos imponerte una postura ni venderte una transformación
-            imposible. Queremos que un cambio chico sea fácil de repetir todos los días.
-          </p>
-          <blockquote className="border-l-2 border-tinta pl-5">
-            <p className="text-xl font-light leading-snug">
-              “Somos un grupo de personas comunes y corrientes que pasan por este problema diariamente y que
-              quieren compartir una solución para el resto de las personas que están en la misma situación.”
-            </p>
-            <footer className="mt-3 text-sm text-gris-3">Equipo de Glasspot Lab</footer>
-          </blockquote>
-        </div>
-        <p className="mt-12 text-2xl sm:text-3xl font-light tracking-tight">Prototipos reales, en ventanas reales.</p>
-        <div id="prototipos" className="mt-6">
-          <Carrusel fotos={FOTOS_REALES} />
+        <div className="mt-6">
+          <PrototipoReal />
         </div>
       </Seccion>
 
-      {/* 08 · RESERVA */}
-      <Seccion id="reserva" etiqueta="Reservá tu precio" className="mx-auto max-w-xl px-5 pt-20 sm:pt-28">
+      {/* 06 · RESERVA */}
+      <Seccion id="reserva" etiqueta="Reservá tu precio" className="mx-auto max-w-xl px-5 pt-24 sm:pt-32">
         <Etiqueta>Sumate al Lab</Etiqueta>
-        <Titulo className="mb-8">Si te sirve, contanos.</Titulo>
-        <ReservaInline />
-      </Seccion>
-
-      {/* 09 · EVIDENCIA (compacta) */}
-      <Seccion id="evidencia" etiqueta="Lo que dice la evidencia" className="mx-auto max-w-5xl px-5 pt-20 sm:pt-24">
-        <Etiqueta>Lo que dice la evidencia</Etiqueta>
-        <div className="mt-5 grid grid-cols-3 gap-3 sm:gap-6">
-          {[
-            ["31%", "de los adultos no llega a la actividad física recomendada"],
-            ["63,7 min", "menos sentados por día con pausas y escritorio para estar de pie"],
-            ["≤ 10 min", "de pausa: un poco más de energía y menos fatiga"],
-          ].map(([n, t]) => (
-            <div key={n} className="border-t border-tinta pt-3">
-              <p className="text-2xl sm:text-4xl font-light tracking-tight">{n}</p>
-              <p className="mt-1 text-xs sm:text-sm leading-snug text-gris-4">{t}</p>
-            </div>
-          ))}
+        <Titulo>Si te sirve, contanos.</Titulo>
+        <div className="mt-7">
+          <ReservaInline />
         </div>
-        <details
-          className="group mt-5 rounded-2xl border border-gris-1 bg-white px-5"
-        >
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-sm">
-            Ver contexto y fuentes
-            <span aria-hidden className="text-lg font-light text-gris-3 transition-transform group-open:rotate-45">+</span>
-          </summary>
-          <ul className="space-y-3 pb-5 text-sm leading-relaxed text-gris-4">
-            <li>
-              <strong className="font-medium text-tinta">31%:</strong> unos 1.800 millones de adultos no alcanzaron en
-              2022 la actividad física recomendada. Actividad insuficiente no es lo mismo que pasar horas sentado.{" "}
-              <Fuente id="oms" href="https://www.who.int/news/item/26-06-2024-nearly-1.8-billion-adults-at-risk-of-disease-from-not-doing-enough-physical-activity">
-                OMS, 2024
-              </Fuente>
-            </li>
-            <li>
-              <strong className="font-medium text-tinta">63,7 min:</strong> ensayo de 12 meses con 756 oficinistas que
-              combinaron un programa de pausas con un escritorio regulable. No es un resultado de Glasspot.{" "}
-              <Fuente id="bmj" href="https://doi.org/10.1136/bmj-2021-069288">
-                Edwardson et al., BMJ 2022
-              </Fuente>
-            </li>
-            <li>
-              <strong className="font-medium text-tinta">≤ 10 min:</strong> revisión de 22 estudios (2.335 personas):
-              efecto pequeño en energía y fatiga, sin mejora general del rendimiento.{" "}
-              <Fuente id="plos" href="https://doi.org/10.1371/journal.pone.0272460">
-                Albulescu et al., PLOS ONE 2022
-              </Fuente>
-            </li>
-            <li>Glasspot es una herramienta, no un tratamiento. No reemplaza el ejercicio ni la consulta con un profesional.</li>
-          </ul>
-        </details>
       </Seccion>
 
-      {/* 10 · PREGUNTAS */}
-      <Seccion id="preguntas" etiqueta="Preguntas frecuentes" className="mx-auto max-w-3xl px-5 pt-20 sm:pt-28">
+      {/* 07 · PREGUNTAS */}
+      <Seccion id="preguntas" etiqueta="Preguntas frecuentes" className="mx-auto max-w-3xl px-5 pt-24 sm:pt-32">
         <Etiqueta>Preguntas honestas</Etiqueta>
-        <Titulo className="mb-8">Lo que nos preguntan.</Titulo>
-        <Preguntas items={PREGUNTAS} />
-      </Seccion>
-
-      {/* 11 · CIERRE */}
-      <section className="mx-auto max-w-5xl px-5 pt-20 sm:pt-28">
-        <div className="rounded-3xl bg-tinta px-6 py-14 text-center text-papel sm:py-20">
-          <p className="text-[34px] leading-[1.05] sm:text-6xl font-light tracking-tight">
-            Pequeños cambios.
-            <br />
-            Grandes impactos.
-          </p>
-          <p className="mx-auto mt-5 max-w-md text-papel/70">
-            La salud de las personas es el propósito. El escritorio de ventana es nuestra primera herramienta.
-          </p>
-          <div className="mt-8">
-            <BotonIr a="reserva" variante="claro" evento="price_direct_clicked">
-              Reservá tu precio · {precio}
-            </BotonIr>
-          </div>
+        <div className="mt-5">
+          <Preguntas items={PREGUNTAS} />
         </div>
-      </section>
+        <p className="mt-10 text-center text-sm text-gris-3">Pequeños cambios. Grandes impactos.</p>
+      </Seccion>
 
       <CtaFija precio={precio} />
     </div>
