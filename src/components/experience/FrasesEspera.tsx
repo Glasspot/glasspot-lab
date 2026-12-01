@@ -24,6 +24,17 @@ function mezclar<T>(lista: T[]): T[] {
  */
 export function FrasesEspera({ product, compacto = false }: { product: Product; compacto?: boolean }) {
   const pool = useMemo(() => [...copy.procesando.frases, ...(product.frasesEspera ?? [])], [product.frasesEspera]);
+  // Alterna datos (los que traen fuente "texto|fuente") con frases de propósito.
+  const armarCola = () => {
+    const datos = mezclar(pool.filter((f) => f.includes("|")));
+    const otras = mezclar(pool.filter((f) => !f.includes("|")));
+    const cola: string[] = [];
+    while (datos.length || otras.length) {
+      if (datos.length) cola.push(datos.shift() as string);
+      if (otras.length) cola.push(otras.shift() as string);
+    }
+    return cola;
+  };
   const [frase, setFrase] = useState<string>(copy.procesando.fraseInicial);
   const [n, setN] = useState(0);
   const cola = useRef<string[]>([]);
@@ -32,14 +43,14 @@ export function FrasesEspera({ product, compacto = false }: { product: Product; 
 
   useEffect(() => {
     inicio.current = Date.now();
-    cola.current = mezclar(pool);
+    cola.current = armarCola();
     const t = setInterval(() => {
       let siguiente: string;
       if (!finalMostrada.current && Date.now() - inicio.current >= FINAL_DESDE_MS) {
         finalMostrada.current = true;
         siguiente = copy.procesando.fraseFinal;
       } else {
-        if (cola.current.length === 0) cola.current = mezclar(pool);
+        if (cola.current.length === 0) cola.current = armarCola();
         siguiente = cola.current.shift() as string;
       }
       setFrase(siguiente);
@@ -48,15 +59,18 @@ export function FrasesEspera({ product, compacto = false }: { product: Product; 
     return () => clearInterval(t);
   }, [pool]);
 
+  const [texto, fuente] = frase.split("|");
   return (
-    <p
-      key={n}
-      className={
-        "frase-espera px-4 text-center font-light tracking-tight text-tinta " +
-        (compacto ? "text-lg leading-snug" : "text-[26px] leading-tight sm:text-3xl")
-      }
-    >
-      {frase}
-    </p>
+    <div key={n} className="frase-espera px-4 text-center">
+      <p
+        className={
+          "font-light tracking-tight text-tinta " +
+          (compacto ? "text-lg leading-snug" : "text-[26px] leading-tight sm:text-3xl")
+        }
+      >
+        {texto}
+      </p>
+      {fuente && <p className="mt-2 text-[11px] uppercase tracking-[0.16em] text-gris-3">Fuente: {fuente}</p>}
+    </div>
   );
 }

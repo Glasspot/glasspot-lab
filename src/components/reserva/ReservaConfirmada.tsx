@@ -1,14 +1,29 @@
 "use client";
 
 import { copy } from "@/content/copy";
-import { getActiveProducts, type Product } from "@/content/products";
-import { track } from "@/lib/analytics";
+import type { Product } from "@/content/products";
+import { getSessionId, track } from "@/lib/analytics";
 import { ButtonLink } from "@/components/Button";
+
+/** Invitar a alguien más: menú de compartir del teléfono o, si no existe, copia el link. */
+async function compartirSitio(slug: string) {
+  const url = `${window.location.origin}/?utm_source=compartido&utm_medium=usuario&utm_campaign=invitar&ref=${getSessionId().slice(0, 8)}`;
+  const text = copy.parteDelLab.textoCompartir;
+  try {
+    if (navigator.share) {
+      await navigator.share({ text: `${text}\n${url}` });
+      track("result_shared", { product: slug, usage: "invitar", method: "share" });
+    } else {
+      await navigator.clipboard.writeText(`${text} ${url}`);
+      track("result_shared", { product: slug, usage: "invitar", method: "link_copiado" });
+      alert("Link copiado.");
+    }
+  } catch {}
+}
 
 /** Mensaje después de completar la reserva. */
 export function ReservaConfirmada({ product }: { product: Product }) {
   const t = copy.parteDelLab;
-  const otro = getActiveProducts().find((p) => p.slug !== product.slug);
   return (
     <section className="py-10 text-center aparecer">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -21,17 +36,14 @@ export function ReservaConfirmada({ product }: { product: Product }) {
         <p className="font-medium text-tinta">{t.destacado}</p>
         {t.gracias && <p>{t.gracias}</p>}
       </div>
-      <p className="mt-6 mx-auto max-w-sm rounded-lg bg-gris-1 px-3 py-2 text-xs text-gris-4">
-        Versión de prueba: tus datos todavía no se guardan ni se envían.
-      </p>
       <div className="mt-10 max-w-xs mx-auto flex flex-col gap-3">
-        <ButtonLink
-          href={otro ? `/p/${otro.slug}` : "/"}
-          variant="secundario"
-          onClick={() => track("other_solutions_clicked", { product: product.slug, to: otro?.slug ?? "inicio" })}
+        <button
+          type="button"
+          onClick={() => compartirSitio(product.slug)}
+          className="inline-flex min-h-12 items-center justify-center rounded-full border border-tinta px-6 text-[15px] font-medium hover:bg-gris-1"
         >
-          {t.otras}
-        </ButtonLink>
+          {copy.parteDelLab.compartir}
+        </button>
         <ButtonLink href="/" variant="texto" className="self-center">
           {copy.cierre.volverInicio}
         </ButtonLink>

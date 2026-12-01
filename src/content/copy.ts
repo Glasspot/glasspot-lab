@@ -36,12 +36,11 @@ export const copy = {
 
   foto: {
     // APROBADO
-    titulo: "Mostranos dónde te gustaría aprovechar este espacio.",
-    // APROBADO
+    // 01/12/2026 — reposicionamiento (salud y hábitos)
+    titulo: "Mostranos la ventana donde trabajarías un rato de pie.",
     parrafos: [
-      "Vamos a abrir la cámara para que puedas sacar una foto del lugar donde te gustaría instalar nuestro producto.",
-      "No hace falta que muestres toda la habitación ni que prepares nada especial. Simplemente necesitamos ver la ventana y su entorno inmediato.",
-      "¡Con eso alcanza para mostrarte cómo podría quedar nuestra solución en tu espacio!",
+      "Sacale una foto a la ventana, cerca de donde trabajás.",
+      "No hace falta mostrar toda la habitación ni preparar nada: alcanza con ver la ventana y lo que la rodea.",
     ],
     // APROBADO (texto del botón)
     botonCamara: "Sacar una foto",
@@ -66,23 +65,30 @@ export const copy = {
 
   procesando: {
     // APROBADO
-    titulo: "Estamos preparando tu espacio.",
+    titulo: "Estamos preparando tu imagen.",
     // APROBADO (Martín, 21/11/2026) — frases que rotan debajo de la burbuja mientras se genera.
     // La primera es fija; el resto (estas + las de cada producto en products.ts → frasesEspera)
     // salen mezcladas al azar, sin repetir hasta agotarlas. "Ya casi." aparece recién a los 45 s.
-    fraseInicial: "Ningún espacio está muerto.",
+    // 01/12/2026 — reposicionamiento: datos del problema (con fuente, verificados en el
+    // original) intercalados con frases de propósito. Formato de dato: "texto|fuente".
+    fraseInicial: "No cambies tu escritorio. Cambiá tu rutina.",
     frases: [
-      "El espacio que te falta ya está en tu casa.",
-      "Más espacio, sin mudarte.",
-      "Ganá espacio sin hacer obra.",
-      "Ideal si alquilás.",
-      "Aprovechá cada rincón de tu casa.",
+      // Datos (verificados el 01/12/2026)
+      "1.800 millones de adultos no se mueven lo suficiente.|OMS, 2024",
+      "Casi 1 de cada 3 adultos no llega a la actividad física recomendada.|OMS, 2024",
+      "La OMS recomienda 150 minutos de actividad por semana. Son unos 21 por día.|OMS",
+      "Si nada cambia, en 2030 serían el 35%.|OMS, 2024",
+      "Cualquier movimiento suma. Hasta levantarte un rato.|Guías de la OMS",
+      "En la oficina pasamos sentados cerca de tres cuartos de la jornada.|NIHR, 2022",
+      "Con pausas y un escritorio para estar de pie, oficinistas se sentaron 64 minutos menos por día.|BMJ, 2022",
+      "Pausas de hasta 10 minutos: un poco más de energía, un poco menos de fatiga.|PLOS ONE, 2022",
+      // Propósito
+      "Pequeños cambios. Grandes impactos.",
+      "Que trabajar no signifique dejar de moverte.",
+      "Sentate. Levantate. Movete. A tu ritmo.",
+      "También nos pasa.",
+      "Cuidarte no debería ser un lujo.",
       "Diseñado en Argentina.",
-      "Tu casa tiene más espacio del que pensás.",
-      "Soluciones simples para espacios reales.",
-      "Se instala y se saca sin dejar marcas.",
-      "Hecho para casas reales, no para catálogos.",
-      "Menos cosas en el piso, más lugar para vos.",
     ],
     fraseFinal: "Ya casi.",
     tiempo: "Tarda alrededor de un minuto.",
@@ -189,10 +195,12 @@ export const copy = {
 
   parteDelLab: {
     titulo: "¡Ya sos parte de Glasspot Lab!",
-    parrafos: ["Gracias: tu interés nos ayuda a decidir qué productos lanzar."],
-    destacado: "Si lanzamos el que elegiste, te avisamos y respetamos tu precio.",
+    parrafos: ["Gracias: tu interés nos ayuda a decidir si lo lanzamos."],
+    destacado: "Si lo lanzamos, te avisamos y respetamos tu precio.",
     gracias: "",
     otras: "Ver otras soluciones",
+    compartir: "Invitá a alguien que también pasa horas sentado",
+    textoCompartir: "Mirá esto: un escritorio para la ventana, para trabajar un rato de pie.",
   },
 
   contacto: {
@@ -236,7 +244,7 @@ export const copy = {
 
   pie: {
     // SUGERIDO — principio fundamental del brief
-    lema: "Transformamos espacios desaprovechados en nuevas posibilidades.",
+    lema: "No cambies tu escritorio. Cambiá tu rutina.",
     privacidad: "Privacidad",
   },
 } as const;

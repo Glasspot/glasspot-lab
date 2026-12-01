@@ -32,7 +32,7 @@ const DEMO_PHOTO = "/demo/foto-demo.jpg";
  *   ?simular=error|demora|lento                 → fuerza el comportamiento de la
  *                                                 generación simulada
  */
-export function Experience({ slug }: { slug: string }) {
+export function Experience({ slug, embebido = false }: { slug: string; embebido?: boolean }) {
   const product = getProduct(slug)!;
   const params = useSearchParams();
   const pasoParam = params.get("paso") as Step | null;
@@ -78,9 +78,21 @@ export function Experience({ slug }: { slug: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pasoParam]);
 
+  const contenedor = useRef<HTMLDivElement>(null);
+  const primerPaso = useRef(true);
   useEffect(() => {
+    if (embebido) {
+      // Dentro de la página única: al cambiar de paso, llevamos la vista al comienzo del bloque.
+      if (primerPaso.current) {
+        primerPaso.current = false;
+        return;
+      }
+      const top = (contenedor.current?.getBoundingClientRect().top ?? 0) + window.scrollY - 16;
+      window.scrollTo({ top, behavior: "smooth" });
+      return;
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [step]);
+  }, [step, embebido]);
 
   const iniciado = useRef(false);
   useEffect(() => {
@@ -91,7 +103,7 @@ export function Experience({ slug }: { slug: string }) {
   }, []);
 
   return (
-    <div className="mx-auto max-w-xl px-5">
+    <div ref={contenedor} className={embebido ? "scroll-mt-4" : "mx-auto max-w-xl px-5"}>
       <PageViewTracker page={`experiencia:${step}`} product={product.slug} />
       {mode !== "normal" && (
         <p className="mb-4 rounded-lg bg-gris-1 px-3 py-2 text-xs text-gris-4">

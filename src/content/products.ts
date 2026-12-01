@@ -94,15 +94,11 @@ export const products: Product[] = [
     orbita3d: "305deg 72deg auto",
     ar: true,
     frasesEspera: [
-      "Tu ventana puede ser tu escritorio.",
-      "Trabajá con luz natural.",
-      "Trabajá de pie, cortá el sedentarismo.",
-      "Sin perforar. Sin herramientas.",
-      "Se pliega cuando no lo usás.",
-      "Un escritorio donde antes no había nada.",
-      "Tomá tu café con vista.",
-      "Tu home office, en la ventana.",
-      "Cuando terminás, lo plegás y listo.",
+      "Que levantarte no sea otra tarea pendiente.",
+      "Cambiá de postura. Cambiá de paisaje.",
+      "Tu próxima reunión, con luz natural.",
+      "Se pliega y queda instalado.",
+      "Sin perforar.",
     ],
     // Fuente: Resumen ejecutivo Glasspot (nov-2026)
     bajada:
@@ -163,7 +159,7 @@ export const products: Product[] = [
       { nombre: "Tapa", valor: "Multilaminado de guatambú, 18 mm" },
       { nombre: "Medidas de la tapa", valor: "40 × 30 cm" },
       { nombre: "Altura total", valor: "13,4 cm (tapa + ventosas)" },
-      { nombre: "Carga máxima", valor: "Hasta 40 kg" },
+      { nombre: "Carga", valor: "En ensayo: publicamos el valor validado antes de lanzar" },
       { nombre: "Fijación", valor: "Ventosas dobles de vacío" },
       {
         nombre: "Superficies",
@@ -217,7 +213,7 @@ export const products: Product[] = [
   },
   {
     slug: "tender",
-    activo: true,
+    activo: false, // 01/12/2026: tender descartado (reposicionamiento). Se conserva en el código.
     estado: "disponible",
     modelo3d: "/productos/tender/3d/tender.glb",
     frasesEspera: [

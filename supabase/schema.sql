@@ -135,12 +135,13 @@ create or replace function public.panel_respuestas(desde timestamptz)
 returns table (producto text, pregunta text, respuesta text, sesiones bigint)
 language sql stable security definer set search_path = public as $$
   select producto, nombre,
-    coalesce(props->>'answer', props->>'method', props->>'usage', props->>'source', props->>'channel', '—'),
+    coalesce(props->>'answer', props->>'method', props->>'section', props->>'hours', props->>'question', props->>'usage', props->>'source', props->>'channel', '—'),
     count(distinct sesion)
   from eventos
   where creado >= desde and nombre in (
     'perception_question_answered', 'usage_in_my_space_requested', 'photo_captured',
-    'reserve_declined', 'model3d_viewed', 'result_shared')
+    'reserve_declined', 'model3d_viewed', 'result_shared', 'section_viewed', 'sitting_hours_set',
+    'micro_pause_started', 'micro_pause_completed', 'faq_opened', 'evidence_source_clicked', 'ar_opened')
   group by 1, 2, 3 order by 1, 2, 4 desc
 $$;
 
