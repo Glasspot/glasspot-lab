@@ -111,7 +111,7 @@ export const copy = {
   },
 
   compartir: {
-    boton: "Mandáselo a quien no se levanta de la silla",
+    boton: "Mandáselo a ese que vive atornillado a la silla",
     // {producto} se reemplaza por el nombre del producto en minúsculas
     texto: "Me acordé de vos 👀 Un {producto} para trabajar un rato de pie.",
     preparando: "Preparando imagen…",
@@ -199,7 +199,7 @@ export const copy = {
     destacado: "Si lo lanzamos, te avisamos y respetamos tu precio.",
     gracias: "",
     otras: "Ver otras soluciones",
-    compartir: "Mandáselo a quien no se levanta de la silla",
+    compartir: "Mandáselo a ese que vive atornillado a la silla",
     textoCompartir: "Me acordé de vos 👀 Un escritorio de ventana para trabajar un rato de pie.",
   },
 
