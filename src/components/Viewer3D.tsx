@@ -13,6 +13,43 @@ declare module "react" {
   }
 }
 
+type Mat = {
+  pbrMetallicRoughness: {
+    baseColorFactor: number[];
+    roughnessFactor: number;
+    setBaseColorFactor: (c: number[]) => void;
+    setRoughnessFactor: (r: number) => void;
+  };
+};
+
+/**
+ * Colores más vivos para la realidad aumentada en iPhone: más saturación, un
+ * poco menos de luminosidad y superficies más mate. Devuelve una función que
+ * deja los materiales como estaban.
+ */
+function colorParaAR(el: HTMLElement): (() => void) | null {
+  const mats = (el as HTMLElement & { model?: { materials: Mat[] } }).model?.materials;
+  if (!mats?.length) return null;
+  const originales = mats.map((m) => ({
+    color: [...m.pbrMetallicRoughness.baseColorFactor],
+    rugosidad: m.pbrMetallicRoughness.roughnessFactor,
+  }));
+  for (const m of mats) {
+    const [r, g, b, a] = m.pbrMetallicRoughness.baseColorFactor;
+    const gris = (r + g + b) / 3;
+    const sat = 1.35; // saturación
+    const luz = 0.72; // luminosidad (los colores están en espacio lineal)
+    const ajustar = (c: number) => Math.min(1, Math.max(0, (gris + (c - gris) * sat) * luz));
+    m.pbrMetallicRoughness.setBaseColorFactor([ajustar(r), ajustar(g), ajustar(b), a]);
+    m.pbrMetallicRoughness.setRoughnessFactor(Math.min(1, m.pbrMetallicRoughness.roughnessFactor + 0.25));
+  }
+  return () =>
+    mats.forEach((m, i) => {
+      m.pbrMetallicRoughness.setBaseColorFactor(originales[i].color);
+      m.pbrMetallicRoughness.setRoughnessFactor(originales[i].rugosidad);
+    });
+}
+
 /** Visor 3D del producto (Google model-viewer). Se carga solo en el navegador. */
 export function Viewer3D({
   src,
@@ -66,7 +103,13 @@ export function Viewer3D({
     if (!el?.activateAR) return;
     setArAviso(null);
     track("ar_opened", { product });
-    el.activateAR().catch(() => setArAviso(copy.ar.fallo));
+    // En iPhone, la realidad aumentada (Quick Look) ilumina mucho más fuerte que
+    // el visor y los colores se ven lavados. Solo para esa exportación,
+    // reforzamos los colores y quitamos brillo; después se restauran.
+    const restaurar = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? colorParaAR(el) : null;
+    el.activateAR()
+      .catch(() => setArAviso(copy.ar.fallo))
+      .finally(() => restaurar?.());
   }
 
   useEffect(() => {
