@@ -14,14 +14,10 @@ import { Carrusel, type FotoCarrusel } from "./Carrusel";
 import { VideoReal } from "./VideoReal";
 import {
   CajaDeZapatos,
-  CambiaDePaisaje,
-  DesplegarYEmpezar,
   LaMesada,
   Levantate,
   LibrosApilados,
   Movete,
-  PlegadoConCortina,
-  PrepararCadaVez,
   Sentate,
 } from "./Ilustraciones";
 
@@ -48,6 +44,10 @@ const FOTOS_REALES: FotoCarrusel[] = [
 ];
 
 const PREGUNTAS: Pregunta[] = [
+  {
+    p: "¿Cómo es el escritorio?",
+    r: "Una tapa de guatambú multilaminado de 18 mm, de 40 × 30 cm, que se fija al vidrio con ventosas dobles de vacío y se pliega sin desinstalarla. No se perfora nada.",
+  },
   {
     p: "¿Reemplaza a mi escritorio?",
     r: "No. Es un complemento: tu escritorio de siempre sigue siendo parte del día. Glasspot te da otro lugar para hacer algunas tareas de pie y cambiar de postura.",
@@ -182,37 +182,12 @@ export function PaginaUnica() {
       <Seccion id="producto" etiqueta="El escritorio de ventana" className="mx-auto max-w-5xl px-5 pt-20 sm:pt-28">
         <Etiqueta>El escritorio de ventana</Etiqueta>
         <Titulo>Que levantarte no sea otra tarea pendiente.</Titulo>
-        <div className="mt-8 grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
-          <div>
-            <PrepararCadaVez titulo="Preparar cada vez" className="w-full rounded-2xl border border-gris-1" />
-            <p className="mt-3 text-lg font-light">Antes: preparar cada vez.</p>
-            <p className="mt-1 text-sm text-gris-4">Buscar, apilar, acomodar y volver a guardar.</p>
-          </div>
-          <span aria-hidden className="hidden text-3xl font-light text-gris-3 sm:block">→</span>
-          <div>
-            <DesplegarYEmpezar titulo="Desplegar y empezar" className="w-full rounded-2xl border border-gris-1" />
-            <p className="mt-3 text-lg font-light">Con Glasspot: desplegar y empezar.</p>
-            <p className="mt-1 text-sm text-gris-4">Queda instalado en el vidrio, listo para la próxima vez.</p>
-          </div>
-        </div>
+        <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-gris-4">
+          Queda instalado en el vidrio, listo para cuando lo necesitás. Lo desplegás y empezás; cuando terminás, lo
+          plegás y cerrás la cortina. Sin ocupar lugar en el piso, con luz natural y otra vista.
+        </p>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-3">
-          {[
-            { C: DesplegarYEmpezar, t: "Siempre listo.", d: "No hay que armarlo en cada pausa." },
-            { C: PlegadoConCortina, t: "Plegalo y seguí.", d: "Sacás la notebook, plegás la tapa y cerrás la cortina." },
-            { C: CambiaDePaisaje, t: "Cambiá de paisaje.", d: "Luz natural y vista mientras trabajás." },
-          ].map(({ C, t, d }) => (
-            <div key={t} className="flex gap-4 sm:block">
-              <C titulo={t} className="w-28 shrink-0 rounded-xl border border-gris-1 sm:w-full sm:rounded-2xl" />
-              <div>
-                <p className="text-lg font-light sm:mt-3">{t}</p>
-                <p className="mt-1 text-sm text-gris-4">{d}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:gap-4">
+        <div className="mx-auto mt-8 grid max-w-3xl grid-cols-2 gap-3 sm:gap-4">
           <figure>
             <VideoReal
               id="ventana"
@@ -248,19 +223,6 @@ export function PaginaUnica() {
           )}
         </div>
 
-        <div className="mx-auto mt-6 grid max-w-3xl grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-          {[
-            ["Tapa", "Guatambú multilaminado, 18 mm"],
-            ["Medidas", "40 × 30 cm"],
-            ["Fijación", "Ventosas dobles de vacío"],
-            ["Instalación", "Sin perforar"],
-          ].map(([k, v]) => (
-            <div key={k} className="rounded-2xl border border-gris-1 bg-white p-4">
-              <p className="text-[11px] uppercase tracking-[0.16em] text-gris-3">{k}</p>
-              <p className="mt-1">{v}</p>
-            </div>
-          ))}
-        </div>
       </Seccion>
 
       {/* 06 · PROBARLO */}
@@ -268,50 +230,26 @@ export function PaginaUnica() {
         <ProbarEnTuVentana />
       </Seccion>
 
-      {/* 07 · HISTORIA */}
+      {/* 07 · HISTORIA + PROTOTIPOS REALES */}
       <Seccion id="historia" etiqueta="Nuestra historia" className="mx-auto max-w-5xl px-5 pt-20 sm:pt-28">
         <Etiqueta>Glasspot Lab</Etiqueta>
         <Titulo>También nos pasa.</Titulo>
-        <div className="mt-8 grid gap-8 sm:grid-cols-[1fr_1.1fr] sm:gap-12">
-          <div>
-            <p className="text-[17px] leading-relaxed text-gris-4">
-              Nos sentamos a trabajar. Una reunión se convierte en tres. Cuando miramos el reloj, pasaron horas.
-              Glasspot nació de esa experiencia: no queremos imponerte una postura ni venderte una transformación
-              imposible. Queremos que un cambio chico sea fácil de repetir todos los días.
+        <div className="mt-6 grid gap-8 sm:grid-cols-2 sm:gap-12">
+          <p className="text-[17px] leading-relaxed text-gris-4">
+            Nos sentamos a trabajar. Una reunión se convierte en tres. Cuando miramos el reloj, pasaron horas.
+            Glasspot nació de esa experiencia: no queremos imponerte una postura ni venderte una transformación
+            imposible. Queremos que un cambio chico sea fácil de repetir todos los días.
+          </p>
+          <blockquote className="border-l-2 border-tinta pl-5">
+            <p className="text-xl font-light leading-snug">
+              “Somos un grupo de personas comunes y corrientes que pasan por este problema diariamente y que
+              quieren compartir una solución para el resto de las personas que están en la misma situación.”
             </p>
-            <blockquote className="mt-8 border-l-2 border-tinta pl-5">
-              <p className="text-xl font-light leading-snug">
-                “Somos un grupo de personas comunes y corrientes que pasan por este problema diariamente y que
-                quieren compartir una solución para el resto de las personas que están en la misma situación.”
-              </p>
-              <footer className="mt-3 text-sm text-gris-3">Equipo de Glasspot Lab</footer>
-            </blockquote>
-          </div>
-          <div>
-            <ol className="relative space-y-6 border-l border-gris-2 pl-6">
-              {[
-                ["Julio 2025", "Primer concepto: una tapa plegable para la ventana, sujeta con ventosas dobles."],
-                ["Octubre 2025", "Buscamos fabricantes y nos ocupamos de un riesgo real: ventosas expuestas al sol y a la temperatura."],
-                ["Diciembre 2025", "Comparamos materiales y muestras de ventosas. El motivo ya estaba claro: pausas y trabajo de pie."],
-                ["2026", "Prototipos, ventosas y materiales a prueba, antes de prometer nada."],
-                ["Hoy", "Abrimos el Lab: te mostramos lo que hicimos y te preguntamos si te sirve."],
-              ].map(([f, t]) => (
-                <li key={f} className="relative">
-                  <span aria-hidden className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full bg-tinta" />
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-gris-3">{f}</p>
-                  <p className="mt-1 text-[15px] leading-relaxed">{t}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
+            <footer className="mt-3 text-sm text-gris-3">Equipo de Glasspot Lab</footer>
+          </blockquote>
         </div>
-      </Seccion>
-
-      {/* 07b · PROTOTIPOS REALES */}
-      <Seccion id="prototipos" etiqueta="Prototipos reales" className="mx-auto max-w-5xl px-5 pt-16 sm:pt-20">
-        <Etiqueta>Sin renders</Etiqueta>
-        <p className="mt-3 text-2xl sm:text-3xl font-light tracking-tight">Prototipos reales, en ventanas reales.</p>
-        <div className="mt-6">
+        <p className="mt-12 text-2xl sm:text-3xl font-light tracking-tight">Prototipos reales, en ventanas reales.</p>
+        <div id="prototipos" className="mt-6">
           <Carrusel fotos={FOTOS_REALES} />
         </div>
       </Seccion>
@@ -323,53 +261,53 @@ export function PaginaUnica() {
         <ReservaInline />
       </Seccion>
 
-      {/* 09 · EVIDENCIA */}
-      <Seccion id="evidencia" etiqueta="Lo que dice la evidencia" className="mx-auto max-w-5xl px-5 pt-20 sm:pt-28">
+      {/* 09 · EVIDENCIA (compacta) */}
+      <Seccion id="evidencia" etiqueta="Lo que dice la evidencia" className="mx-auto max-w-5xl px-5 pt-20 sm:pt-24">
         <Etiqueta>Lo que dice la evidencia</Etiqueta>
-        <Titulo>Datos que abren preguntas, no promesas.</Titulo>
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-3xl border border-gris-1 bg-white p-6">
-            <p className="text-5xl font-light tracking-tight">31%</p>
-            <p className="mt-3 text-[15px] leading-relaxed">
-              de los adultos del mundo no alcanzó en 2022 la actividad física recomendada: unos 1.800 millones de personas.
-            </p>
-            <p className="mt-4 text-xs text-gris-3 leading-relaxed">
-              Actividad insuficiente no es lo mismo que pasar horas sentado.{" "}
+        <div className="mt-5 grid grid-cols-3 gap-3 sm:gap-6">
+          {[
+            ["31%", "de los adultos no llega a la actividad física recomendada"],
+            ["63,7 min", "menos sentados por día con pausas y escritorio para estar de pie"],
+            ["≤ 10 min", "de pausa: un poco más de energía y menos fatiga"],
+          ].map(([n, t]) => (
+            <div key={n} className="border-t border-tinta pt-3">
+              <p className="text-2xl sm:text-4xl font-light tracking-tight">{n}</p>
+              <p className="mt-1 text-xs sm:text-sm leading-snug text-gris-4">{t}</p>
+            </div>
+          ))}
+        </div>
+        <details
+          className="group mt-5 rounded-2xl border border-gris-1 bg-white px-5"
+        >
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-sm">
+            Ver contexto y fuentes
+            <span aria-hidden className="text-lg font-light text-gris-3 transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <ul className="space-y-3 pb-5 text-sm leading-relaxed text-gris-4">
+            <li>
+              <strong className="font-medium text-tinta">31%:</strong> unos 1.800 millones de adultos no alcanzaron en
+              2022 la actividad física recomendada. Actividad insuficiente no es lo mismo que pasar horas sentado.{" "}
               <Fuente id="oms" href="https://www.who.int/news/item/26-06-2024-nearly-1.8-billion-adults-at-risk-of-disease-from-not-doing-enough-physical-activity">
                 OMS, 2024
               </Fuente>
-            </p>
-          </div>
-          <div className="rounded-3xl border border-gris-1 bg-white p-6">
-            <p className="text-5xl font-light tracking-tight">63,7 min</p>
-            <p className="mt-3 text-[15px] leading-relaxed">
-              menos por día pasaron sentados oficinistas que, durante 12 meses, combinaron un programa de pausas con
-              un escritorio para estar de pie.
-            </p>
-            <p className="mt-4 text-xs text-gris-3 leading-relaxed">
-              Ensayo con 756 personas. No es un resultado de Glasspot.{" "}
+            </li>
+            <li>
+              <strong className="font-medium text-tinta">63,7 min:</strong> ensayo de 12 meses con 756 oficinistas que
+              combinaron un programa de pausas con un escritorio regulable. No es un resultado de Glasspot.{" "}
               <Fuente id="bmj" href="https://doi.org/10.1136/bmj-2021-069288">
                 Edwardson et al., BMJ 2022
               </Fuente>
-            </p>
-          </div>
-          <div className="rounded-3xl border border-gris-1 bg-white p-6">
-            <p className="text-5xl font-light tracking-tight">≤ 10 min</p>
-            <p className="mt-3 text-[15px] leading-relaxed">
-              Las micropausas de hasta 10 minutos se asociaron con un poco más de energía y un poco menos de fatiga.
-            </p>
-            <p className="mt-4 text-xs text-gris-3 leading-relaxed">
-              Revisión de 22 estudios (2.335 personas); efecto pequeño y sin mejora general del rendimiento.{" "}
+            </li>
+            <li>
+              <strong className="font-medium text-tinta">≤ 10 min:</strong> revisión de 22 estudios (2.335 personas):
+              efecto pequeño en energía y fatiga, sin mejora general del rendimiento.{" "}
               <Fuente id="plos" href="https://doi.org/10.1371/journal.pone.0272460">
                 Albulescu et al., PLOS ONE 2022
               </Fuente>
-            </p>
-          </div>
-        </div>
-        <p className="mt-6 max-w-2xl text-sm text-gris-3 leading-relaxed">
-          Glasspot es una herramienta, no un tratamiento. No reemplaza el ejercicio ni la consulta con un
-          profesional de la salud.
-        </p>
+            </li>
+            <li>Glasspot es una herramienta, no un tratamiento. No reemplaza el ejercicio ni la consulta con un profesional.</li>
+          </ul>
+        </details>
       </Seccion>
 
       {/* 10 · PREGUNTAS */}
