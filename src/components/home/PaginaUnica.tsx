@@ -11,7 +11,6 @@ import { ReservaInline } from "./ReservaInline";
 import { CtaFija } from "./CtaFija";
 import { Preguntas, type Pregunta } from "./Preguntas";
 import { Fuente } from "./Fuente";
-import { CajaDeZapatos, LaMesada, Levantate, LibrosApilados, Movete, Sentate } from "./Ilustraciones";
 
 /**
  * Página única — lenguaje "cuaderno de proyecto": papel, cuadrícula y bocetos.
@@ -26,12 +25,13 @@ function Titulo({ children }: { children: React.ReactNode }) {
   return <h2 className="mt-3 text-[28px] leading-[1.12] sm:text-[44px] font-light tracking-tight">{children}</h2>;
 }
 
-function Bocetos({ items }: { items: { C: (p: { titulo: string; className?: string }) => React.ReactNode; t: string; d: string }[] }) {
+function Bocetos({ items }: { items: { src: string; alt: string; t: string; d: string }[] }) {
   return (
     <div className="mt-7 grid grid-cols-3 gap-3 sm:gap-5">
-      {items.map(({ C, t, d }) => (
+      {items.map(({ src, alt, t, d }) => (
         <div key={t}>
-          <C titulo={t} className="w-full rounded-xl sm:rounded-2xl border border-gris-1" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt={alt} loading="lazy" className="aspect-[4/3] w-full rounded-xl sm:rounded-2xl border border-gris-1 object-cover" />
           <p className="mt-2 text-[15px] sm:text-lg font-light leading-tight">{t}</p>
           <p className="mt-1 text-xs sm:text-sm text-gris-4 leading-snug">{d}</p>
         </div>
@@ -147,9 +147,9 @@ export function PaginaUnica() {
         <Titulo>¿Alguna vez improvisaste un escritorio para trabajar de pie?</Titulo>
         <Bocetos
           items={[
-            { C: CajaDeZapatos, t: "Una caja de zapatos.", d: "Lo que había a mano." },
-            { C: LibrosApilados, t: "Libros apilados.", d: "Otra altura, sin otro mueble." },
-            { C: LaMesada, t: "La mesada.", d: "Cambiar de lugar." },
+            { src: "/bocetos/caja-de-zapatos.jpg", alt: "Boceto: notebook sobre una caja de zapatos encima de una mesa", t: "Una caja de zapatos.", d: "Lo que había a mano." },
+            { src: "/bocetos/libros-apilados.jpg", alt: "Boceto: notebook sobre una pila de libros", t: "Libros apilados.", d: "Otra altura, sin otro mueble." },
+            { src: "/bocetos/la-mesada.jpg", alt: "Boceto: notebook sobre la mesada de la cocina", t: "La mesada.", d: "Cambiar de lugar." },
           ]}
         />
         <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-gris-4">
@@ -182,9 +182,9 @@ export function PaginaUnica() {
         <Titulo>Un complemento. No un reemplazo.</Titulo>
         <Bocetos
           items={[
-            { C: Sentate, t: "Sentate.", d: "Tu escritorio de siempre." },
-            { C: Levantate, t: "Levantate.", d: "Un rato de pie, en la ventana." },
-            { C: Movete, t: "Movete.", d: "En las pausas, a tu ritmo." },
+            { src: "/bocetos/sentate.jpg", alt: "Boceto: persona sentada trabajando en un escritorio", t: "Sentate.", d: "Tu escritorio de siempre." },
+            { src: "/bocetos/levantate.jpg", alt: "Boceto: persona de pie trabajando con la notebook sobre el escritorio de ventana", t: "Levantate.", d: "Un rato de pie, en la ventana." },
+            { src: "/bocetos/movete.jpg", alt: "Boceto: persona estirándose junto a la ventana con el escritorio plegado", t: "Movete.", d: "En las pausas, a tu ritmo." },
           ]}
         />
         <div className="mt-7">
