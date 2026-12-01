@@ -111,7 +111,9 @@ export function Viewer3D({
             interaction-prompt="auto"
             touch-action="pan-y"
             {...(ar
-              ? { ar: "", "ar-modes": "webxr scene-viewer quick-look", "ar-placement": "wall", "ar-scale": "fixed" }
+              ? // `ar` coincide con una propiedad del elemento: React 19 la asigna como
+                // propiedad, así que tiene que ser true (con "" quedaría desactivada).
+                { ar: true, "ar-modes": "webxr scene-viewer quick-look", "ar-placement": "wall", "ar-scale": "fixed" }
               : {})}
             style={{ width: "100%", height: "100%", backgroundColor: "transparent" }}
           >
