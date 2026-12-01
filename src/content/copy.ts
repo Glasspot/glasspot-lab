@@ -99,7 +99,7 @@ export const copy = {
   },
 
   ar: {
-    boton: "Probalo en tu ventana, en tamaño real",
+    boton: "Verlo con realidad aumentada",
     ayuda: "Apuntá el celular a la pared o al marco, al lado del vidrio, y movelo despacio hasta que aparezca. El vidrio solo cuesta detectarlo.",
     fallo: "Tu celular no pudo abrir la realidad aumentada. Probá desde el navegador del teléfono (Chrome o Safari).",
   },

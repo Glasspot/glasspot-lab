@@ -44,7 +44,9 @@ export function Viewer3D({
     // Instagram/Facebook en iPhone no pueden abrir la realidad aumentada.
     const internoIos = /Instagram|FBAN|FBAV|FB_IAB/i.test(ua) && /iPhone|iPad|iPod/i.test(ua);
     const revisar = () => setArDisponible(!!el.canActivateAR && !internoIos);
+    // model-viewer calcula canActivateAR de forma asíncrona: revisamos varias veces.
     revisar();
+    const timers = [300, 1000, 2500, 5000].map((ms) => setTimeout(revisar, ms));
     el.addEventListener("load", revisar);
     const onStatus = (e: Event) => {
       const status = (e as CustomEvent).detail?.status as string;
@@ -53,6 +55,7 @@ export function Viewer3D({
     };
     el.addEventListener("ar-status", onStatus);
     return () => {
+      timers.forEach(clearTimeout);
       el.removeEventListener("load", revisar);
       el.removeEventListener("ar-status", onStatus);
     };

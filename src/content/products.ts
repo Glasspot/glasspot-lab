@@ -92,7 +92,7 @@ export const products: Product[] = [
     estado: "disponible",
     modelo3d: "/productos/escritorio/3d/escritorio-v2.glb",
     orbita3d: "305deg 72deg auto",
-    ar: "prueba",
+    ar: true,
     frasesEspera: [
       "Tu ventana puede ser tu escritorio.",
       "Trabajá con luz natural.",
