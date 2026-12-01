@@ -10,6 +10,8 @@ import { ReservaInline } from "./ReservaInline";
 import { CtaFija } from "./CtaFija";
 import { Preguntas, type Pregunta } from "./Preguntas";
 import { Fuente } from "./Fuente";
+import { Carrusel, type FotoCarrusel } from "./Carrusel";
+import { VideoReal } from "./VideoReal";
 import {
   CajaDeZapatos,
   CambiaDePaisaje,
@@ -23,27 +25,6 @@ import {
   Sentate,
 } from "./Ilustraciones";
 
-/**
- * Espacios reservados para material real que falta (fotos y video del
- * fundador y del prototipo). En true se muestran recuadros punteados para
- * revisar la página; antes de publicarla para todos, reemplazar o poner en false.
- */
-const MOSTRAR_ESPACIOS = true;
-
-function Espacio({ texto, className = "" }: { texto: string; className?: string }) {
-  if (!MOSTRAR_ESPACIOS) return null;
-  return (
-    <div
-      className={`flex items-center justify-center rounded-2xl border-2 border-dashed border-gris-2 bg-white/60 p-6 text-center text-sm text-gris-3 ${className}`}
-    >
-      <span>
-        <span className="block text-[11px] uppercase tracking-[0.18em]">Espacio reservado</span>
-        <span className="mt-1 block">{texto}</span>
-      </span>
-    </div>
-  );
-}
-
 function Etiqueta({ children }: { children: React.ReactNode }) {
   return <p className="text-[11px] uppercase tracking-[0.2em] text-gris-3">{children}</p>;
 }
@@ -52,17 +33,19 @@ function Titulo({ children, className = "" }: { children: React.ReactNode; class
   return <h2 className={`mt-3 text-[30px] leading-[1.1] sm:text-5xl font-light tracking-tight ${className}`}>{children}</h2>;
 }
 
-function Foto({ src, alt, nota, className = "" }: { src: string; alt: string; nota: string; className?: string }) {
-  return (
-    <figure className={`relative overflow-hidden rounded-2xl border border-gris-1 bg-white ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} loading="lazy" className="h-full w-full object-cover" />
-      <figcaption className="absolute left-3 top-3 rounded-full bg-papel/90 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-gris-4">
-        {nota}
-      </figcaption>
-    </figure>
-  );
-}
+const R = "/productos/escritorio/real/";
+const FOTOS_REALES: FotoCarrusel[] = [
+  { src: R + "ventana-verde.jpg", alt: "Notebook sobre el escritorio en una ventana con árboles", pie: "Con vista a los árboles" },
+  { src: R + "trabajando.jpg", alt: "Persona trabajando con su notebook junto a la ventana", pie: "Un rato de trabajo junto al vidrio" },
+  { src: R + "vista-ciudad.jpg", alt: "Escritorio desplegado frente a la ciudad", pie: "Otra postura, otro paisaje" },
+  { src: R + "notebook-noche.jpg", alt: "Notebook encendida sobre el escritorio, de noche", pie: "También de noche" },
+  { src: R + "desayuno.jpg", alt: "Desayuno sobre el escritorio al sol", pie: "Y para el desayuno" },
+  { src: "/productos/escritorio/usos/decorativo-real.jpg", alt: "Mate y parlante sobre el escritorio", pie: "Un lugar más en tu casa" },
+  { src: R + "living.jpg", alt: "Living con el escritorio instalado en la ventana", pie: "Sin ocupar lugar en el piso" },
+  { src: R + "plegado-lateral.jpg", alt: "Escritorio plegado contra el vidrio, con sus ventosas", pie: "Plegado contra el vidrio" },
+  { src: R + "ventosas.jpg", alt: "Detalle de las ventosas dobles y la bisagra", pie: "Ventosas dobles de vacío" },
+  { src: R + "en-la-mano.jpg", alt: "El escritorio sostenido en la mano", pie: "Compacto: 40 × 30 cm" },
+];
 
 const PREGUNTAS: Pregunta[] = [
   {
@@ -229,10 +212,29 @@ export function PaginaUnica() {
           ))}
         </div>
 
-        <Espacio
-          className="mx-auto mt-10 aspect-video max-w-3xl"
-          texto="Video corto real: desplegar el escritorio, trabajar de pie, plegarlo y cerrar la cortina (15–25 s)."
-        />
+        <div className="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:gap-4">
+          <figure>
+            <VideoReal
+              id="ventana"
+              src="/productos/escritorio/real/video-ventana.mp4"
+              poster="/productos/escritorio/real/video-ventana.jpg"
+              alt="Video real: el prototipo instalado en una ventana con una notebook"
+              className="aspect-[9/16]"
+            />
+            <figcaption className="mt-2 text-sm text-gris-4">En la ventana, listo para usar.</figcaption>
+          </figure>
+          <figure>
+            <VideoReal
+              id="plegado"
+              src="/productos/escritorio/real/video-plegado.mp4"
+              poster="/productos/escritorio/real/video-plegado.jpg"
+              alt="Video real: se pliega la tapa y se baja la cortina"
+              className="aspect-[9/16]"
+            />
+            <figcaption className="mt-2 text-sm text-gris-4">Lo plegás y bajás la cortina.</figcaption>
+          </figure>
+        </div>
+        <p className="mx-auto mt-2 max-w-3xl text-xs text-gris-3">Videos reales del prototipo, sin edición.</p>
 
         <div className="mx-auto mt-6 max-w-3xl">
           {product.modelo3d && (
@@ -282,9 +284,8 @@ export function PaginaUnica() {
                 “Somos un grupo de personas comunes y corrientes que pasan por este problema diariamente y que
                 quieren compartir una solución para el resto de las personas que están en la misma situación.”
               </p>
-              <footer className="mt-3 text-sm text-gris-3">Martín Pessini, fundador de Glasspot</footer>
+              <footer className="mt-3 text-sm text-gris-3">Equipo de Glasspot Lab</footer>
             </blockquote>
-            <Espacio className="mt-8 aspect-[4/3]" texto="Foto de Martín con el prototipo (natural, sin pose de estudio)." />
           </div>
           <div>
             <ol className="relative space-y-6 border-l border-gris-2 pl-6">
@@ -302,11 +303,16 @@ export function PaginaUnica() {
                 </li>
               ))}
             </ol>
-            <div className="mt-8 grid grid-cols-2 gap-3">
-              <Foto src="/productos/escritorio/usos/decorativo-real.jpg" alt="Prototipo instalado en una ventana, con un mate y un parlante" nota="Prototipo real" className="aspect-[4/5]" />
-              <Foto src="/productos/escritorio/usos/plegado-real.jpg" alt="Prototipo plegado contra el vidrio" nota="Prototipo plegado" className="aspect-[4/5]" />
-            </div>
           </div>
+        </div>
+      </Seccion>
+
+      {/* 07b · PROTOTIPOS REALES */}
+      <Seccion id="prototipos" etiqueta="Prototipos reales" className="mx-auto max-w-5xl px-5 pt-16 sm:pt-20">
+        <Etiqueta>Sin renders</Etiqueta>
+        <p className="mt-3 text-2xl sm:text-3xl font-light tracking-tight">Prototipos reales, en ventanas reales.</p>
+        <div className="mt-6">
+          <Carrusel fotos={FOTOS_REALES} />
         </div>
       </Seccion>
 

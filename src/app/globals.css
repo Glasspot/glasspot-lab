@@ -132,3 +132,11 @@ body {
 html {
   scroll-behavior: smooth;
 }
+
+/* Carrusel sin barra de desplazamiento visible */
+.carrusel {
+  scrollbar-width: none;
+}
+.carrusel::-webkit-scrollbar {
+  display: none;
+}
