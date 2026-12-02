@@ -27,14 +27,15 @@ function Titulo({ children }: { children: React.ReactNode }) {
 }
 
 function Bocetos({ items }: { items: { src: string; alt: string; t: string; d: string }[] }) {
+  // Celular: tarjetas grandes que se deslizan de costado. Compu: tres columnas.
   return (
-    <div className="mt-7 grid grid-cols-3 gap-3 sm:gap-5">
+    <div className="carrusel -mx-5 mt-7 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0">
       {items.map(({ src, alt, t, d }) => (
-        <div key={t}>
+        <div key={t} className="w-[74%] shrink-0 snap-center sm:w-auto">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={alt} loading="lazy" className="aspect-[4/3] w-full rounded-xl sm:rounded-2xl border border-gris-1 object-cover" />
-          <p className="mt-2 text-[15px] sm:text-lg font-light leading-tight">{t}</p>
-          <p className="mt-1 text-xs sm:text-sm text-gris-4 leading-snug">{d}</p>
+          <img src={src} alt={alt} loading="lazy" className="aspect-[4/3] w-full rounded-2xl border border-gris-1 object-cover" />
+          <p className="mt-3 text-lg font-light leading-tight">{t}</p>
+          <p className="mt-1 text-sm text-gris-4 leading-snug">{d}</p>
         </div>
       ))}
     </div>
