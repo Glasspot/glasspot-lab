@@ -19,42 +19,42 @@ const ESCENAS: Escena[] = [
     alt: "Persona trabajando de pie con su notebook sobre un escritorio fijado al vidrio de una puerta ventana",
     pie: "Trabajá un rato de pie, junto a la luz.",
     notas: [
-      { x: 82, y: 51, texto: "A la altura de tus codos", ly: 32 },
-      { x: 88, y: 58.5, texto: "Se fija al vidrio, sin perforar", ly: 76 },
+      { x: 82, y: 51, texto: "Notebook a la altura justa", ly: 32 },
+      { x: 88, y: 58.5, texto: "Ventosas al vidrio. Cero agujeros.", ly: 76 },
     ],
   },
   {
     src: E + "videollamada.jpg",
     alt: "Persona en una videollamada, de pie, con la notebook sobre el escritorio de ventana",
-    pie: "Tus reuniones, de pie.",
-    notas: [{ x: 88, y: 49.5, texto: "Cambiás de postura sin cortar la llamada", ly: 30 }],
+    pie: "Cambiás de postura sin cortar la llamada.",
+    notas: [{ x: 88, y: 49.5, texto: "Podés tener tus reuniones de pie", ly: 30 }],
   },
   {
     src: E + "vista.jpg",
     alt: "Persona trabajando de pie frente a una puerta ventana con vista a un jardín",
     pie: "Con la vista que ya tenés.",
-    notas: [{ x: 62, y: 57, texto: "Trabajás mirando para afuera", ly: 38 }],
+    notas: [{ x: 62, y: 57, texto: "Tu oficina, con vista", ly: 38 }],
   },
   {
     src: E + "cafe.jpg",
     alt: "Persona de pie con un café junto al escritorio de ventana con su notebook",
     pie: "Queda instalado. Lo usás cuando querés.",
-    notas: [{ x: 70, y: 46.5, texto: "Siempre listo: no hay que armarlo", ly: 28 }],
+    notas: [{ x: 70, y: 46.5, texto: "Lo desplegás y arrancás", ly: 28 }],
   },
   {
     src: E + "plegado.jpg",
     alt: "Escritorio plegado contra el vidrio mientras una persona baja la cortina",
     pie: "¿Terminaste? Lo plegás y cerrás la cortina.",
     notas: [
-      { x: 39, y: 45, texto: "La cortina baja igual", ly: 24 },
-      { x: 28, y: 81, texto: "Plegado, queda en el vidrio", ly: 104 },
+      { x: 39, y: 45, texto: "La cortina baja como siempre", ly: 24 },
+      { x: 28, y: 81, texto: "Plegado, ni se nota", ly: 104 },
     ],
   },
   {
     src: E + "desayuno.jpg",
     alt: "Persona desayunando sentada junto a la ventana sobre el escritorio",
     pie: "Y a la mañana, desayuno con vista.",
-    notas: [{ x: 62, y: 75, texto: "Una mesita extra, sin ocupar el piso", ly: 56 }],
+    notas: [{ x: 62, y: 75, texto: "Mesa extra, para lo que se te ocurra", ly: 56 }],
   },
 ];
 
