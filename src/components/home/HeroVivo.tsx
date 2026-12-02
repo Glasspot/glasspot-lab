@@ -19,45 +19,42 @@ const ESCENAS: Escena[] = [
     alt: "Persona trabajando de pie con su notebook sobre un escritorio fijado al vidrio de una puerta ventana",
     pie: "Trabajá un rato de pie, junto a la luz.",
     notas: [
-      { x: 82, y: 51, texto: "Tapa de guatambú", ly: 36 },
-      { x: 88, y: 58.5, texto: "Ventosas al vidrio", ly: 74 },
+      { x: 82, y: 51, texto: "A la altura de tus codos", ly: 32 },
+      { x: 88, y: 58.5, texto: "Se fija al vidrio, sin perforar", ly: 76 },
     ],
   },
   {
     src: E + "videollamada.jpg",
     alt: "Persona en una videollamada, de pie, con la notebook sobre el escritorio de ventana",
     pie: "Tus reuniones, de pie.",
-    notas: [
-      { x: 88, y: 49.5, texto: "Tapa de guatambú", ly: 34 },
-      { x: 82, y: 58.5, texto: "Ventosas al vidrio", ly: 74 },
-    ],
-  },
-  {
-    src: E + "cafe.jpg",
-    alt: "Persona de pie con un café junto al escritorio de ventana con su notebook",
-    pie: "Queda instalado. Lo usás cuando querés.",
-    notas: [
-      { x: 70, y: 46.5, texto: "Tapa de guatambú", ly: 30 },
-      { x: 78, y: 55.5, texto: "Ventosas al vidrio", ly: 72 },
-    ],
+    notas: [{ x: 88, y: 49.5, texto: "Cambiás de postura sin cortar la llamada", ly: 30 }],
   },
   {
     src: E + "vista.jpg",
     alt: "Persona trabajando de pie frente a una puerta ventana con vista a un jardín",
     pie: "Con la vista que ya tenés.",
+    notas: [{ x: 62, y: 57, texto: "Trabajás mirando para afuera", ly: 38 }],
+  },
+  {
+    src: E + "cafe.jpg",
+    alt: "Persona de pie con un café junto al escritorio de ventana con su notebook",
+    pie: "Queda instalado. Lo usás cuando querés.",
+    notas: [{ x: 70, y: 46.5, texto: "Siempre listo: no hay que armarlo", ly: 28 }],
+  },
+  {
+    src: E + "plegado.jpg",
+    alt: "Escritorio plegado contra el vidrio mientras una persona baja la cortina",
+    pie: "¿Terminaste? Lo plegás y cerrás la cortina.",
     notas: [
-      { x: 62, y: 57, texto: "Tapa de guatambú", ly: 42 },
-      { x: 63, y: 61.5, texto: "Ventosas al vidrio", ly: 78 },
+      { x: 39, y: 45, texto: "La cortina baja igual", ly: 24 },
+      { x: 28, y: 81, texto: "Plegado, queda en el vidrio", ly: 104 },
     ],
   },
   {
     src: E + "desayuno.jpg",
     alt: "Persona desayunando sentada junto a la ventana sobre el escritorio",
-    pie: "Y también, para el desayuno.",
-    notas: [
-      { x: 62, y: 75, texto: "Tapa de guatambú", ly: 60 },
-      { x: 77, y: 82.5, texto: "Ventosas al vidrio", ly: 98 },
-    ],
+    pie: "Y a la mañana, desayuno con vista.",
+    notas: [{ x: 62, y: 75, texto: "Una mesita extra, sin ocupar el piso", ly: 56 }],
   },
 ];
 
@@ -158,7 +155,7 @@ export function HeroVivo() {
               {activa && (
                 <svg key={`n${i}`} viewBox="0 0 100 125" className="absolute inset-0 h-full w-full" aria-hidden>
                   {e.notas.map((nt, k) => {
-                    const lx = clamp(nt.x, 30, 70);
+                    const lx = clamp(nt.x, 32, 68);
                     const arriba = nt.ly < nt.y;
                     return (
                       <g key={k} className="nota" style={{ animationDelay: `${700 + k * 350}ms` }}>
@@ -166,7 +163,7 @@ export function HeroVivo() {
                           x1={nt.x}
                           y1={nt.y}
                           x2={lx}
-                          y2={nt.ly + (arriba ? 3.4 : -3.4)}
+                          y2={nt.ly + (arriba ? 5.5 : -5.5)}
                           stroke="#fff"
                           strokeWidth="0.45"
                           pathLength={1}
@@ -183,8 +180,8 @@ export function HeroVivo() {
                 e.notas.map((nt, k) => (
                   <span
                     key={`${i}-${k}`}
-                    className="nota absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-papel/92 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-tinta shadow-sm"
-                    style={{ left: `${clamp(nt.x, 30, 70)}%`, top: `${(nt.ly / 125) * 100}%`, animationDelay: `${900 + k * 350}ms` }}
+                    className="nota absolute w-max max-w-[62%] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-papel/95 px-3 py-1.5 text-center text-[12px] font-medium leading-snug text-tinta shadow-md shadow-black/10"
+                    style={{ left: `${clamp(nt.x, 32, 68)}%`, top: `${(nt.ly / 125) * 100}%`, animationDelay: `${900 + k * 350}ms` }}
                   >
                     {nt.texto}
                   </span>
