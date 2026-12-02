@@ -13,14 +13,13 @@ export function ReservaInline() {
   const product = getProduct("escritorio") as Product;
   const [precio, setPrecio] = useState<{ index: number; precio: number } | null>(null);
   const [paso, setPaso] = useState<"precio" | "formulario" | "listo">("precio");
-  const primero = useRef(true);
+  const pasoPrevio = useRef(paso);
 
   useEffect(() => setPrecio(getPriceVariant(product)), [product]);
+  // Solo cuando el paso cambia de verdad (no al montar, ni en el doble montaje de desarrollo).
   useEffect(() => {
-    if (primero.current) {
-      primero.current = false;
-      return;
-    }
+    if (pasoPrevio.current === paso) return;
+    pasoPrevio.current = paso;
     irA("reserva");
   }, [paso]);
 

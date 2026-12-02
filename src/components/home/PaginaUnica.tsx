@@ -2,6 +2,7 @@ import { formatPrice, getProduct, type Product } from "@/content/products";
 import { PageViewTracker } from "@/components/PageViewTracker";
 import { Viewer3D } from "@/components/Viewer3D";
 import { Seccion } from "./Seccion";
+import { HeroVivo } from "./HeroVivo";
 import { BotonIr } from "./BotonIr";
 import { HorasSentado } from "./HorasSentado";
 import { MicroPausa } from "./MicroPausa";
@@ -132,12 +133,7 @@ export function PaginaUnica() {
               </BotonIr>
             </div>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/productos/escritorio/tarjeta.jpg"
-            alt="Boceto del escritorio de ventana con sus ventosas"
-            className="aparecer w-full rounded-3xl border border-gris-1"
-          />
+          <HeroVivo />
         </div>
       </Seccion>
 

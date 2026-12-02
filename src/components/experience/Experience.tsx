@@ -79,14 +79,12 @@ export function Experience({ slug, embebido = false }: { slug: string; embebido?
   }, [pasoParam]);
 
   const contenedor = useRef<HTMLDivElement>(null);
-  const primerPaso = useRef(true);
+  const pasoPrevio = useRef(step);
   useEffect(() => {
     if (embebido) {
       // Dentro de la página única: al cambiar de paso, llevamos la vista al comienzo del bloque.
-      if (primerPaso.current) {
-        primerPaso.current = false;
-        return;
-      }
+      if (pasoPrevio.current === step) return;
+      pasoPrevio.current = step;
       const top = (contenedor.current?.getBoundingClientRect().top ?? 0) + window.scrollY - 16;
       window.scrollTo({ top, behavior: "smooth" });
       return;
