@@ -5,17 +5,17 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://glasspot.com.ar"),
-  title: "Glasspot Lab",
+  title: "Glasspot · No cambies tu escritorio. Cambiá tu rutina.",
   description:
-    "Transformamos espacios desaprovechados en nuevas posibilidades.",
+    "Un escritorio que se fija a tu ventana para trabajar un rato de pie. Sin perforar y sin ocupar lugar.",
   // Vista previa al compartir el link (WhatsApp, Instagram, etc.)
   openGraph: {
     type: "website",
     siteName: "Glasspot Lab",
     locale: "es_AR",
-    title: "¿Y si el espacio que te falta ya estuviera en tu casa?",
-    description: "Probá en tu propia ventana las soluciones de Glasspot Lab.",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Soluciones de Glasspot Lab instaladas en una ventana" }],
+    title: "No cambies tu escritorio. Cambiá tu rutina.",
+    description: "Un escritorio para tu ventana, para trabajar un rato de pie. Probalo en tu ventana.",
+    images: [{ url: "/og-escritorio.jpg", width: 1200, height: 630, alt: "Persona trabajando de pie con su notebook sobre un escritorio fijado a la ventana" }],
   },
   // Etapa de prueba: no indexar en buscadores.
   robots: { index: false, follow: false },

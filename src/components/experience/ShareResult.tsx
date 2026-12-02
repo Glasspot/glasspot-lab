@@ -22,7 +22,7 @@ export function ShareResult({ product, imageUrl, uso }: { product: Product; imag
     setEstado("preparando");
     setAviso(null);
     const ref = getSessionId().slice(0, 8);
-    const link = `${window.location.origin}/p/${product.slug}?utm_source=compartido&utm_medium=usuario&utm_campaign=compartir&utm_content=${product.slug}&ref=${ref}`;
+    const link = `${window.location.origin}/?utm_source=compartido&utm_medium=usuario&utm_campaign=compartir&utm_content=${product.slug}&ref=${ref}`;
     const texto = copy.compartir.texto.replace("{producto}", product.nombre.toLowerCase());
     const base = { product: product.slug, usage: uso ?? "principal" };
 
