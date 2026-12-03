@@ -1,5 +1,6 @@
 import type { Recorrido } from "@/lib/journey";
 import { getCampaign, getSessionId, track } from "@/lib/analytics";
+import { cookiesMeta, nuevoIdEvento } from "@/lib/metaPixel";
 
 /**
  * Registro de una reserva gratuita del precio de lanzamiento.
@@ -60,7 +61,13 @@ export async function enviarContacto(datos: Record<string, unknown>): Promise<bo
 }
 
 export async function registrarReserva(r: ReservaRegistro): Promise<boolean> {
-  const guardada = await enviarContacto({ tipo: "reserva", ...r });
+  // Mismo id para el Lead del píxel (navegador) y el de la API de conversiones (servidor).
+  const metaEventId = nuevoIdEvento();
+  const guardada = await enviarContacto({
+    tipo: "reserva",
+    ...r,
+    meta: { eventId: metaEventId, ...cookiesMeta(), url: window.location.href.slice(0, 500) },
+  });
   if (!guardada) return false;
   track("reservation_submitted", {
     product: r.producto,
@@ -73,6 +80,6 @@ export async function registrarReserva(r: ReservaRegistro): Promise<boolean> {
     has_name: !!r.nombre,
     promo_consent: r.consentimientoPromociones,
     consent_version: r.versionConsentimiento,
-  });
+  }, { metaEventId });
   return true;
 }

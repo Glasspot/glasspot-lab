@@ -7,6 +7,7 @@
 import { NextResponse } from "next/server";
 import { getProduct } from "@/content/products";
 import { contextoVisitante, dbConfigurada, dbInsert } from "@/lib/server/db";
+import { enviarEventosMeta } from "@/lib/server/metaCapi";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -64,5 +65,28 @@ export async function POST(req: Request) {
     pais,
   });
   if (!ok) return NextResponse.json({ ok: false, code: "db" }, { status: 502 });
+
+  // Lead para Meta (API de conversiones): solo reservas, contacto en hash.
+  const meta = (d.meta && typeof d.meta === "object" ? d.meta : {}) as Record<string, unknown>;
+  const eventId = texto(meta.eventId, 64);
+  if (tipo === "reserva" && eventId) {
+    await enviarEventosMeta(req, [
+      {
+        event_name: "Lead",
+        event_id: eventId,
+        event_source_url: texto(meta.url, 500),
+        fbp: texto(meta.fbp, 200),
+        fbc: texto(meta.fbc, 500),
+        email,
+        telefono,
+        custom_data: {
+          content_ids: [producto],
+          value: entero(d.precio) ?? undefined,
+          currency: "ARS",
+          price_variant: entero(d.variantePrecio) ?? undefined,
+        },
+      },
+    ]);
+  }
   return NextResponse.json({ ok: true });
 }

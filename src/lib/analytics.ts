@@ -9,6 +9,8 @@
  * REGLA: nunca incluir email, teléfono ni otros datos personales en los eventos.
  */
 
+import { META_EVENTOS, cookiesMeta, nuevoIdEvento, pixelEvento } from "@/lib/metaPixel";
+
 export const EVENT_NAMES = [
   "page_view",
   "product_selected",
@@ -52,6 +54,7 @@ export type EventName = (typeof EVENT_NAMES)[number];
 type EventProps = Record<string, string | number | boolean | undefined>;
 
 export type TrackedEvent = {
+  id: string;
   name: EventName;
   sessionId: string;
   timestamp: string;
@@ -132,9 +135,10 @@ declare global {
   }
 }
 
-export function track(name: EventName, props: EventProps = {}) {
+export function track(name: EventName, props: EventProps = {}, opciones: { metaEventId?: string } = {}) {
   if (typeof window === "undefined") return;
   const event: TrackedEvent = {
+    id: opciones.metaEventId ?? nuevoIdEvento(),
     name,
     sessionId: getSessionId(),
     timestamp: new Date().toISOString(),
@@ -146,6 +150,18 @@ export function track(name: EventName, props: EventProps = {}) {
   if (process.env.NODE_ENV !== "production") {
     // eslint-disable-next-line no-console
     console.info(`[Glasspot Lab · evento] ${name}`, event);
+  }
+  // Píxel de Meta (solo si está configurado). Mismo id que usa el servidor.
+  const metaNombre = name === "page_view" ? "PageView" : META_EVENTOS[name];
+  if (metaNombre) {
+    const datos: Record<string, unknown> = {};
+    if (typeof props.product === "string") datos.content_ids = [props.product];
+    if (typeof props.price === "number") {
+      datos.value = props.price;
+      datos.currency = "ARS";
+    }
+    if (props.variant !== undefined) datos.price_variant = props.variant;
+    pixelEvento(metaNombre, datos, event.id);
   }
   cola.push(event);
   instalarEnvioAlSalir();
@@ -165,7 +181,7 @@ function enviar(alSalir = false) {
   }
   if (!cola.length) return;
   const lote = cola.splice(0, 50);
-  const body = JSON.stringify({ eventos: lote });
+  const body = JSON.stringify({ eventos: lote, meta: { ...cookiesMeta(), url: window.location.href.slice(0, 500) } });
   try {
     if (alSalir && navigator.sendBeacon) {
       navigator.sendBeacon(ENDPOINT, new Blob([body], { type: "application/json" }));
