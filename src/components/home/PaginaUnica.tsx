@@ -214,13 +214,13 @@ export function PaginaUnica() {
               src: "/bocetos/levantate.jpg",
               alt: "Boceto: persona de pie trabajando con la notebook sobre el escritorio de ventana",
               t: "Hacés una pausa activa en la ventana.",
-              d: "En un espacio que hoy no usás, con luz natural y vista. Para un rato de pie y tareas cortas, no para todo el día. Sin cajas ni libros apilados.",
+              d: "En un espacio que hoy no usás, con luz natural y vista. Para un rato de pie y tareas cortas, no para todo el día. Sin inventos improvisados.",
             },
             {
               src: "/bocetos/movete.jpg",
               alt: "Boceto: persona estirándose junto a la ventana con el escritorio plegado contra el vidrio",
-              t: "Lo plegás y queda listo.",
-              d: "No se desmonta: lo rebatís, cerrás la cortina y queda instalado, esperando tu próxima pausa.",
+              t: "Lo plegás y cerrás la cortina.",
+              d: "No se desmonta y no ocupa espacio: queda en el vidrio, esperando tu próxima pausa.",
             },
           ]}
         />
