@@ -42,6 +42,27 @@ function Bocetos({ items }: { items: { src: string; alt: string; t: string; d: s
   );
 }
 
+function Pasos({ items }: { items: { src: string; alt: string; t: string; d: string }[] }) {
+  // Celular: tarjetas grandes deslizables. Compu: tres columnas. Numeradas para leerse como una secuencia.
+  return (
+    <ol className="carrusel -mx-5 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0">
+      {items.map(({ src, alt, t, d }, n) => (
+        <li key={t} className="w-[80%] shrink-0 snap-center sm:w-auto">
+          <div className="relative">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={src} alt={alt} loading="lazy" className="aspect-[4/3] w-full rounded-2xl border border-gris-1 object-cover" />
+            <span className="absolute left-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-tinta text-[13px] font-medium text-papel">
+              {n + 1}
+            </span>
+          </div>
+          <p className="mt-3 text-lg font-normal leading-snug">{t}</p>
+          <p className="mt-1.5 text-[15px] leading-relaxed text-gris-4">{d}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 const PREGUNTAS: Pregunta[] = [
   {
     p: "¿Cómo es el escritorio?",
@@ -173,17 +194,48 @@ export function PaginaUnica() {
         </div>
       </Seccion>
 
-      {/* 04 · LA IDEA */}
+      {/* 04 · LA IDEA — la naturaleza del producto, en tres pasos */}
       <Seccion id="complemento" etiqueta="Un complemento, no un reemplazo" className="mx-auto max-w-5xl px-5 pt-24 sm:pt-32">
         <Etiqueta>La idea</Etiqueta>
         <Titulo>Un complemento. No un reemplazo.</Titulo>
-        <Bocetos
+        <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-gris-4">
+          No venimos a cambiar cómo trabajás. Venimos a sumarte un hábito: la{" "}
+          <strong className="font-medium text-tinta">pausa activa</strong>.
+        </p>
+        <Pasos
           items={[
-            { src: "/bocetos/sentate.jpg", alt: "Boceto: persona sentada trabajando en un escritorio", t: "Sentate.", d: "Tu escritorio de siempre." },
-            { src: "/bocetos/levantate.jpg", alt: "Boceto: persona de pie trabajando con la notebook sobre el escritorio de ventana", t: "Levantate.", d: "Un rato de pie, en la ventana." },
-            { src: "/bocetos/movete.jpg", alt: "Boceto: persona estirándose junto a la ventana con el escritorio plegado", t: "Movete.", d: "En las pausas, a tu ritmo." },
+            {
+              src: "/bocetos/sentate.jpg",
+              alt: "Boceto: persona sentada trabajando en su escritorio de siempre",
+              t: "Seguís en tu escritorio.",
+              d: "El de todos los días. Glasspot no lo reemplaza: le suma pausas a tu jornada.",
+            },
+            {
+              src: "/bocetos/levantate.jpg",
+              alt: "Boceto: persona de pie trabajando con la notebook sobre el escritorio de ventana",
+              t: "Hacés una pausa activa en la ventana.",
+              d: "En un espacio que hoy no usás, con luz natural y vista. Para un rato de pie y tareas cortas, no para todo el día. Sin cajas ni libros apilados.",
+            },
+            {
+              src: "/bocetos/movete.jpg",
+              alt: "Boceto: persona estirándose junto a la ventana con el escritorio plegado contra el vidrio",
+              t: "Lo plegás y queda listo.",
+              d: "No se desmonta: lo rebatís, cerrás la cortina y queda instalado, esperando tu próxima pausa.",
+            },
           ]}
         />
+        <div className="mt-10 rounded-3xl border border-gris-1 cuadricula p-6 sm:p-8">
+          <p className="max-w-2xl text-lg sm:text-xl font-light leading-snug">
+            Queremos que la pausa activa sea un hábito al alcance de cualquiera.
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-2 text-sm">
+            {["Sin grandes gastos", "Sin necesitar más espacio", "Sin cambiar tus muebles"].map((x) => (
+              <li key={x} className="rounded-full border border-gris-2 bg-papel/80 px-3 py-1.5">
+                {x}
+              </li>
+            ))}
+          </ul>
+        </div>
         <div className="mt-7">
           <MicroPausa />
         </div>
