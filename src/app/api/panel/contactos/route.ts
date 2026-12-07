@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const COLUMNAS = [
-  "creado", "tipo", "producto", "nombre", "email", "telefono", "precio", "recorrido", "uso_experiencia",
+  "creado", "tipo", "producto", "nombre", "email", "telefono", "numero_reserva", "precio", "precio_lista", "recorrido", "uso_experiencia",
   "consentimiento_promociones", "utm_source", "utm_campaign", "utm_content", "dispositivo", "pais",
 ];
 

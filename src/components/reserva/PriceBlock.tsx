@@ -5,6 +5,9 @@ import { copy } from "@/content/copy";
 import { formatPrice, type Product } from "@/content/products";
 import { track } from "@/lib/analytics";
 import type { Recorrido } from "@/lib/journey";
+import { usePreventa } from "@/lib/preventa";
+
+const llenar = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
 
 /**
  * Sección de precio de lanzamiento. Es la misma en los dos recorridos
@@ -26,6 +29,9 @@ export function PriceBlock({
   onAhoraNo?: () => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const pv = usePreventa(product, precio);
+  const t = copy.precio.preventa;
+  const vars = { cupo: pv.cupoTotal, descuento: pv.descuento, dias: pv.dias, quedan: pv.quedan ?? "" };
 
   // price_viewed: cuando el precio entra en pantalla
   useEffect(() => {
@@ -35,29 +41,50 @@ export function PriceBlock({
       ([e]) => {
         if (e.isIntersecting && !sent) {
           sent = true;
-          track("price_viewed", { product: product.slug, price: precio, variant: variante, path: recorrido });
+          track("price_viewed", {
+            product: product.slug,
+            price: precio,
+            variant: variante,
+            path: recorrido,
+            presale: pv.activa,
+            presale_price: pv.activa ? pv.precio : undefined,
+          });
         }
       },
       { threshold: 0.5 },
     );
     obs.observe(ref.current);
     return () => obs.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [precio, variante, recorrido, product.slug]);
 
   return (
     <section ref={ref} aria-label={copy.precio.etiqueta} className="rounded-2xl bg-white border border-gris-1 p-6 sm:p-8 aparecer">
-      <p className="text-xs uppercase tracking-[0.18em] text-gris-3">{copy.precio.etiqueta}</p>
-      <p className="mt-2 text-[40px] leading-none font-light tracking-tight">{formatPrice(precio, product.moneda)}</p>
+      <p className="text-xs uppercase tracking-[0.18em] text-gris-3">
+        {pv.activa ? llenar(t.etiqueta, vars) : copy.precio.etiqueta}
+      </p>
+      {pv.activa ? (
+        <>
+          <p className="mt-3 flex items-baseline gap-3">
+            <span className="text-[40px] leading-none font-light tracking-tight">{formatPrice(pv.precio, product.moneda)}</span>
+            <s className="text-lg text-gris-3">{formatPrice(precio, product.moneda)}</s>
+          </p>
+          <p className="mt-3 text-[15px] text-tinta">{llenar(t.beneficio, vars)}</p>
+          {pv.quedan !== null && <p className="mt-1 text-sm text-gris-4">{llenar(t.quedan, vars)}</p>}
+        </>
+      ) : (
+        <p className="mt-2 text-[40px] leading-none font-light tracking-tight">{formatPrice(precio, product.moneda)}</p>
+      )}
       <p className="mt-3 text-lg font-light text-tinta">{copy.precio.bajada}</p>
 
       <div className="mt-6 space-y-3 border-t border-gris-1 pt-6 text-[15px] leading-relaxed text-gris-4">
         {copy.precio.parrafos.map((p) => (
           <p key={p}>{p}</p>
         ))}
-        <p className="font-medium text-tinta">{copy.precio.destacado}</p>
+        <p className="font-medium text-tinta">{pv.activa ? llenar(t.destacado, vars) : copy.precio.destacado}</p>
         {copy.precio.anotarse && <p>{copy.precio.anotarse}</p>}
         <p className="text-sm text-gris-3">
-          {copy.precio.sinPagos} {copy.precio.sinFecha}
+          {pv.activa ? t.condiciones : copy.precio.sinPagos} {copy.precio.sinFecha}
         </p>
       </div>
 
@@ -69,7 +96,7 @@ export function PriceBlock({
         }}
         className="mt-7 w-full min-h-12 rounded-full bg-tinta text-papel text-[15px] font-medium hover:bg-gris-4 transition-colors"
       >
-        {copy.precio.reservar}
+        {pv.activa ? t.reservar : copy.precio.reservar}
       </button>
       {onAhoraNo && (
         <button

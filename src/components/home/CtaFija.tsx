@@ -2,11 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { track } from "@/lib/analytics";
+import { formatPrice, getProduct, type Product } from "@/content/products";
+import { usePreventa } from "@/lib/preventa";
 import { irA } from "./Seccion";
 
 /** Botón fijo abajo en el celular: aparece después del inicio y se oculta en la reserva. */
-export function CtaFija({ precio }: { precio: string }) {
+export function CtaFija() {
   const [visible, setVisible] = useState(false);
+  const product = getProduct("escritorio") as Product;
+  const pv = usePreventa(product, product.precios[0]);
+  const precio = formatPrice(pv.precio, product.moneda);
 
   useEffect(() => {
     const hero = document.getElementById("inicio");
@@ -52,7 +57,7 @@ export function CtaFija({ precio }: { precio: string }) {
         }}
         className="w-full min-h-12 rounded-full bg-tinta text-papel text-[15px] font-medium shadow-lg shadow-black/20"
       >
-        Reservá tu precio · {precio}
+        {pv.activa ? `Reservá a ${precio} · primeros ${pv.cupoTotal}` : `Reservá tu precio · ${precio}`}
       </button>
     </div>
   );

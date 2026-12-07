@@ -5,8 +5,9 @@
  */
 
 import { NextResponse } from "next/server";
-import { getProduct } from "@/content/products";
-import { contextoVisitante, dbConfigurada, dbInsert } from "@/lib/server/db";
+import { getProduct, precioPreventa } from "@/content/products";
+import { contextoVisitante, dbConfigurada, dbInsert, dbSelect } from "@/lib/server/db";
+import { contarReservas } from "@/lib/server/preventa";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -42,6 +43,41 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, code: "no_configurado" }, { status: 503 });
   }
 
+  // Preventa: el servidor decide el número de reserva y el precio (cupo real, una reserva por persona).
+  const product = getProduct(producto)!;
+  let precio = entero(d.precio);
+  let precioLista: number | null = null;
+  let numero: number | null = null;
+  let enCupo = false;
+  if (tipo === "reserva" && product.preventa) {
+    precioLista = precio !== null && product.precios.includes(precio) ? precio : product.precios[0];
+    try {
+      const filtros = [email && `email.eq.${email.toLowerCase()}`, telefono && `telefono.eq.${telefono}`].filter(Boolean).join(",");
+      const previas = await dbSelect<{ numero_reserva: number | null; precio: number | null }>(
+        "contactos",
+        `select=numero_reserva,precio&tipo=eq.reserva&producto=eq.${encodeURIComponent(producto)}&or=(${encodeURIComponent(filtros)})&order=creado.asc&limit=1`,
+      );
+      if (previas.length) {
+        const p = previas[0];
+        const cupo = product.preventa.cupo;
+        return NextResponse.json({
+          ok: true,
+          repetida: true,
+          numero: p.numero_reserva,
+          precio: p.precio,
+          enCupo: !!p.numero_reserva && p.numero_reserva <= cupo,
+          cupo,
+        });
+      }
+      numero = (await contarReservas(producto)) + 1;
+    } catch (e) {
+      console.error("[contacto] no se pudo calcular el cupo", e);
+    }
+    // Si no se pudo contar, se respeta la preventa que la persona vio en pantalla.
+    enCupo = numero === null || numero <= product.preventa.cupo;
+    precio = enCupo ? precioPreventa(precioLista, product) : precioLista;
+  }
+
   const origen = (d.origen && typeof d.origen === "object" ? d.origen : {}) as Record<string, unknown>;
   const { dispositivo, pais } = contextoVisitante(req);
   const ok = await dbInsert("contactos", {
@@ -51,7 +87,9 @@ export async function POST(req: Request) {
     nombre: texto(d.nombre, 80),
     email: email?.toLowerCase() ?? null,
     telefono,
-    precio: entero(d.precio),
+    precio,
+    precio_lista: precioLista,
+    numero_reserva: numero,
     moneda: texto(d.moneda, 8),
     variante_precio: entero(d.variantePrecio),
     recorrido: texto(d.recorrido, 20),
@@ -64,5 +102,5 @@ export async function POST(req: Request) {
     pais,
   });
   if (!ok) return NextResponse.json({ ok: false, code: "db" }, { status: 502 });
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, numero, precio, enCupo, cupo: product.preventa?.cupo ?? null });
 }

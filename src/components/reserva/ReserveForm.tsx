@@ -6,7 +6,8 @@ import { copy } from "@/content/copy";
 import { formatPrice, type Product } from "@/content/products";
 import { track } from "@/lib/analytics";
 import { experienciaUsada, type Recorrido } from "@/lib/journey";
-import { armarRegistro, registrarReserva } from "@/lib/reservas";
+import { armarRegistro, registrarReserva, type ResultadoReserva } from "@/lib/reservas";
+import { usePreventa } from "@/lib/preventa";
 import { Button } from "@/components/Button";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -25,10 +26,11 @@ export function ReserveForm({
   precio: number;
   variante: number;
   recorrido: Recorrido;
-  onDone: () => void;
+  onDone: (resultado: ResultadoReserva) => void;
   onVolver?: () => void;
 }) {
   const t = copy.reserva;
+  const pv = usePreventa(product, precio);
   const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");
   const [telefono, setTelefono] = useState("");
@@ -61,7 +63,7 @@ export function ReserveForm({
     if (!consProducto) return setError(t.errorConsentimiento);
     setError(null);
     setEnviando(true);
-    const ok = await registrarReserva(
+    const resultado = await registrarReserva(
       armarRegistro({
         producto: product.slug,
         precio,
@@ -77,8 +79,8 @@ export function ReserveForm({
       }),
     );
     setEnviando(false);
-    if (!ok) return setError(t.errorGuardado);
-    onDone();
+    if (!resultado) return setError(t.errorGuardado);
+    onDone(resultado);
   }
 
   const input =
@@ -101,7 +103,10 @@ export function ReserveForm({
         <span className="text-xs uppercase tracking-[0.16em] text-gris-3">
           {t.precioReservado} · {product.nombre}
         </span>
-        <span className="text-lg font-light">{formatPrice(precio, product.moneda)}</span>
+        <span className="text-lg font-light">
+          {pv.activa && <s className="mr-2 text-sm text-gris-3">{formatPrice(precio, product.moneda)}</s>}
+          {formatPrice(pv.precio, product.moneda)}
+        </span>
       </div>
 
       <form onSubmit={submit} noValidate className="mt-6 flex flex-col gap-4">

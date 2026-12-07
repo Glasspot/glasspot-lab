@@ -1,4 +1,4 @@
-import { formatPrice, getProduct, type Product } from "@/content/products";
+import { getProduct, type Product } from "@/content/products";
 import { PageViewTracker } from "@/components/PageViewTracker";
 import { Viewer3D } from "@/components/Viewer3D";
 import { Seccion } from "./Seccion";
@@ -10,6 +10,7 @@ import { ProbarEnTuVentana } from "./ProbarEnTuVentana";
 import { PrototipoReal } from "./PrototipoReal";
 import { ReservaInline } from "./ReservaInline";
 import { CtaFija } from "./CtaFija";
+import { TituloReserva } from "./TituloReserva";
 import { Preguntas, type Pregunta } from "./Preguntas";
 import { Fuente } from "./Fuente";
 
@@ -90,7 +91,7 @@ const PREGUNTAS: Pregunta[] = [
   },
   {
     p: "¿Qué significa reservar mi precio?",
-    r: "Es gratis y sin compromiso: no pagás nada ni te comprometés a comprar. Si lo lanzamos, te avisamos y te respetamos el precio de lanzamiento. Todavía no hay fecha.",
+    r: "Es gratis y sin compromiso: no pagás nada ni te comprometés a comprar. Los primeros 50 que reserven tienen un 20% menos: $120.000 en lugar de $150.000. Si lo lanzamos, te avisamos y tenés 15 días para comprarlo a ese precio. Una reserva por persona. Todavía no hay fecha de lanzamiento.",
   },
   {
     p: "¿Por qué todavía no se puede comprar?",
@@ -135,7 +136,6 @@ const PREGUNTAS: Pregunta[] = [
 
 export function PaginaUnica() {
   const product = getProduct("escritorio") as Product;
-  const precio = formatPrice(product.precios[0], product.moneda);
 
   return (
     <div className="pb-24 sm:pb-10">
@@ -278,8 +278,7 @@ export function PaginaUnica() {
 
       {/* 06 · RESERVA */}
       <Seccion id="reserva" etiqueta="Reservá tu precio" className="mx-auto max-w-xl px-5 pt-24 sm:pt-32">
-        <Etiqueta>Sumate al Lab</Etiqueta>
-        <Titulo>Si te sirve, contanos.</Titulo>
+        <TituloReserva />
         <div className="mt-7">
           <ReservaInline />
         </div>
@@ -294,7 +293,7 @@ export function PaginaUnica() {
         <p className="mt-10 text-center text-sm text-gris-3">Pequeños cambios. Grandes impactos.</p>
       </Seccion>
 
-      <CtaFija precio={precio} />
+      <CtaFija />
     </div>
   );
 }

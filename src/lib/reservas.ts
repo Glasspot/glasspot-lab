@@ -59,12 +59,45 @@ export async function enviarContacto(datos: Record<string, unknown>): Promise<bo
   return false;
 }
 
-export async function registrarReserva(r: ReservaRegistro): Promise<boolean> {
-  const guardada = await enviarContacto({ tipo: "reserva", ...r });
-  if (!guardada) return false;
+/** Lo que devuelve el servidor al guardar una reserva (número y precio de preventa). */
+export type ResultadoReserva = {
+  numero: number | null;
+  precio: number | null;
+  enCupo: boolean;
+  cupo: number | null;
+  repetida?: boolean;
+};
+
+async function enviarReserva(datos: Record<string, unknown>): Promise<ResultadoReserva | null> {
+  for (let intento = 0; intento < 2; intento++) {
+    try {
+      const res = await fetch("/api/contacto", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(datos),
+      });
+      if (res.ok) {
+        const j = (await res.json().catch(() => ({}))) as Partial<ResultadoReserva>;
+        return { numero: j.numero ?? null, precio: j.precio ?? null, enCupo: !!j.enCupo, cupo: j.cupo ?? null, repetida: j.repetida };
+      }
+      if (res.status < 500) return null;
+    } catch {
+      // reintenta una vez
+    }
+  }
+  return null;
+}
+
+/** Guarda la reserva. Devuelve null si no se pudo guardar. */
+export async function registrarReserva(r: ReservaRegistro): Promise<ResultadoReserva | null> {
+  const resultado = await enviarReserva({ tipo: "reserva", ...r });
+  if (!resultado) return null;
+  if (resultado.repetida) return resultado;
   track("reservation_submitted", {
     product: r.producto,
-    price: r.precio,
+    price: resultado.precio ?? r.precio,
+    list_price: r.precio,
+    presale: resultado.enCupo,
     variant: r.variantePrecio,
     path: r.recorrido,
     used_experience: r.usoExperiencia,
@@ -74,5 +107,5 @@ export async function registrarReserva(r: ReservaRegistro): Promise<boolean> {
     promo_consent: r.consentimientoPromociones,
     consent_version: r.versionConsentimiento,
   });
-  return true;
+  return resultado;
 }

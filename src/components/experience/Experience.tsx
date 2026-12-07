@@ -14,6 +14,7 @@ import { ContactStep } from "./ContactStep";
 import { ClosingStep } from "./ClosingStep";
 import { ReserveForm } from "@/components/reserva/ReserveForm";
 import { ReservaConfirmada } from "@/components/reserva/ReservaConfirmada";
+import type { ResultadoReserva } from "@/lib/reservas";
 import { track } from "@/lib/analytics";
 import { marcarExperienciaUsada } from "@/lib/journey";
 import type { ContinueMode } from "./ResultStep";
@@ -43,6 +44,7 @@ export function Experience({ slug, embebido = false }: { slug: string; embebido?
   const [photo, setPhoto] = useState<PreparedImage | null>(null);
   const [result, setResult] = useState<GenerationResult | null>(null);
   const [cierre, setCierre] = useState<"reserva" | "suscripcion" | null>(null);
+  const [reserva, setReserva] = useState<ResultadoReserva | null>(null);
   const [modoContacto, setModoContacto] = useState<ContinueMode>({ modo: "novedades" });
   const jumping = !!pasoParam && STEPS.includes(pasoParam) && pasoParam !== "foto";
   const [ready, setReady] = useState(!jumping);
@@ -155,7 +157,8 @@ export function Experience({ slug, embebido = false }: { slug: string; embebido?
           precio={modoContacto.precio}
           variante={modoContacto.variante}
           recorrido="interactivo"
-          onDone={() => {
+          onDone={(r) => {
+            setReserva(r);
             setCierre("reserva");
             setStep("cierre");
           }}
@@ -175,7 +178,7 @@ export function Experience({ slug, embebido = false }: { slug: string; embebido?
       )}
 
       {step === "cierre" &&
-        (cierre === "reserva" ? <ReservaConfirmada product={product} /> : <ClosingStep resultado={cierre} />)}
+        (cierre === "reserva" ? <ReservaConfirmada product={product} resultado={reserva} /> : <ClosingStep resultado={cierre} />)}
     </div>
   );
 }

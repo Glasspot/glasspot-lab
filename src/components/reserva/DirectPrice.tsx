@@ -10,6 +10,7 @@ import { copy } from "@/content/copy";
 import { PriceBlock } from "./PriceBlock";
 import { ReserveForm } from "./ReserveForm";
 import { ReservaConfirmada } from "./ReservaConfirmada";
+import type { ResultadoReserva } from "@/lib/reservas";
 
 type Paso = "precio" | "formulario" | "listo";
 
@@ -18,6 +19,7 @@ export function DirectPrice({ slug }: { slug: string }) {
   const product = getProduct(slug) as Product;
   const [precio, setPrecio] = useState<{ index: number; precio: number } | null>(null);
   const [paso, setPaso] = useState<Paso>("precio");
+  const [resultado, setResultado] = useState<ResultadoReserva | null>(null);
 
   useEffect(() => {
     setPrecio(getPriceVariant(product));
@@ -66,12 +68,15 @@ export function DirectPrice({ slug }: { slug: string }) {
           precio={precio.precio}
           variante={precio.index}
           recorrido="directo"
-          onDone={() => setPaso("listo")}
+          onDone={(r) => {
+            setResultado(r);
+            setPaso("listo");
+          }}
           onVolver={() => setPaso("precio")}
         />
       )}
 
-      {paso === "listo" && <ReservaConfirmada product={product} />}
+      {paso === "listo" && <ReservaConfirmada product={product} resultado={resultado} />}
     </div>
   );
 }

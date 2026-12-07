@@ -165,6 +165,15 @@ export const copy = {
     sinFecha: "Todavía sin fecha de lanzamiento.",
     reservar: "Reservar mi precio",
     ahoraNo: "Ahora no, gracias",
+    // Preventa (07/12/2026). {cupo}, {descuento}, {dias}, {quedan} se completan en el componente.
+    preventa: {
+      etiqueta: "Preventa · primeros {cupo}",
+      beneficio: "{descuento}% menos para los primeros {cupo} que reserven.",
+      quedan: "Quedan {quedan} de {cupo} lugares.",
+      destacado: "Reservalo gratis: si lo lanzamos, te avisamos y tenés {dias} días para comprarlo a este precio.",
+      condiciones: "Sin pagos ni compromiso de compra. Una reserva por persona.",
+      reservar: "Reservar mi lugar",
+    },
   },
 
   reserva: {
@@ -184,7 +193,7 @@ export const copy = {
     consentimientoPromociones: "Quiero novedades de otros productos de Glasspot Lab.",
     boton: "Confirmar mi reserva",
     aclaracion:
-      "Reserva gratuita. No garantiza disponibilidad ni fecha de entrega. Si lanzamos el producto, respetamos este precio a quienes se registraron.",
+      "Reserva gratuita. No garantiza disponibilidad ni fecha de entrega. Si lanzamos el producto, te avisamos y respetamos este precio durante el plazo indicado. Una reserva por persona.",
     errorFaltaContacto: "Dejanos tu correo o tu teléfono.",
     errorEmail: "Revisá el correo electrónico.",
     errorGuardado: "No pudimos guardar tus datos. Revisá tu conexión y probá de nuevo.",
@@ -197,6 +206,9 @@ export const copy = {
     titulo: "¡Ya sos parte de Glasspot Lab!",
     parrafos: ["Gracias: tu interés nos ayuda a decidir si lo lanzamos."],
     destacado: "Si lo lanzamos, te avisamos y respetamos tu precio.",
+    numero: "Sos el #{numero} de los primeros {cupo}.",
+    tuPrecio: "Tu precio reservado: {precio}. Cuando lancemos, tenés {dias} días para comprarlo.",
+    repetida: "Ya tenías una reserva con estos datos: la mantenemos.",
     gracias: "",
     otras: "Ver otras soluciones",
     compartir: "Mandáselo a ese que vive atornillado a la silla",

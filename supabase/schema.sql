@@ -46,8 +46,13 @@ create table if not exists public.contactos (
   utm_term text,
   dispositivo text,
   pais text,
+  numero_reserva integer, -- preventa: orden de llegada de la reserva (07/12/2026)
+  precio_lista integer,   -- precio de lanzamiento sin el descuento de preventa
   constraint contactos_tiene_contacto check (email is not null or telefono is not null)
 );
+-- Migración 07/12/2026 (si la tabla ya existía):
+alter table public.contactos add column if not exists numero_reserva integer;
+alter table public.contactos add column if not exists precio_lista integer;
 create index if not exists contactos_creado_idx on public.contactos (creado);
 
 alter table public.eventos enable row level security;

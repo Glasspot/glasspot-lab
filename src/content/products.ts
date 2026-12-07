@@ -83,6 +83,11 @@ export type Product = {
    */
   precios: number[];
   moneda: "ARS" | "USD";
+  /**
+   * Preventa para los primeros que reservan: descuento sobre el precio de lanzamiento,
+   * con cupo real (lo cuenta el servidor) y plazo para comprar cuando se lance.
+   */
+  preventa?: { cupo: number; descuento: number; diasParaComprar: number };
 };
 
 export const products: Product[] = [
@@ -210,6 +215,8 @@ export const products: Product[] = [
     // Respeta la política: el precio de Mercado Libre ($180.000) es el techo.
     precios: [150000],
     moneda: "ARS",
+    // Preventa (Martín, 07/12/2026): 20% menos para los primeros 50; 15 días para comprar al lanzar.
+    preventa: { cupo: 50, descuento: 0.2, diasParaComprar: 15 },
   },
   {
     slug: "tender",
@@ -337,6 +344,12 @@ export function getActiveProducts(): Product[] {
   return products
     .filter((p) => p.activo)
     .sort((a, b) => (a.estado === b.estado ? 0 : a.estado === "disponible" ? -1 : 1));
+}
+
+/** Precio de preventa: precio de lanzamiento con el descuento, redondeado a miles. */
+export function precioPreventa(lista: number, product: Product): number {
+  if (!product.preventa) return lista;
+  return Math.round((lista * (1 - product.preventa.descuento)) / 1000) * 1000;
 }
 
 export function formatPrice(value: number, moneda: Product["moneda"]) {
