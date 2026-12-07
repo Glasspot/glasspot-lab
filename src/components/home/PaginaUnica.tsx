@@ -219,7 +219,7 @@ export function PaginaUnica() {
               src: "/bocetos/sentate.jpg",
               alt: "Boceto: persona sentada trabajando en su escritorio de siempre",
               t: "Seguís en tu escritorio.",
-              d: "El de todos los días. Glasspot no lo reemplaza: le suma pausas a tu jornada.",
+              d: "El de todos los días. Glasspot no lo reemplaza: lo complementa, para que cambies de postura y le des un respiro a tu cuerpo sin dejar de trabajar.",
             },
             {
               src: "/bocetos/levantate.jpg",
@@ -255,10 +255,22 @@ export function PaginaUnica() {
       {/* 05 · EL PRODUCTO */}
       <Seccion id="producto" etiqueta="El escritorio de ventana" className="mx-auto max-w-3xl px-5 pt-24 sm:pt-32">
         <Etiqueta>El escritorio de ventana</Etiqueta>
-        <Titulo>Queda en el vidrio. Lo desplegás y empezás.</Titulo>
-        <p className="mt-4 text-[16px] leading-relaxed text-gris-4">
-          Cuando terminás, lo plegás y cerrás la cortina. Guatambú, 40 × 30 cm, ventosas dobles de vacío.
+        <Titulo>
+          Aparece cuando lo necesitás.
+          <br />
+          Desaparece cuando no.
+        </Titulo>
+        <p className="mt-4 text-[17px] leading-relaxed text-gris-4">
+          Vive fijo en el vidrio de tu ventana. Lo abrís, apoyás la notebook y trabajás de pie. Cuando terminás, lo
+          plegás contra el vidrio y bajás la cortina como siempre.
         </p>
+        <ul className="mt-5 flex flex-wrap gap-2 text-sm">
+          {["Sin perforar", "Sin ocupar lugar", "Sin desmontarlo"].map((x) => (
+            <li key={x} className="rounded-full border border-gris-2 px-3 py-1.5">
+              {x}
+            </li>
+          ))}
+        </ul>
         {product.modelo3d && (
           <Viewer3D
             src={product.modelo3d}
