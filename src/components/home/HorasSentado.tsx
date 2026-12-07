@@ -10,7 +10,32 @@ const fmt = (n: number) => Math.round(n).toLocaleString("es-AR");
 export function HorasSentado() {
   const [horas, setHoras] = useState(8);
   const tocado = useRef(false);
+  const [invitar, setInvitar] = useState(true);
+  const caja = useRef<HTMLDivElement>(null);
   const temporizador = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // La primera vez que se ve, la barra se mueve sola un instante (8 → 11 → 8) para mostrar que es una
+  // calculadora. No cuenta como uso, y no corre si la persona prefiere menos movimiento.
+  useEffect(() => {
+    const el = caja.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const obs = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        obs.disconnect();
+        [9, 10, 11, 10, 9, 8].forEach((v, i) =>
+          timers.push(setTimeout(() => !tocado.current && setHoras(v), 700 + i * 170)),
+        );
+      },
+      { threshold: 0.6 },
+    );
+    obs.observe(el);
+    return () => {
+      obs.disconnect();
+      timers.forEach(clearTimeout);
+    };
+  }, []);
 
   useEffect(() => {
     if (!tocado.current) return;
@@ -25,13 +50,19 @@ export function HorasSentado() {
   const dePie = (horas * 10 * DIAS_HABILES) / 60;
 
   return (
-    <div className="rounded-3xl border border-gris-1 cuadricula p-6 sm:p-10">
+    <div ref={caja} className="rounded-3xl border border-gris-1 cuadricula p-6 sm:p-10">
       <label htmlFor="horas" className="block text-lg sm:text-2xl font-light tracking-tight">
         ¿Cuántas horas por día trabajás sentado?
       </label>
       <div className="mt-6 flex items-baseline gap-3">
         <span className="text-6xl sm:text-7xl font-light tabular-nums leading-none">{horas}</span>
         <span className="text-gris-3">{horas === 1 ? "hora" : "horas"}</span>
+        <span
+          aria-hidden
+          className={`ml-auto self-center text-[13px] text-gris-3 transition-opacity duration-500 ${invitar ? "opacity-100" : "opacity-0"}`}
+        >
+          ← Mové la barra →
+        </span>
       </div>
       <input
         id="horas"
@@ -42,9 +73,12 @@ export function HorasSentado() {
         value={horas}
         onChange={(e) => {
           tocado.current = true;
+          setInvitar(false);
           setHoras(Number(e.target.value));
         }}
-        className="rango mt-6 w-full"
+        onPointerDown={() => setInvitar(false)}
+        style={{ "--pct": `${((horas - 1) / 13) * 100}%` } as React.CSSProperties}
+        className={`rango mt-6 w-full ${invitar ? "rango-invita" : ""}`}
         aria-valuetext={`${horas} horas`}
       />
       <div className="mt-8 grid gap-5 sm:grid-cols-2 border-t border-gris-2 pt-6">
