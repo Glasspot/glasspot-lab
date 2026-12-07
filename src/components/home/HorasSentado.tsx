@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
+import { Fuente } from "./Fuente";
 
 const DIAS_HABILES = 220; // aproximación de días laborables por año
 const fmt = (n: number) => Math.round(n).toLocaleString("es-AR");
@@ -91,6 +92,32 @@ export function HorasSentado() {
           <strong className="text-2xl font-light text-tinta tabular-nums">{fmt(dePie)}</strong> horas de pie al año.
         </p>
       </div>
+      {/* El dato cambia con las horas de la persona: el golpe le llega a ella, no a "la gente". */}
+      <p className="mt-6 border-l-2 border-tinta pl-4 text-[16px] sm:text-lg leading-snug text-tinta">
+        {horas >= 8 ? (
+          <>
+            {horas === 8 ? "Estás en el límite: más" : "Más"} de 8 horas sentado por día, con poca actividad física, se
+            asocia con{" "}
+            <strong className="font-medium">hasta un 59% más de riesgo de muerte prematura</strong>.{" "}
+          </>
+        ) : (
+          <>
+            No es solo el total: <strong className="font-medium">pasar mucho tiempo seguido sentado</strong> también
+            suma riesgo.{" "}
+          </>
+        )}
+        <span className="text-[10px] uppercase tracking-[0.14em] text-gris-3">
+          {horas >= 8 ? (
+            <Fuente id="ekelund" href="https://doi.org/10.1016/S0140-6736(16)30370-1">
+              The Lancet, 2016
+            </Fuente>
+          ) : (
+            <Fuente id="diaz" href="https://pubmed.ncbi.nlm.nih.gov/28892811/">
+              Annals of Internal Medicine, 2017
+            </Fuente>
+          )}
+        </span>
+      </p>
       <p className="mt-5 text-xs text-gris-3">Cálculo aproximado sobre {DIAS_HABILES} días laborables por año.</p>
     </div>
   );

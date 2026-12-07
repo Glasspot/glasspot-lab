@@ -102,6 +102,34 @@ const PREGUNTAS: Pregunta[] = [
     r: (
       <ul className="space-y-2">
         <li>
+          +91% de riesgo de diabetes tipo 2 en quienes más tiempo pasan sentados, independientemente de la actividad
+          física (revisión de 47 estudios).{" "}
+          <Fuente id="biswas" href="https://pubmed.ncbi.nlm.nih.gov/25599350/">
+            Annals of Internal Medicine, 2015
+          </Fuente>
+        </li>
+        <li>
+          +59% de riesgo de muerte prematura en quienes se sientan más de 8 horas por día y son poco activos, frente a
+          quienes se sientan menos de 4 y son muy activos (más de un millón de personas). Una hora diaria de actividad
+          moderada eliminó ese aumento.{" "}
+          <Fuente id="ekelund" href="https://doi.org/10.1016/S0140-6736(16)30370-1">
+            The Lancet, 2016
+          </Fuente>
+        </li>
+        <li>
+          +34% de riesgo de mortalidad sentándose 10 horas por día, después de ajustar por actividad física.{" "}
+          <Fuente id="chau" href="https://doi.org/10.1371/journal.pone.0080000">
+            PLOS ONE, 2013
+          </Fuente>
+        </li>
+        <li>
+          Sentarse una o dos horas seguidas se asoció con más mortalidad que acumular el mismo tiempo en tramos cortos;
+          quienes cortaban la mayoría de sus tramos antes de los 30 minutos tuvieron el menor riesgo.{" "}
+          <Fuente id="diaz" href="https://pubmed.ncbi.nlm.nih.gov/28892811/">
+            Annals of Internal Medicine, 2017
+          </Fuente>
+        </li>
+        <li>
           3/4: en la oficina pasamos sentados cerca de tres cuartos de la jornada laboral.{" "}
           <Fuente id="nihr" href="https://evidence.nihr.ac.uk/alert/intervention-helped-office-workers-to-spend-less-time-sitting/">
             NIHR, 2022
@@ -128,6 +156,7 @@ const PREGUNTAS: Pregunta[] = [
             PLOS ONE 2022
           </Fuente>
         </li>
+        <li>Son estudios de población: muestran riesgos asociados, no causa directa ni un diagnóstico individual.</li>
         <li>Glasspot es una herramienta, no un tratamiento. No reemplaza el ejercicio ni la consulta con un profesional.</li>
       </ul>
     ),
@@ -168,19 +197,52 @@ export function PaginaUnica() {
       {/* 02 · TUS HORAS SENTADO — sigue a la pregunta del título */}
       <Seccion id="horas" etiqueta="Tus horas sentado" className="mx-auto max-w-5xl px-5 pt-24 sm:pt-32">
         <HorasSentado />
-        <div className="mt-6 grid grid-cols-3 gap-3 sm:gap-6">
+        {/* El golpe (dos datos de daño) y la salida (cortar la sentada). Todo con fuente. */}
+        <div className="mt-8 grid gap-6 sm:grid-cols-3 sm:gap-8">
           {[
-            ["3/4", "de la jornada laboral la pasamos sentados", "NIHR, 2022"],
-            ["63,7 min", "menos sentados por día, con pausas y un escritorio para estar de pie", "BMJ, 2022"],
-            ["≤ 10 min", "de pausa: un poco más de energía y menos fatiga", "PLOS ONE, 2022"],
-          ].map(([n, t, f]) => (
-            <div key={n} className="border-t border-tinta pt-3">
-              <p className="text-2xl sm:text-4xl font-light tracking-tight">{n}</p>
-              <p className="mt-1 text-xs sm:text-sm leading-snug text-gris-4">{t}</p>
-              <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-gris-3">{f}</p>
+            {
+              n: "+91%",
+              t: "de riesgo de diabetes tipo 2 en quienes más tiempo pasan sentados.",
+              f: "Annals of Internal Medicine, 2015 · 47 estudios",
+              id: "biswas",
+              href: "https://pubmed.ncbi.nlm.nih.gov/25599350/",
+            },
+            {
+              n: "+34%",
+              t: "de riesgo de muerte prematura sentándose 10 horas por día, aun teniendo en cuenta el ejercicio.",
+              f: "PLOS ONE, 2013 · casi 600.000 personas",
+              id: "chau",
+              href: "https://doi.org/10.1371/journal.pone.0080000",
+            },
+            {
+              n: "30 min",
+              t: "Quienes cortaban la sentada antes de la media hora tuvieron el menor riesgo.",
+              f: "Annals of Internal Medicine, 2017",
+              id: "diaz",
+              href: "https://pubmed.ncbi.nlm.nih.gov/28892811/",
+            },
+          ].map(({ n, t, f, id, href }) => (
+            <div key={n} className="grid grid-cols-[6.5rem_1fr] gap-4 border-t border-tinta pt-4 sm:block">
+              <p className="text-[34px] sm:text-5xl font-light tracking-tight leading-none">{n}</p>
+              <div>
+                <p className="text-[15px] leading-snug text-tinta sm:mt-3">{t}</p>
+                <p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-gris-3">
+                  <Fuente id={id} href={href}>
+                    {f}
+                  </Fuente>
+                </p>
+              </div>
             </div>
           ))}
         </div>
+        <p className="mt-5 text-xs text-gris-3">
+          Estudios de población: muestran riesgos asociados, no un diagnóstico individual.
+        </p>
+        <p className="mt-10 max-w-2xl text-xl sm:text-2xl font-light leading-snug">
+          No hace falta dejar de trabajar.
+          <br />
+          Hace falta dejar de estar sentado tanto tiempo seguido.
+        </p>
       </Seccion>
 
       {/* 03 · LOS QUE YA LO INTENTARON */}
