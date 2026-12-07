@@ -91,7 +91,7 @@ const PREGUNTAS: Pregunta[] = [
   },
   {
     p: "¿Qué significa reservar mi precio?",
-    r: "Es gratis y sin compromiso: no pagás nada ni te comprometés a comprar. Los primeros 50 que reserven tienen un 20% menos: $120.000 en lugar de $150.000. Si lo lanzamos, te avisamos y tenés 15 días para comprarlo a ese precio. Una reserva por persona. Todavía no hay fecha de lanzamiento.",
+    r: "Es gratis y sin compromiso: no pagás nada ni te comprometés a comprar. Los primeros 50 que reserven tienen un 20% menos: $118.800 en lugar de $148.500. Si lo lanzamos, te avisamos y tenés 15 días para comprarlo a ese precio. Una reserva por persona. Todavía no hay fecha de lanzamiento.",
   },
   {
     p: "¿Por qué todavía no se puede comprar?",
