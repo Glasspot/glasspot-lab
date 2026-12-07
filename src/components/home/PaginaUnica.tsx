@@ -101,6 +101,12 @@ const PREGUNTAS: Pregunta[] = [
     r: (
       <ul className="space-y-2">
         <li>
+          3/4: en la oficina pasamos sentados cerca de tres cuartos de la jornada laboral.{" "}
+          <Fuente id="nihr" href="https://evidence.nihr.ac.uk/alert/intervention-helped-office-workers-to-spend-less-time-sitting/">
+            NIHR, 2022
+          </Fuente>
+        </li>
+        <li>
           31%: unos 1.800 millones de adultos no alcanzaron en 2022 la actividad física recomendada (no es lo mismo que
           pasar horas sentado).{" "}
           <Fuente id="oms" href="https://www.who.int/news/item/26-06-2024-nearly-1.8-billion-adults-at-risk-of-disease-from-not-doing-enough-physical-activity">
@@ -139,17 +145,17 @@ export function PaginaUnica() {
       <Seccion id="inicio" etiqueta="Inicio" className="mx-auto max-w-5xl px-5 pt-4 sm:pt-12">
         <div className="grid items-center gap-8 sm:grid-cols-[1.1fr_1fr] sm:gap-14">
           <div className="aparecer">
-            <Etiqueta>Glasspot Lab</Etiqueta>
-            <h1 className="mt-4 text-[40px] leading-[1.02] sm:text-[60px] font-light tracking-tight">
-              No cambies tu escritorio.
-              <br />
-              Cambiá tu rutina.
+            <Etiqueta>Glasspot · Escritorio de ventana</Etiqueta>
+            <h1 className="mt-4 text-[36px] leading-[1.05] sm:text-[54px] font-light tracking-tight">
+              <span className="block text-gris-4">¿Muchas horas sentado?</span>
+              Tu ventana es el escritorio que no sabías que tenías.
             </h1>
             <p className="mt-5 max-w-md text-[17px] sm:text-lg leading-relaxed text-gris-4">
-              Un escritorio que se fija a tu ventana para trabajar un rato de pie. Sin perforar y sin ocupar lugar.
+              Se fija al vidrio con ventosas para que trabajes un rato de pie. Sin perforar, sin ocupar lugar, y se pliega
+              cuando terminás.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <BotonIr a="producto">Conocelo</BotonIr>
+              <BotonIr a="complemento">Ver cómo funciona</BotonIr>
               <BotonIr a="reserva" variante="secundario" evento="price_direct_clicked">
                 Reservá tu precio
               </BotonIr>
@@ -159,8 +165,26 @@ export function PaginaUnica() {
         </div>
       </Seccion>
 
-      {/* 02 · EL PROBLEMA */}
-      <Seccion id="identificacion" etiqueta="El problema" className="mx-auto max-w-5xl px-5 pt-24 sm:pt-32">
+      {/* 02 · TUS HORAS SENTADO — sigue a la pregunta del título */}
+      <Seccion id="horas" etiqueta="Tus horas sentado" className="mx-auto max-w-5xl px-5 pt-24 sm:pt-32">
+        <HorasSentado />
+        <div className="mt-6 grid grid-cols-3 gap-3 sm:gap-6">
+          {[
+            ["3/4", "de la jornada laboral la pasamos sentados", "NIHR, 2022"],
+            ["63,7 min", "menos sentados por día, con pausas y un escritorio para estar de pie", "BMJ, 2022"],
+            ["≤ 10 min", "de pausa: un poco más de energía y menos fatiga", "PLOS ONE, 2022"],
+          ].map(([n, t, f]) => (
+            <div key={n} className="border-t border-tinta pt-3">
+              <p className="text-2xl sm:text-4xl font-light tracking-tight">{n}</p>
+              <p className="mt-1 text-xs sm:text-sm leading-snug text-gris-4">{t}</p>
+              <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-gris-3">{f}</p>
+            </div>
+          ))}
+        </div>
+      </Seccion>
+
+      {/* 03 · LOS QUE YA LO INTENTARON */}
+      <Seccion id="identificacion" etiqueta="El problema" className="mx-auto max-w-5xl px-5 pt-20 sm:pt-28">
         <Etiqueta>También nos pasa</Etiqueta>
         <Titulo>¿Alguna vez improvisaste un escritorio para trabajar de pie?</Titulo>
         <Bocetos
@@ -176,31 +200,18 @@ export function PaginaUnica() {
         </p>
       </Seccion>
 
-      {/* 03 · TUS NÚMEROS */}
-      <Seccion id="horas" etiqueta="Tus horas sentado" className="mx-auto max-w-5xl px-5 pt-16 sm:pt-20">
-        <HorasSentado />
-        <div className="mt-6 grid grid-cols-3 gap-3 sm:gap-6">
-          {[
-            ["31%", "de los adultos no llega a la actividad física recomendada", "OMS, 2024"],
-            ["63,7 min", "menos sentados por día, con pausas y un escritorio para estar de pie", "BMJ, 2022"],
-            ["≤ 10 min", "de pausa: un poco más de energía y menos fatiga", "PLOS ONE, 2022"],
-          ].map(([n, t, f]) => (
-            <div key={n} className="border-t border-tinta pt-3">
-              <p className="text-2xl sm:text-4xl font-light tracking-tight">{n}</p>
-              <p className="mt-1 text-xs sm:text-sm leading-snug text-gris-4">{t}</p>
-              <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-gris-3">{f}</p>
-            </div>
-          ))}
-        </div>
-      </Seccion>
-
       {/* 04 · LA IDEA — la naturaleza del producto, en tres pasos */}
       <Seccion id="complemento" etiqueta="Un complemento, no un reemplazo" className="mx-auto max-w-5xl px-5 pt-24 sm:pt-32">
         <Etiqueta>La idea</Etiqueta>
-        <Titulo>Un complemento. No un reemplazo.</Titulo>
+        <Titulo>
+          No cambies tu escritorio.
+          <br />
+          Cambiá tu rutina.
+        </Titulo>
         <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-gris-4">
-          No venimos a cambiar cómo trabajás. Venimos a sumarte un hábito: la{" "}
-          <strong className="font-medium text-tinta">pausa activa</strong>.
+          Glasspot no reemplaza tu escritorio: le suma un hábito, la{" "}
+          <strong className="font-medium text-tinta">pausa activa</strong>. Con una diferencia:{" "}
+          <strong className="font-medium text-tinta">te levantás de la silla, no de tu trabajo</strong>.
         </p>
         <Pasos
           items={[
@@ -213,8 +224,8 @@ export function PaginaUnica() {
             {
               src: "/bocetos/levantate.jpg",
               alt: "Boceto: persona de pie trabajando con la notebook sobre el escritorio de ventana",
-              t: "Hacés una pausa activa en la ventana.",
-              d: "En un espacio que hoy no usás, con luz natural y vista. Para un rato de pie y tareas cortas, no para todo el día. Sin inventos improvisados.",
+              t: "Te parás un rato en la ventana.",
+              d: "Seguís con lo tuyo, pero de pie: una pausa de la silla, no del trabajo. En un espacio que hoy no usás, con luz natural y vista. Para tareas cortas, no para todo el día.",
             },
             {
               src: "/bocetos/movete.jpg",
