@@ -147,8 +147,8 @@ export function PaginaUnica() {
           <div className="aparecer">
             <Etiqueta>Glasspot · Escritorio de ventana</Etiqueta>
             <h1 className="mt-4 text-[36px] leading-[1.05] sm:text-[54px] font-light tracking-tight">
-              <span className="block text-gris-4">¿Muchas horas sentado?</span>
-              Tu ventana es el escritorio que no sabías que tenías.
+              <span className="block">¿Muchas horas sentado?</span>
+              <span className="block text-gris-4">Tu ventana es el escritorio que no sabías que tenías.</span>
             </h1>
             <p className="mt-5 max-w-md text-[17px] sm:text-lg leading-relaxed text-gris-4">
               Se fija al vidrio con ventosas para que trabajes un rato de pie. Sin perforar, sin ocupar lugar, y se pliega
