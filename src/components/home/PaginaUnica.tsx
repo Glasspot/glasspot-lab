@@ -151,8 +151,8 @@ export function PaginaUnica() {
               <span className="block text-gris-4">Tu ventana es el escritorio que no sabías que tenías.</span>
             </h1>
             <p className="mt-5 max-w-md text-[17px] sm:text-lg leading-relaxed text-gris-4">
-              Se fija al vidrio con ventosas para que trabajes un rato de pie. Sin perforar, sin ocupar lugar, y se pliega
-              cuando terminás.
+              Se fija al vidrio para que trabajes un rato de pie y le des un respiro a tu cuerpo. Sin perforar, sin ocupar
+              lugar, y se pliega cuando terminás.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <BotonIr a="complemento">Ver cómo funciona</BotonIr>
