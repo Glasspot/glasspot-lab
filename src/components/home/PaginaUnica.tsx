@@ -307,6 +307,7 @@ export function PaginaUnica() {
                 {x}
               </li>
             ))}
+            <li className="rounded-full bg-tinta px-3 py-1.5 text-papel">A favor de tu salud</li>
           </ul>
         </div>
         <div className="mt-7">
