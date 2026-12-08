@@ -1,6 +1,6 @@
 /**
  * Link corto para compartir: glasspot.com.ar/c/<código>
- * Redirige al inicio con los utm de recomendación (compartir); el código de quien compartió
+ * Redirige al inicio (arriba de todo) con los utm de recomendación (compartir); el código de quien compartió
  * viaja en utm_term, así el panel arma la tabla de recomendaciones.
  */
 
@@ -15,6 +15,6 @@ export async function GET(req: Request, { params }: { params: Promise<{ codigo: 
   destino.searchParams.set("utm_campaign", "compartir");
   destino.searchParams.set("utm_content", "escritorio");
   destino.searchParams.set("utm_term", ref);
-  destino.hash = "#probar";
+  destino.hash = "";
   return NextResponse.redirect(destino, 302);
 }

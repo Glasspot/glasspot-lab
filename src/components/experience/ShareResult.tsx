@@ -22,7 +22,7 @@ export function ShareResult({ product, imageUrl, uso }: { product: Product; imag
     setEstado("preparando");
     setAviso(null);
     const ref = getCodigoRef();
-    // Link corto: /c/<código> redirige a la tarjeta de la IA con los utm (ver src/app/c/[codigo]/route.ts)
+    // Link corto: /c/<código> redirige al inicio de la web con los utm (ver src/app/c/[codigo]/route.ts)
     const link = `${window.location.origin}/c/${ref}`;
     const texto = copy.compartir.texto.replace("{producto}", product.nombre.toLowerCase());
     const base = { product: product.slug, usage: uso ?? "principal", ref };
