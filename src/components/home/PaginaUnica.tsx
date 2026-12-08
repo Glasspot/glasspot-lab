@@ -172,8 +172,8 @@ export function PaginaUnica() {
               <span className="block text-gris-4">Tu ventana es el escritorio que no sabías que tenías.</span>
             </h1>
             <p className="mt-5 max-w-md text-[17px] sm:text-lg leading-relaxed text-gris-4">
-              El <strong className="font-medium text-tinta">escritorio de ventana de Glasspot</strong> se fija al vidrio
-              para que trabajes un rato de pie y le des un respiro a tu cuerpo. Sin perforar. Y cuando no lo usás, lo
+              <strong className="font-semibold text-tinta">glasspot</strong> se fija al vidrio para que trabajes un rato
+              de pie y le des un respiro a tu cuerpo. Sin perforar. Y cuando no lo usás, lo
               plegás, cerrás la cortina y no ocupa lugar.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
