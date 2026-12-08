@@ -19,7 +19,7 @@ const ESCENAS: Escena[] = [
     alt: "Persona trabajando de pie con su notebook sobre un escritorio fijado al vidrio de una puerta ventana",
     pie: "Trabajá un rato de pie, junto a la luz.",
     notas: [
-      { x: 82, y: 51, texto: "Notebook a la altura justa", ly: 32 },
+      { x: 82, y: 51, texto: "A la altura que elijas. Y la cambiás cuando quieras.", ly: 32 },
       { x: 88, y: 58.5, texto: "Ventosas al vidrio. Cero agujeros.", ly: 76 },
     ],
   },
