@@ -7,6 +7,7 @@ import { BotonIr } from "./BotonIr";
 import { HorasSentado } from "./HorasSentado";
 import { ProbarEnTuVentana } from "./ProbarEnTuVentana";
 import { PrototipoReal } from "./PrototipoReal";
+import { VideoReal } from "./VideoReal";
 import { ReservaInline } from "./ReservaInline";
 import { CtaFija } from "./CtaFija";
 import { TituloReserva } from "./TituloReserva";
@@ -336,16 +337,26 @@ export function PaginaUnica() {
             </li>
           ))}
         </ul>
-        {/* Una sola foto real: la prueba de que existe y se usa */}
-        <figure className="mt-8 sm:mx-auto sm:max-w-md">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/productos/escritorio/real/ventana-verde.jpg"
-            alt="Prototipo real del escritorio de ventana con una notebook, fijo al vidrio y con la cortina enrollada arriba"
-            className="aspect-[4/5] w-full rounded-3xl border border-gris-1 object-cover"
-            loading="lazy"
-          />
-          <figcaption className="mt-3 flex items-center justify-between text-sm text-gris-3">
+        {/* Los dos videos reales, lado a lado: la prueba de que existe y cómo se pliega */}
+        <figure className="mt-8 sm:mx-auto sm:max-w-xl">
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              { id: "ventana", t: "Así se usa" },
+              { id: "plegado", t: "Así se pliega" },
+            ].map(({ id, t }) => (
+              <div key={id}>
+                <VideoReal
+                  id={id}
+                  src={`/productos/escritorio/real/video-${id}.mp4`}
+                  poster={`/productos/escritorio/real/video-${id}.jpg`}
+                  alt={`Video real del prototipo: ${t.toLowerCase()}`}
+                  className="aspect-[9/16]"
+                />
+                <p className="mt-2 text-[13px] text-gris-4">{t}</p>
+              </div>
+            ))}
+          </div>
+          <figcaption className="mt-3 flex items-center justify-between border-t border-gris-1 pt-3 text-sm text-gris-3">
             <span>Prototipo real, en uso.</span>
             <PrototipoReal />
           </figcaption>
