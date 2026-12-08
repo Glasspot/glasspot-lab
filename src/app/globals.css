@@ -167,9 +167,11 @@ html {
 @keyframes progreso { from { width: 0; } to { width: 100%; } }
 .nota { opacity: 0; animation: nota-entra 0.5s ease-out forwards; }
 .nota-linea { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nota-traza 0.6s ease-out forwards; animation-delay: inherit; }
+@keyframes escaneo-loop { 0% { left: 1.5rem; opacity: 0; } 10% { opacity: 1; } 80% { opacity: 1; } 100% { left: calc(100% - 1.5rem); opacity: 0; } }
+.escaneo-loop { animation: escaneo-loop 2.6s ease-in-out infinite; box-shadow: 0 0 14px rgba(255,255,255,.9); }
 .escaneo { animation: escaneo 900ms cubic-bezier(.7,0,.2,1) forwards; box-shadow: 0 0 12px rgba(255,255,255,.8); }
 .progreso { width: 0; animation: progreso linear forwards; }
 @media (prefers-reduced-motion: reduce) {
   .nota, .nota-linea { animation: none; opacity: 1; stroke-dashoffset: 0; }
-  .escaneo { display: none; }
+  .escaneo, .escaneo-loop { display: none; }
 }

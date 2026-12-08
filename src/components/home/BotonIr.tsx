@@ -12,13 +12,14 @@ export function BotonIr({
 }: {
   a: string;
   children: React.ReactNode;
-  variante?: "primario" | "secundario" | "claro";
+  variante?: "primario" | "secundario" | "claro" | "texto";
   evento?: "price_direct_clicked";
 }) {
   const estilos = {
     primario: "bg-tinta text-papel hover:bg-gris-4",
     secundario: "border border-tinta text-tinta hover:bg-gris-1",
     claro: "bg-papel text-tinta",
+    texto: "!min-h-0 !px-0 underline underline-offset-4 decoration-gris-2 hover:decoration-tinta text-tinta",
   }[variante];
   return (
     <button

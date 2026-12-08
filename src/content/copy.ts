@@ -167,12 +167,12 @@ export const copy = {
     ahoraNo: "Ahora no, gracias",
     // Preventa (07/12/2026). {cupo}, {descuento}, {dias}, {quedan} se completan en el componente.
     preventa: {
-      etiqueta: "Preventa · primeros {cupo}",
-      beneficio: "{descuento}% menos para los primeros {cupo} que reserven.",
+      etiqueta: "Precio de preventa",
+      beneficio: "{descuento}% menos que el precio de lanzamiento, solo para los primeros {cupo}.",
       quedan: "Quedan {quedan} de {cupo} lugares.",
-      destacado: "Reservalo gratis: si lo lanzamos, te avisamos y tenés {dias} días para comprarlo a este precio.",
-      condiciones: "Sin pagos ni compromiso de compra. Una reserva por persona.",
-      reservar: "Reservar mi lugar",
+      destacado: "Sin pago y sin compromiso. Cuando salga al mercado te avisamos y tenés {dias} días para comprarlo a este precio.",
+      condiciones: "Una reserva por persona.",
+      reservar: "Reservar mi lugar gratis",
     },
   },
 
@@ -256,7 +256,9 @@ export const copy = {
 
   pie: {
     // SUGERIDO — principio fundamental del brief
-    lema: "No cambies tu escritorio. Cambiá tu rutina.",
+    lema: "Glasspot · Un proyecto de Córdoba, Argentina",
+    instagram: "@glasspot.store",
+    instagramUrl: "https://www.instagram.com/glasspot.store/",
     privacidad: "Privacidad",
   },
 } as const;

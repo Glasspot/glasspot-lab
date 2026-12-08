@@ -30,7 +30,7 @@ export function PrototipoReal() {
         }}
         className="text-[15px] text-tinta underline underline-offset-4 decoration-gris-2 hover:decoration-tinta"
       >
-        Ver el prototipo real →
+        Más fotos y videos →
       </button>
       <dialog
         ref={ref}

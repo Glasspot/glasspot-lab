@@ -5,12 +5,12 @@ import { Seccion } from "./Seccion";
 import { HeroVivo } from "./HeroVivo";
 import { BotonIr } from "./BotonIr";
 import { HorasSentado } from "./HorasSentado";
-import { MicroPausa } from "./MicroPausa";
 import { ProbarEnTuVentana } from "./ProbarEnTuVentana";
 import { PrototipoReal } from "./PrototipoReal";
 import { ReservaInline } from "./ReservaInline";
 import { CtaFija } from "./CtaFija";
 import { TituloReserva } from "./TituloReserva";
+import { TextoReserva } from "./TextoReserva";
 import { Preguntas, type Pregunta } from "./Preguntas";
 import { Fuente } from "./Fuente";
 
@@ -25,22 +25,6 @@ function Etiqueta({ children }: { children: React.ReactNode }) {
 
 function Titulo({ children }: { children: React.ReactNode }) {
   return <h2 className="mt-3 text-[28px] leading-[1.12] sm:text-[44px] font-light tracking-tight">{children}</h2>;
-}
-
-function Bocetos({ items }: { items: { src: string; alt: string; t: string; d: string }[] }) {
-  // Celular: tarjetas grandes que se deslizan de costado. Compu: tres columnas.
-  return (
-    <div className="carrusel -mx-5 mt-7 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0">
-      {items.map(({ src, alt, t, d }) => (
-        <div key={t} className="w-[74%] shrink-0 snap-center sm:w-auto">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={alt} loading="lazy" className="aspect-[4/3] w-full rounded-2xl border border-gris-1 object-cover" />
-          <p className="mt-3 text-lg font-light leading-tight">{t}</p>
-          <p className="mt-1 text-sm text-gris-4 leading-snug">{d}</p>
-        </div>
-      ))}
-    </div>
-  );
 }
 
 function Pasos({ items }: { items: { src: string; alt: string; t: string; d: string }[] }) {
@@ -75,7 +59,7 @@ const PREGUNTAS: Pregunta[] = [
   },
   {
     p: "¿En qué ventanas se puede usar?",
-    r: "En un vidrio liso, limpio y sin polvo ni grasa, donde entren las dos ventosas. También en azulejo, porcelanato, mármol o metal liso. Si querés comprobarlo, probalo con la foto de tu ventana o con la realidad aumentada.",
+    r: "En un vidrio liso, limpio y sin polvo ni grasa, donde apoyen completos el escritorio y sus ventosas (unos 40 cm de ancho). También en azulejo, porcelanato, mármol o metal liso. Antes del lanzamiento vamos a publicar qué tipos de vidrio recomendamos. Si querés comprobarlo, probalo con la foto de tu ventana o con la realidad aumentada.",
   },
   {
     p: "¿Cuánto peso aguanta?",
@@ -92,6 +76,14 @@ const PREGUNTAS: Pregunta[] = [
   {
     p: "¿Qué significa reservar mi precio?",
     r: "Es gratis y sin compromiso: no pagás nada ni te comprometés a comprar. Los primeros 50 que reserven tienen un 20% menos: $118.800 en lugar de $148.500. Si lo lanzamos, te avisamos y tenés 15 días para comprarlo a ese precio. Una reserva por persona. Todavía no hay fecha de lanzamiento.",
+  },
+  {
+    p: "¿Hacen envíos?",
+    r: "Sí, a todo el país.",
+  },
+  {
+    p: "¿Tiene garantía?",
+    r: "Sí: un año de garantía. Y si no te convence, tenés 30 días para devolverlo sin cargo.",
   },
   {
     p: "¿Por qué todavía no se puede comprar?",
@@ -180,13 +172,19 @@ export function PaginaUnica() {
               <span className="block text-gris-4">Tu ventana es el escritorio que no sabías que tenías.</span>
             </h1>
             <p className="mt-5 max-w-md text-[17px] sm:text-lg leading-relaxed text-gris-4">
-              Se fija al vidrio para que trabajes un rato de pie y le des un respiro a tu cuerpo. Sin perforar. Y cuando no
-              lo usás, lo plegás, cerrás la cortina y no ocupa lugar.
+              El <strong className="font-medium text-tinta">escritorio de ventana de Glasspot</strong> se fija al vidrio
+              para que trabajes un rato de pie y le des un respiro a tu cuerpo. Sin perforar. Y cuando no lo usás, lo
+              plegás, cerrás la cortina y no ocupa lugar.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <BotonIr a="complemento">Ver cómo funciona</BotonIr>
               <BotonIr a="reserva" variante="secundario" evento="price_direct_clicked">
-                Reservá tu precio
+                <TextoReserva />
+              </BotonIr>
+            </div>
+            <div className="mt-5">
+              <BotonIr a="probar" variante="texto">
+                O mirá cómo queda en tu ventana, con IA →
               </BotonIr>
             </div>
           </div>
@@ -243,23 +241,24 @@ export function PaginaUnica() {
           <br />
           Hace falta dejar de estar sentado tanto tiempo seguido.
         </p>
-      </Seccion>
-
-      {/* 03 · LOS QUE YA LO INTENTARON */}
-      <Seccion id="identificacion" etiqueta="El problema" className="mx-auto max-w-5xl px-5 pt-20 sm:pt-28">
-        <Etiqueta>También nos pasa</Etiqueta>
-        <Titulo>¿Alguna vez improvisaste un escritorio para trabajar de pie?</Titulo>
-        <Bocetos
-          items={[
-            { src: "/bocetos/caja-de-zapatos.jpg", alt: "Boceto: notebook sobre una caja de zapatos encima de una mesa", t: "Una caja de zapatos.", d: "Lo que había a mano." },
-            { src: "/bocetos/libros-apilados.jpg", alt: "Boceto: notebook sobre una pila de libros", t: "Libros apilados.", d: "Otra altura, sin otro mueble." },
-            { src: "/bocetos/la-mesada.jpg", alt: "Boceto: notebook sobre la mesada de la cocina", t: "La mesada.", d: "Cambiar de lugar." },
-          ]}
-        />
-        <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-gris-4">
-          Nosotros también. Muestran algo valioso: las ganas de cuidarse en medio de una jornada real. Pensamos que
-          tenía que existir una forma más simple.
-        </p>
+        {/* Las improvisaciones, en una línea: empatía sin cortar el ritmo hacia la solución. */}
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+          <div className="flex shrink-0 gap-2">
+            {["caja-de-zapatos", "libros-apilados", "la-mesada"].map((b) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={b}
+                src={`/bocetos/${b}.jpg`}
+                alt=""
+                className="h-[60px] w-20 rounded-lg border border-gris-2 bg-papel object-cover"
+              />
+            ))}
+          </div>
+          <p className="max-w-md text-[14px] leading-snug text-gris-4">
+            ¿Cajas de zapatos, libros apilados, la mesada? Nosotros también lo improvisamos. Por eso pensamos algo más
+            simple.
+          </p>
+        </div>
       </Seccion>
 
       {/* 04 · LA IDEA — la naturaleza del producto, en tres pasos */}
@@ -310,9 +309,6 @@ export function PaginaUnica() {
             <li className="rounded-full bg-tinta px-3 py-1.5 text-papel">A favor de tu salud</li>
           </ul>
         </div>
-        <div className="mt-7">
-          <MicroPausa />
-        </div>
       </Seccion>
 
       {/* 05 · EL PRODUCTO */}
@@ -334,6 +330,23 @@ export function PaginaUnica() {
             </li>
           ))}
         </ul>
+        {/* Una sola foto real: la prueba de que existe y se usa */}
+        <figure className="mt-8 sm:mx-auto sm:max-w-md">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/productos/escritorio/real/ventana-verde.jpg"
+            alt="Prototipo real del escritorio de ventana con una notebook, fijo al vidrio y con la cortina enrollada arriba"
+            className="aspect-[4/5] w-full rounded-3xl border border-gris-1 object-cover"
+            loading="lazy"
+          />
+          <figcaption className="mt-3 flex items-center justify-between text-sm text-gris-3">
+            <span>Prototipo real, en uso.</span>
+            <PrototipoReal />
+          </figcaption>
+        </figure>
+        <div id="probar" className="mt-10 scroll-mt-6">
+          <ProbarEnTuVentana />
+        </div>
         {product.modelo3d && (
           <Viewer3D
             src={product.modelo3d}
@@ -343,12 +356,6 @@ export function PaginaUnica() {
             ar={product.ar}
           />
         )}
-        <div id="probar" className="mt-8 scroll-mt-6">
-          <ProbarEnTuVentana />
-        </div>
-        <div className="mt-6">
-          <PrototipoReal />
-        </div>
       </Seccion>
 
       {/* 06 · RESERVA */}

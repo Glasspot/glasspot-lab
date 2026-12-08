@@ -13,6 +13,12 @@ export function TituloReserva() {
       <h2 className="mt-3 text-[28px] leading-[1.12] sm:text-[44px] font-light tracking-tight">
         {pv.activa ? `Sé de los primeros ${pv.cupoTotal}.` : "Si te sirve, contanos."}
       </h2>
+      {pv.activa && (
+        <p className="mt-4 text-[16px] leading-relaxed text-gris-4">
+          Reservá gratis tu lugar: cuando salga al mercado te avisamos y te respetamos el precio de preventa. Es nuestra
+          forma de agradecerte por confiar desde el inicio y ayudarnos a validar el producto.
+        </p>
+      )}
     </>
   );
 }
