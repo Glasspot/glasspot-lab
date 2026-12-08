@@ -174,7 +174,7 @@ export function PaginaUnica() {
             </h1>
             <p className="mt-5 max-w-md text-[17px] sm:text-lg leading-relaxed text-gris-4">
               <strong className="font-semibold text-tinta">glasspot</strong> se fija al vidrio para que trabajes un rato
-              de pie. Sin perforar. Y cuando no lo usás, lo
+              de pie y le des un respiro a tu espalda. Sin perforar. Y cuando no lo usás, lo
               plegás, cerrás la cortina y no ocupa lugar.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
