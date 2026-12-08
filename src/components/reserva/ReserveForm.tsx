@@ -136,11 +136,10 @@ export function ReserveForm({
             onChange={(e) => { setConsProducto(e.target.checked); markStarted(); if (error) setError(null); }}
             className="mt-0.5 h-5 w-5 accent-tinta shrink-0" />
           <span>
-            {t.consentimientoProducto}{" "}
-            <Link href="/privacidad" target="_blank" className="underline underline-offset-4">
-              Política de privacidad
+            <span className="text-tinta">{t.consentimientoProducto}</span>{" "}
+            <Link href="/privacidad" target="_blank" className="text-gris-3 underline underline-offset-4">
+              (Ver política de privacidad)
             </Link>
-            .
           </span>
         </label>
         <label className="flex items-start gap-3 text-sm text-gris-4 cursor-pointer">

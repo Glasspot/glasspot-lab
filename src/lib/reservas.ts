@@ -27,7 +27,7 @@ export type ReservaRegistro = {
   sesion: string;
 };
 
-export const CONSENT_VERSION_RESERVA = "2026-11-18";
+export const CONSENT_VERSION_RESERVA = "2026-12-08"; // textos de las casillas reformulados
 
 export function armarRegistro(
   datos: Omit<ReservaRegistro, "fecha" | "origen" | "sesion" | "versionConsentimiento">,

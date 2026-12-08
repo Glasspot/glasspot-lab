@@ -191,8 +191,9 @@ export const copy = {
     placeholderEmail: "tu@email.com",
     placeholderTelefono: "351 123 4567",
     ayudaContacto: "Completá al menos uno.",
-    consentimientoProducto: "Acepto que me contacten sobre este producto y su lanzamiento.",
-    consentimientoPromociones: "Quiero novedades de otros productos de Glasspot Lab.",
+    // 08/12/2026: redactadas como beneficio, para que se entiendan de un vistazo
+    consentimientoProducto: "Quiero que me avisen cuando salga a la venta para comprarlo al precio que reservé.",
+    consentimientoPromociones: "También quiero enterarme de futuros productos de Glasspot.",
     boton: "Confirmar mi reserva",
     aclaracion:
       "Reserva gratuita. No garantiza disponibilidad ni fecha de entrega. Si lanzamos el producto, te avisamos y respetamos este precio durante el plazo indicado. Una reserva por persona.",
