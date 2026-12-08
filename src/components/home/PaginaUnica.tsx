@@ -261,7 +261,7 @@ export function PaginaUnica() {
           <p className="mt-7 max-w-xl text-[16px] sm:text-lg leading-relaxed text-gris-4">
             Nosotros también las hicimos. Por eso creamos Glasspot:{" "}
             <strong className="font-medium text-tinta">
-              para que más personas como nosotros puedan trabajar un rato de pie, sin inventos.
+              para que más personas como nosotros puedan trabajar un rato de pie, sin improvisaciones.
             </strong>
           </p>
         </div>
