@@ -241,22 +241,28 @@ export function PaginaUnica() {
           <br />
           Hace falta dejar de estar sentado tanto tiempo seguido.
         </p>
-        {/* Las improvisaciones, en una línea: empatía sin cortar el ritmo hacia la solución. */}
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-          <div className="flex shrink-0 gap-2">
-            {["caja-de-zapatos", "libros-apilados", "la-mesada"].map((b) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={b}
-                src={`/bocetos/${b}.jpg`}
-                alt=""
-                className="h-[60px] w-20 rounded-lg border border-gris-2 bg-papel object-cover"
-              />
+        {/* Empatía: las soluciones improvisadas, dibujadas sobre la misma cuadrícula del cuaderno */}
+        <div className="mt-12 rounded-3xl border border-gris-1 cuadricula px-5 py-7 sm:p-10">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-gris-3">Seguro te pasó</p>
+          <p className="mt-2 text-2xl sm:text-3xl font-light tracking-tight">¿Te suena alguna de estas?</p>
+          <ul className="mt-6 grid grid-cols-3 gap-2 sm:gap-6">
+            {[
+              ["caja-de-zapatos", "La caja de zapatos"],
+              ["libros-apilados", "Los libros apilados"],
+              ["la-mesada", "La mesada"],
+            ].map(([b, t]) => (
+              <li key={b} className="text-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/bocetos/linea/${b}.png`} alt={`Boceto: ${t.toLowerCase()} como escritorio improvisado`} className="mx-auto aspect-[6/5] w-full object-contain p-1" loading="lazy" />
+                <p className="mt-1 text-[12px] sm:text-sm leading-tight text-gris-4">{t}</p>
+              </li>
             ))}
-          </div>
-          <p className="max-w-md text-[14px] leading-snug text-gris-4">
-            ¿Cajas de zapatos, libros apilados, la mesada? Nosotros también lo improvisamos. Por eso pensamos algo más
-            simple.
+          </ul>
+          <p className="mt-7 max-w-xl text-[16px] sm:text-lg leading-relaxed text-gris-4">
+            Nosotros también las hicimos. Por eso creamos Glasspot:{" "}
+            <strong className="font-medium text-tinta">
+              para que más personas como nosotros puedan trabajar un rato de pie, sin inventos.
+            </strong>
           </p>
         </div>
       </Seccion>
