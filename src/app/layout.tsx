@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://glasspot.com.ar"),
-  title: "Glasspot · Tu ventana es el escritorio que no sabías que tenías",
+  title: "Glasspot · Tu ventana puede ser el escritorio que tu cuerpo te venía pidiendo",
   description:
     "Un escritorio que se fija a tu ventana para trabajar un rato de pie. Sin perforar y sin ocupar lugar.",
   // Vista previa al compartir el link (WhatsApp, Instagram, etc.)
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Glasspot Lab",
     locale: "es_AR",
-    title: "¿Muchas horas sentado? Tu ventana es el escritorio que no sabías que tenías.",
+    title: "¿Muchas horas sentado? Tu ventana puede ser el escritorio que tu cuerpo te venía pidiendo.",
     description: "Un escritorio para tu ventana, para trabajar un rato de pie. Probalo en tu ventana.",
     images: [{ url: "/og-escritorio.jpg", width: 1200, height: 630, alt: "Persona trabajando de pie con su notebook sobre un escritorio fijado a la ventana" }],
   },
