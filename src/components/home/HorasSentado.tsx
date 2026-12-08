@@ -52,7 +52,7 @@ export function HorasSentado() {
 
   return (
     <div ref={caja} className="rounded-3xl border border-gris-1 cuadricula p-6 sm:p-10">
-      <label htmlFor="horas" className="block text-lg sm:text-2xl font-light tracking-tight">
+      <label htmlFor="horas-rango" className="block text-lg sm:text-2xl font-light tracking-tight">
         ¿Cuántas horas por día trabajás sentado?
       </label>
       <div className="mt-6 flex items-baseline gap-3">
@@ -66,7 +66,7 @@ export function HorasSentado() {
         </span>
       </div>
       <input
-        id="horas"
+        id="horas-rango"
         type="range"
         min={1}
         max={14}
@@ -92,18 +92,18 @@ export function HorasSentado() {
           <strong className="text-2xl font-light text-tinta tabular-nums">{fmt(dePie)}</strong> horas de pie al año.
         </p>
       </div>
-      {/* El dato cambia con las horas de la persona: el golpe le llega a ella, no a "la gente". */}
+      {/* El dato cambia con las horas de la persona. Tono: "mirá este dato", no alarma; siempre con la salida. */}
       <p className="mt-6 border-l-2 border-tinta pl-4 text-[16px] sm:text-lg leading-snug text-tinta">
         {horas >= 8 ? (
           <>
-            {horas === 8 ? "Estás en el límite: más" : "Más"} de 8 horas sentado por día, con poca actividad física, se
-            asocia con{" "}
-            <strong className="font-medium">hasta un 59% más de riesgo de muerte prematura</strong>.{" "}
+            <strong className="font-medium">¿Sabías?</strong> {horas === 8 ? "Estás justo en el límite: más" : "Más"} de 8
+            horas sentado por día, con poca actividad, es el grupo con más riesgo para la salud en los estudios. La
+            buena noticia: <strong className="font-medium">moverte más y cortar la sentada ayuda</strong>.{" "}
           </>
         ) : (
           <>
-            No es solo el total: <strong className="font-medium">pasar mucho tiempo seguido sentado</strong> también
-            suma riesgo.{" "}
+            <strong className="font-medium">¿Sabías?</strong> No es solo el total: pasar mucho tiempo seguido sentado
+            también cuenta. La buena noticia: <strong className="font-medium">cortarlo cada tanto ayuda</strong>.{" "}
           </>
         )}
         <span className="text-[10px] uppercase tracking-[0.14em] text-gris-3">

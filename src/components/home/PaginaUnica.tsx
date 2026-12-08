@@ -196,9 +196,17 @@ export function PaginaUnica() {
       {/* 02 · TUS HORAS SENTADO — sigue a la pregunta del título */}
       <Seccion id="horas" etiqueta="Tus horas sentado" className="mx-auto max-w-5xl px-5 pt-24 sm:pt-32">
         <HorasSentado />
-        {/* El golpe (dos datos de daño) y la salida (cortar la sentada). Todo con fuente. */}
-        <div className="mt-8 grid gap-6 sm:grid-cols-3 sm:gap-8">
+        {/* Datos con tono "mirá esto, algo podemos hacer": contexto, impacto y salida. Todo con fuente. */}
+        <p className="mt-10 text-[11px] uppercase tracking-[0.2em] text-gris-3">Tres datos que quizás no sabías</p>
+        <div className="mt-4 grid gap-6 sm:grid-cols-3 sm:gap-8">
           {[
+            {
+              n: "3/4",
+              t: "de la jornada laboral la pasamos sentados, y casi nunca lo notamos.",
+              f: "NIHR, 2022",
+              id: "nihr",
+              href: "https://evidence.nihr.ac.uk/alert/intervention-helped-office-workers-to-spend-less-time-sitting/",
+            },
             {
               n: "+91%",
               t: "de riesgo de diabetes tipo 2 en quienes más tiempo pasan sentados.",
@@ -207,15 +215,8 @@ export function PaginaUnica() {
               href: "https://pubmed.ncbi.nlm.nih.gov/25599350/",
             },
             {
-              n: "+34%",
-              t: "de riesgo de muerte prematura sentándose 10 horas por día, aun teniendo en cuenta el ejercicio.",
-              f: "PLOS ONE, 2013 · casi 600.000 personas",
-              id: "chau",
-              href: "https://doi.org/10.1371/journal.pone.0080000",
-            },
-            {
               n: "30 min",
-              t: "Quienes cortaban la sentada antes de la media hora tuvieron el menor riesgo.",
+              t: "Cortar la sentada antes de la media hora se asoció con el menor riesgo. Ahí está la clave.",
               f: "Annals of Internal Medicine, 2017",
               id: "diaz",
               href: "https://pubmed.ncbi.nlm.nih.gov/28892811/",
