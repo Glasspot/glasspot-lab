@@ -78,6 +78,11 @@ export type Product = {
   /** Mostrar títulos sobre las imágenes del carrusel. */
   usosConTitulo: boolean;
   /**
+   * Uso que se aplica directo en la primera imagen con IA (ahorra una generación: es el uso principal).
+   * Debe ser un id de `usos`. En el carrusel aparece como "ya aplicado".
+   */
+  usoInicial?: string;
+  /**
    * Precios de lanzamiento para el test A/B (cada visitante ve uno al azar).
    * Vacío = no se muestra precio.
    */
@@ -211,6 +216,8 @@ export const products: Product[] = [
       },
     ],
     usosConTitulo: true,
+    // 08/12/2026 (Martín): la primera imagen ya sale con la persona trabajando de pie.
+    usoInicial: "de-pie",
     // Test A/B de precio de preventa (Martín, 15/11/2026): un precio al azar por sesión.
     // Respeta la política: el precio de Mercado Libre ($180.000) es el techo.
     // 07/12/2026: precio "preciso" (no redondo ni terminado en 9) para que se lea calculado, no inventado.

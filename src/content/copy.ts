@@ -141,6 +141,8 @@ export const copy = {
   usos: {
     // SUGERIDO
     titulo: "Más formas de usarlo",
+    // 08/12/2026: cuando la primera imagen ya trae un uso aplicado
+    subtituloAplicado: "Tu imagen ya muestra cómo trabajar de pie. Probá los otros usos en tu ventana.",
     // SUGERIDO
     verEnMiEspacio: "Ver este uso en mi espacio",
     // SUGERIDO

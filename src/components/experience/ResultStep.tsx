@@ -75,13 +75,22 @@ export function ResultStep({
     }
   }
 
-  const estados = Object.fromEntries(Object.entries(usos).map(([k, v]) => [k, v.estado]));
+  const usoInicial = product.usos.find((u) => u.id === product.usoInicial);
+  const estados: Record<string, UsoEstado> = {
+    ...Object.fromEntries(Object.entries(usos).map(([k, v]) => [k, v.estado])),
+    ...(usoInicial ? { [usoInicial.id]: "aplicado" as const } : {}),
+  };
   const generados = Object.values(usos);
 
   return (
     <section className="aparecer">
       {/* Imagen personalizada */}
       <figure>
+        {usoInicial && (
+          <p className="mb-2 text-xs uppercase tracking-[0.16em] text-gris-3">
+            {copy.usos.enTuEspacio} · {usoInicial.titulo}
+          </p>
+        )}
         <div className="relative rounded-2xl overflow-hidden border border-gris-1 bg-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -92,7 +101,7 @@ export function ResultStep({
           {result.esPrueba && <ProvisionalTag forzar className="absolute top-3 left-3">Resultado de prueba</ProvisionalTag>}
         </div>
         <figcaption className="mt-2 text-xs text-gris-3 leading-relaxed">{copy.resultado.aviso}</figcaption>
-        <ShareResult product={product} imageUrl={result.imageUrl} />
+        <ShareResult product={product} imageUrl={result.imageUrl} uso={usoInicial?.id} />
       </figure>
 
       {/* Pregunta de percepción: justo después del "wow" */}
@@ -154,7 +163,12 @@ export function ResultStep({
 
       {/* Carrusel de usos */}
       {product.usos.length > 0 && (
-        <UsageCarousel product={product} estados={estados} onVerEnMiEspacio={verEnMiEspacio} />
+        <UsageCarousel
+          product={product}
+          estados={estados}
+          onVerEnMiEspacio={verEnMiEspacio}
+          subtitulo={usoInicial ? copy.usos.subtituloAplicado : undefined}
+        />
       )}
 
       {/* Usos generados en el espacio del visitante */}

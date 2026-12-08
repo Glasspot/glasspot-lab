@@ -63,6 +63,7 @@ export function ProcessingStep({
         photoWidth: photo.width,
         photoHeight: photo.height,
         product,
+        escenario: product.usoInicial,
         sessionId: getSessionId(),
         signal: controller.signal,
       })

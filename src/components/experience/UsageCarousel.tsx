@@ -5,7 +5,7 @@ import { copy } from "@/content/copy";
 import type { Product, UsoProducto } from "@/content/products";
 import { track } from "@/lib/analytics";
 
-export type UsoEstado = "idle" | "cargando" | "listo" | "error";
+export type UsoEstado = "idle" | "cargando" | "listo" | "error" | "aplicado";
 
 /**
  * Carrusel de usos estilo Instagram (scroll horizontal con "snap", sin librerías).
@@ -15,10 +15,12 @@ export function UsageCarousel({
   product,
   estados,
   onVerEnMiEspacio,
+  subtitulo,
 }: {
   product: Product;
   estados: Record<string, UsoEstado>;
   onVerEnMiEspacio: (uso: UsoProducto) => void;
+  subtitulo?: string;
 }) {
   const vistos = useRef(new Set<string>());
   const pista = useRef<HTMLDivElement>(null);
@@ -53,7 +55,10 @@ export function UsageCarousel({
   return (
     <section className="mt-10" aria-label={copy.usos.titulo}>
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-lg font-medium">{copy.usos.titulo}</h2>
+        <div>
+          <h2 className="text-lg font-medium">{copy.usos.titulo}</h2>
+          {subtitulo && <p className="mt-1 text-sm text-gris-4">{subtitulo}</p>}
+        </div>
         <div className="hidden [@media(hover:hover)]:flex gap-2">
           <button
             type="button"
@@ -105,11 +110,21 @@ export function UsageCarousel({
               <div className="p-3">
                 <button
                   type="button"
-                  disabled={estado === "cargando" || estado === "listo"}
+                  disabled={estado === "cargando" || estado === "listo" || estado === "aplicado"}
                   onClick={() => onVerEnMiEspacio(uso)}
-                  className="w-full min-h-11 rounded-full border border-tinta text-[14px] font-medium hover:bg-gris-1 disabled:opacity-50"
+                  className={`w-full min-h-11 rounded-full border text-[14px] font-medium ${
+                    estado === "aplicado"
+                      ? "border-tinta bg-tinta text-papel"
+                      : "border-tinta hover:bg-gris-1 disabled:opacity-50"
+                  }`}
                 >
-                  {estado === "cargando" ? "Preparando…" : estado === "listo" ? "Listo ↓" : copy.usos.verEnMiEspacio}
+                  {estado === "aplicado"
+                    ? "✓ Aplicado en tu imagen"
+                    : estado === "cargando"
+                      ? "Preparando…"
+                      : estado === "listo"
+                        ? "Listo ↓"
+                        : copy.usos.verEnMiEspacio}
                 </button>
               </div>
             </article>
