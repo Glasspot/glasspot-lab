@@ -103,6 +103,18 @@ export function getSessionId(): string {
   return memorySessionId;
 }
 
+/**
+ * Código corto y estable de quien comparte (6 caracteres, derivado de la sesión).
+ * Va en el link corto (glasspot.com.ar/c/<código>) y en el evento de compartir,
+ * así el panel sabe quién trajo a quién sin guardar datos personales en el link.
+ */
+export function getCodigoRef(): string {
+  const s = getSessionId();
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return h.toString(36).padStart(6, "0").slice(-6);
+}
+
 /** Guarda los parámetros UTM de la primera página visitada en la sesión. */
 export function getCampaign(): Record<string, string> {
   if (memoryCampaign) return memoryCampaign;

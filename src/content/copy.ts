@@ -113,7 +113,7 @@ export const copy = {
   compartir: {
     boton: "Mandáselo a ese que vive atornillado a la silla",
     // {producto} se reemplaza por el nombre del producto en minúsculas
-    texto: "Me acordé de vos 👀 Un {producto} para trabajar un rato de pie.",
+    texto: "Vos, que vivís atornillado a la silla 👀 Mirá cómo quedó mi ventana… ¿te animás a ver cómo quedaría la tuya?",
     preparando: "Preparando imagen…",
     descargada: "Listo: la imagen se descargó.",
     copiado: "Link copiado. Mantené apretada la imagen para guardarla.",

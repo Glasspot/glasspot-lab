@@ -29,6 +29,7 @@ const PASOS_DIRECTO: { id: string; nombre: string }[] = [
 ];
 
 type FilaEmbudo = { producto: string; paso: string; sesiones: number };
+type Referido = { codigo: string; via: string; autor: string; visitas: number; resultados: number; reservas: number };
 type Campania = { campania: string; anuncio: string; visitas: number; resultados: number; reservas: number };
 type Diario = { dia: string; visitas: number; resultados: number; reservas: number };
 type Ia = { producto: string; escenario: string; ok: number; fallidas: number; intentos: number; segundos_prom: number | null };
@@ -84,6 +85,9 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
 
   const rango: Rango = sp.rango && sp.rango in RANGOS ? (sp.rango as Rango) : "7";
   const desde = desdeIso(rango);
+
+  // Recomendaciones: aparte, para que el panel no falle si la función todavía no existe en la base.
+  const referidos = await dbRpc<Referido>("panel_referidos", { desde }).catch(() => [] as Referido[]);
 
   let datos;
   try {
@@ -183,6 +187,16 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
         <Tabla
           columnas={["Campaña", "Anuncio", "Visitantes", "Resultados IA", "Reservas", "Conversión"]}
           filas={campanias.map((c) => [c.campania, c.anuncio, c.visitas, c.resultados, c.reservas, pct(Number(c.reservas), Number(c.visitas))])}
+        />
+      </Seccion>
+
+      <Seccion
+        titulo="Recomendaciones"
+        nota="Personas que llegaron por un link compartido: desde el resultado de la IA (compartir) o desde la reserva confirmada (invitar)."
+      >
+        <Tabla
+          columnas={["Compartió", "Desde", "Código", "Visitantes", "Resultados IA", "Reservas"]}
+          filas={referidos.map((r) => [r.autor, r.via === "invitar" ? "Reserva confirmada" : "Resultado de la IA", r.codigo, r.visitas, r.resultados, r.reservas])}
         />
       </Seccion>
 

@@ -162,3 +162,35 @@ grant execute on function public.panel_ia(timestamptz) to service_role;
 grant execute on function public.panel_respuestas(timestamptz) to service_role;
 
 notify pgrst, 'reload schema';
+
+-- ───────────── Recomendaciones (08/12/2026) ─────────────
+-- Quién trajo a quién: visitas, resultados y reservas que llegaron por un link corto
+-- (/c/<código> desde el resultado de la IA, /i/<código> desde la reserva confirmada).
+-- El autor sale del evento result_shared con props.ref = código; si reservó, se muestra su nombre/email.
+create or replace function public.panel_referidos(desde timestamptz)
+returns table (codigo text, via text, autor text, visitas bigint, resultados bigint, reservas bigint)
+language sql stable security definer set search_path = public as $$
+  with llegadas as (
+    select utm_term as codigo, utm_campaign as via,
+      count(distinct sesion) filter (where nombre = 'page_view') as visitas,
+      count(distinct sesion) filter (where nombre = 'image_generation_completed') as resultados,
+      count(distinct sesion) filter (where nombre = 'reservation_submitted') as reservas
+    from eventos
+    where creado >= desde and utm_source = 'compartido' and utm_term is not null
+    group by 1, 2
+  ), autores as (
+    select distinct on (props->>'ref') props->>'ref' as codigo, sesion
+    from eventos where nombre = 'result_shared' and props ? 'ref'
+    order by props->>'ref', creado
+  )
+  select l.codigo, l.via,
+    coalesce(
+      (select coalesce(c.nombre, c.email, c.telefono) from contactos c
+        where c.sesion = a.sesion and c.tipo = 'reserva' order by c.creado limit 1),
+      case when a.sesion is null then 'Desconocido' else 'Visitante (sin reserva)' end),
+    l.visitas, l.resultados, l.reservas
+  from llegadas l left join autores a on a.codigo = l.codigo
+  order by l.visitas desc, l.reservas desc
+$$;
+revoke all on function public.panel_referidos(timestamptz) from public, anon, authenticated;
+grant execute on function public.panel_referidos(timestamptz) to service_role;

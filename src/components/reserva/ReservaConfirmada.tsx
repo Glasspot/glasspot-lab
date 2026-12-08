@@ -3,20 +3,21 @@
 import { copy } from "@/content/copy";
 import { formatPrice, type Product } from "@/content/products";
 import type { ResultadoReserva } from "@/lib/reservas";
-import { getSessionId, track } from "@/lib/analytics";
+import { getCodigoRef, track } from "@/lib/analytics";
 import { ButtonLink } from "@/components/Button";
 
 /** Invitar a alguien más: menú de compartir del teléfono o, si no existe, copia el link. */
 async function compartirSitio(slug: string) {
-  const url = `${window.location.origin}/?utm_source=compartido&utm_medium=usuario&utm_campaign=invitar&ref=${getSessionId().slice(0, 8)}`;
+  const ref = getCodigoRef();
+  const url = `${window.location.origin}/i/${ref}`;
   const text = copy.parteDelLab.textoCompartir;
   try {
     if (navigator.share) {
       await navigator.share({ text: `${text}\n${url}` });
-      track("result_shared", { product: slug, usage: "invitar", method: "share" });
+      track("result_shared", { product: slug, usage: "invitar", method: "share", ref });
     } else {
       await navigator.clipboard.writeText(`${text} ${url}`);
-      track("result_shared", { product: slug, usage: "invitar", method: "link_copiado" });
+      track("result_shared", { product: slug, usage: "invitar", method: "link_copiado", ref });
       alert("Link copiado.");
     }
   } catch {}

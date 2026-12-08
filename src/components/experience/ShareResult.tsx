@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { copy } from "@/content/copy";
 import type { Product } from "@/content/products";
-import { getSessionId, track } from "@/lib/analytics";
+import { getCodigoRef, track } from "@/lib/analytics";
 
 /**
  * Botón para compartir la imagen generada.
@@ -21,10 +21,11 @@ export function ShareResult({ product, imageUrl, uso }: { product: Product; imag
     if (estado === "preparando") return;
     setEstado("preparando");
     setAviso(null);
-    const ref = getSessionId().slice(0, 8);
-    const link = `${window.location.origin}/?utm_source=compartido&utm_medium=usuario&utm_campaign=compartir&utm_content=${product.slug}&ref=${ref}`;
+    const ref = getCodigoRef();
+    // Link corto: /c/<código> redirige a la tarjeta de la IA con los utm (ver src/app/c/[codigo]/route.ts)
+    const link = `${window.location.origin}/c/${ref}`;
     const texto = copy.compartir.texto.replace("{producto}", product.nombre.toLowerCase());
-    const base = { product: product.slug, usage: uso ?? "principal" };
+    const base = { product: product.slug, usage: uso ?? "principal", ref };
 
     try {
       const blob = await conMarca(imageUrl);
