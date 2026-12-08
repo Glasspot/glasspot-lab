@@ -96,7 +96,7 @@ const PREGUNTAS: Pregunta[] = [
       <ul className="space-y-2">
         <li>
           +91% de riesgo de diabetes tipo 2 en quienes más tiempo pasan sentados, independientemente de la actividad
-          física (revisión de 47 estudios).{" "}
+          física, y +24% de mortalidad por cualquier causa (revisión de 47 estudios).{" "}
           <Fuente id="biswas" href="https://pubmed.ncbi.nlm.nih.gov/25599350/">
             Annals of Internal Medicine, 2015
           </Fuente>
@@ -209,7 +209,7 @@ export function PaginaUnica() {
             },
             {
               n: "+91%",
-              t: "de riesgo de diabetes tipo 2 en quienes más tiempo pasan sentados.",
+              t: "de riesgo de diabetes tipo 2 en quienes más tiempo pasan sentados. Y un 24% más de riesgo de muerte prematura.",
               f: "Annals of Internal Medicine, 2015 · 47 estudios",
               id: "biswas",
               href: "https://pubmed.ncbi.nlm.nih.gov/25599350/",
