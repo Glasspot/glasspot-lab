@@ -96,6 +96,7 @@ export async function POST(req: Request) {
     uso_experiencia: typeof d.usoExperiencia === "boolean" ? d.usoExperiencia : null,
     consentimiento_producto: true,
     consentimiento_promociones: d.consentimientoPromociones === true,
+    tamano: d.tamano === "actual" || d.tamano === "mas_grande" ? d.tamano : null,
     version_consentimiento: texto(d.versionConsentimiento, 40),
     ...Object.fromEntries(UTM.map((k) => [k, texto(origen[k], 100)])),
     dispositivo,

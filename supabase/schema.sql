@@ -53,6 +53,8 @@ create table if not exists public.contactos (
 -- Migración 07/12/2026 (si la tabla ya existía):
 alter table public.contactos add column if not exists numero_reserva integer;
 alter table public.contactos add column if not exists precio_lista integer;
+-- Migración 10/12/2026: validación de tamaños ("actual" | "mas_grande")
+alter table public.contactos add column if not exists tamano text;
 create index if not exists contactos_creado_idx on public.contactos (creado);
 
 alter table public.eventos enable row level security;

@@ -88,6 +88,12 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
 
   // Recomendaciones: aparte, para que el panel no falle si la función todavía no existe en la base.
   const referidos = await dbRpc<Referido>("panel_referidos", { desde }).catch(() => [] as Referido[]);
+  // Validación de tamaños: respuestas de la pregunta opcional del formulario de reserva
+  const tamanos = await dbSelect<{ tamano: string | null }>(
+    "contactos",
+    `select=tamano&tipo=eq.reserva&creado=gte.${encodeURIComponent(desde)}`,
+  ).catch(() => [] as { tamano: string | null }[]);
+  const cuenta = (v: string | null) => tamanos.filter((t) => t.tamano === v).length;
 
   let datos;
   try {
@@ -210,6 +216,17 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
             fecha(c.creado), c.tipo, nombreProducto(c.producto), c.nombre ?? "", c.email ?? "", c.telefono ?? "",
             c.precio ? `$ ${c.precio.toLocaleString("es-AR")}` : "", c.recorrido ?? "", c.utm_campaign ?? "", c.dispositivo ?? "",
           ])}
+        />
+      </Seccion>
+
+      <Seccion titulo="Tamaño preferido" nota="Pregunta opcional del formulario de reserva: ¿lo necesitarías más grande?">
+        <Tabla
+          columnas={["Respuesta", "Reservas"]}
+          filas={[
+            ["Así me sirve", cuenta("actual")],
+            ["Más grande (15\" o mouse)", cuenta("mas_grande")],
+            ["Sin responder", cuenta(null)],
+          ]}
         />
       </Seccion>
 

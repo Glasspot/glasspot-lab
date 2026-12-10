@@ -11,6 +11,7 @@ import { VideoReal } from "./VideoReal";
 import { ReservaInline } from "./ReservaInline";
 import { CtaFija } from "./CtaFija";
 import { TituloReserva } from "./TituloReserva";
+import { Comparativa } from "./Comparativa";
 import { TextoReserva } from "./TextoReserva";
 import { Preguntas, type Pregunta } from "./Preguntas";
 import { Fuente } from "./Fuente";
@@ -63,8 +64,12 @@ const PREGUNTAS: Pregunta[] = [
     r: "En un vidrio liso, limpio y sin polvo ni grasa, donde apoyen completos el escritorio y sus ventosas (unos 40 cm de ancho). También en azulejo, porcelanato, mármol o metal liso. Antes del lanzamiento vamos a publicar qué tipos de vidrio recomendamos. Si querés comprobarlo, probalo con la foto de tu ventana o con la realidad aumentada.",
   },
   {
+    p: "¿Me entra la notebook? ¿Y el mouse?",
+    r: "El modelo actual está pensado para una notebook. Estamos desarrollando tamaños más grandes, para pantallas de 15\" o para sumar el mouse. Si lo necesitás más grande, contanos cuando reserves.",
+  },
+  {
     p: "¿Cuánto peso aguanta?",
-    r: "Lo estamos ensayando. Está pensado para una notebook y apoyar las manos mientras trabajás. Vamos a publicar la carga validada antes de lanzarlo: preferimos no prometer un número que todavía no comprobamos.",
+    r: "Mucho más de lo que necesitás. En nuestros ensayos propios lo mantuvimos cargado con 20 kg durante períodos prolongados, con sol directo y cambios de temperatura, sin problemas. Y en la prueba de carga máxima superó los 40 kg sin soltarse. Para comparar: una notebook pesa entre 1,5 y 2,5 kg. Igual, como somos ingenieros, no nos alcanza con nuestras pruebas: lo vamos a certificar en un laboratorio externo (estamos evaluando la UNC y el INTI) para publicar un valor respaldado antes del lanzamiento. Está pensado para tu notebook y para apoyar las manos, no para sentarse ni subirse.",
   },
   {
     p: "¿Se puede caer?",
@@ -377,6 +382,11 @@ export function PaginaUnica() {
       </Seccion>
 
       {/* 06 · RESERVA */}
+      {/* POR QUÉ GLASSPOT — pilar fundacional: comparación honesta con los escritorios elevables */}
+      <Seccion id="comparativa" etiqueta="Por qué glasspot" className="mx-auto max-w-3xl px-5 pt-24 sm:pt-32">
+        <Comparativa />
+      </Seccion>
+
       <Seccion id="reserva" etiqueta="Reservá tu precio" className="mx-auto max-w-xl px-5 pt-24 sm:pt-32">
         <TituloReserva />
         <div className="mt-7">

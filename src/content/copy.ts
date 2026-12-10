@@ -194,6 +194,12 @@ export const copy = {
     // 08/12/2026: redactadas como beneficio, para que se entiendan de un vistazo
     consentimientoProducto: "Quiero que me avisen cuando salga a la venta para comprarlo al precio que reservé.",
     consentimientoPromociones: "También quiero enterarme de futuros productos de Glasspot.",
+    // 10/12/2026: validación de tamaños sin dar medidas
+    tamano: {
+      pregunta: "¿Lo necesitarías más grande?",
+      actual: "Así me sirve",
+      masGrande: "Más grande (notebook de 15\" o mouse)",
+    },
     boton: "Confirmar mi reserva",
     aclaracion:
       "Reserva gratuita. No garantiza disponibilidad ni fecha de entrega. Si lanzamos el producto, te avisamos y respetamos este precio durante el plazo indicado. Una reserva por persona.",

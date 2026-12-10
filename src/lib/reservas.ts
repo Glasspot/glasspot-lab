@@ -21,6 +21,8 @@ export type ReservaRegistro = {
   telefono?: string;
   consentimientoProducto: boolean;
   consentimientoPromociones: boolean;
+  /** Validación de tamaños (10/12/2026): "actual" | "mas_grande" | sin responder */
+  tamano?: "actual" | "mas_grande";
   versionConsentimiento: string;
   fecha: string; // ISO
   origen: Record<string, string>; // UTM de la campaña, si los hay

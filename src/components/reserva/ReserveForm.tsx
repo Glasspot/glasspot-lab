@@ -36,6 +36,7 @@ export function ReserveForm({
   const [telefono, setTelefono] = useState("");
   const [consProducto, setConsProducto] = useState(false);
   const [consPromos, setConsPromos] = useState(false);
+  const [tamano, setTamano] = useState<"actual" | "mas_grande" | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
   const started = useRef(false);
@@ -76,6 +77,7 @@ export function ReserveForm({
         telefono: tel || undefined,
         consentimientoProducto: consProducto,
         consentimientoPromociones: consPromos,
+        tamano,
       }),
     );
     setEnviando(false);
@@ -130,6 +132,33 @@ export function ReserveForm({
             onChange={(e) => { setTelefono(e.target.value); if (error) setError(null); }} className={input} />
           <p className="mt-2 text-xs text-gris-3">{t.ayudaContacto}</p>
         </div>
+
+        {/* Validación de tamaños: una sola pregunta opcional, de un toque */}
+        <fieldset>
+          <legend className="text-sm text-tinta">
+            {t.tamano.pregunta} <span className="text-gris-3">{t.opcional}</span>
+          </legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {(
+              [
+                ["actual", t.tamano.actual],
+                ["mas_grande", t.tamano.masGrande],
+              ] as const
+            ).map(([v, etiqueta]) => (
+              <button
+                key={v}
+                type="button"
+                aria-pressed={tamano === v}
+                onClick={() => setTamano(tamano === v ? undefined : v)}
+                className={`min-h-10 rounded-full border px-4 text-sm transition-colors ${
+                  tamano === v ? "border-tinta bg-tinta text-papel" : "border-gris-2 bg-white text-tinta hover:border-tinta"
+                }`}
+              >
+                {etiqueta}
+              </button>
+            ))}
+          </div>
+        </fieldset>
 
         <label className="flex items-start gap-3 text-sm text-gris-4 cursor-pointer">
           <input type="checkbox" checked={consProducto}
