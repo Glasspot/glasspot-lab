@@ -1,6 +1,5 @@
 import { getProduct, type Product } from "@/content/products";
 import { PageViewTracker } from "@/components/PageViewTracker";
-import { Viewer3D } from "@/components/Viewer3D";
 import { Seccion } from "./Seccion";
 import { HeroVivo } from "./HeroVivo";
 import { BotonIr } from "./BotonIr";
@@ -12,6 +11,7 @@ import { ReservaInline } from "./ReservaInline";
 import { CtaFija } from "./CtaFija";
 import { TituloReserva } from "./TituloReserva";
 import { Comparativa } from "./Comparativa";
+import { Ver3D } from "./Ver3D";
 import { TextoReserva } from "./TextoReserva";
 import { Preguntas, type Pregunta } from "./Preguntas";
 import { Fuente } from "./Fuente";
@@ -183,11 +183,14 @@ export function PaginaUnica() {
               plegás, cerrás la cortina y no ocupa lugar.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <BotonIr a="complemento">Ver cómo funciona</BotonIr>
-              <BotonIr a="reserva" variante="secundario" evento="price_direct_clicked">
+              <BotonIr a="reserva" evento="price_direct_clicked">
                 <TextoReserva />
               </BotonIr>
+              <BotonIr a="producto" variante="secundario">
+                Ver cómo funciona
+              </BotonIr>
             </div>
+            <p className="mt-2 text-[13px] text-gris-3">Sin pagar ahora. Sin compromiso de compra.</p>
             <div className="mt-5">
               <BotonIr a="probar" variante="texto">
                 O mirá cómo queda en tu ventana, con IA →
@@ -196,6 +199,68 @@ export function PaginaUnica() {
           </div>
           <HeroVivo />
         </div>
+      </Seccion>
+
+      {/* 02 · EL PRODUCTO, EN LA VIDA REAL (demostración temprana + seguridad) */}
+      <Seccion id="producto" etiqueta="El escritorio de ventana" className="mx-auto max-w-3xl px-5 pt-24 sm:pt-32">
+        <Etiqueta>El escritorio de ventana</Etiqueta>
+        <Titulo>
+          Aparece cuando lo necesitás.
+          <br />
+          Desaparece cuando no.
+        </Titulo>
+        <p className="mt-4 text-[17px] leading-relaxed text-gris-4">
+          Vive fijo en el vidrio de tu ventana. Lo abrís, apoyás la notebook y trabajás de pie. Cuando terminás, lo
+          plegás contra el vidrio y bajás la cortina como siempre.
+        </p>
+        <ul className="mt-5 flex flex-wrap gap-2 text-sm">
+          {["Sin perforar", "Sin ocupar lugar", "Sin desmontarlo"].map((x) => (
+            <li key={x} className="rounded-full border border-gris-2 px-3 py-1.5">
+              {x}
+            </li>
+          ))}
+        </ul>
+        {/* Los dos videos reales, lado a lado: la prueba de que existe y cómo se pliega */}
+        <figure className="mt-8 sm:mx-auto sm:max-w-xl">
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              { id: "ventana", t: "Así se usa" },
+              { id: "plegado", t: "Así se pliega" },
+            ].map(({ id, t }) => (
+              <div key={id}>
+                <VideoReal
+                  id={id}
+                  src={`/productos/escritorio/real/video-${id}.mp4`}
+                  poster={`/productos/escritorio/real/video-${id}.jpg`}
+                  alt={`Video real del prototipo: ${t.toLowerCase()}`}
+                  className="aspect-[9/16]"
+                />
+                <p className="mt-2 text-[13px] text-gris-4">{t}</p>
+              </div>
+            ))}
+          </div>
+          <figcaption className="mt-3 flex items-center justify-between border-t border-gris-1 pt-3 text-sm text-gris-3">
+            <span>Prototipo real, en uso.</span>
+            <PrototipoReal />
+          </figcaption>
+        </figure>
+        {/* Seguridad y compatibilidad, con datos reales (ver "¿Cuánto peso aguanta?" en preguntas) */}
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            ["Más de 40 kg", "en nuestra prueba de carga máxima. Una notebook pesa unos 2 kg."],
+            ["Para tu notebook", "Tamaños más grandes, en desarrollo."],
+            ["Vidrio liso", "Sin perforar. Se fija con ventosas de vacío."],
+            ["1 año de garantía", "Y 30 días para devolverlo sin cargo."],
+          ].map(([t, d]) => (
+            <li key={t} className="rounded-2xl border border-gris-1 bg-white p-4">
+              <p className="text-[15px] font-medium text-tinta">{t}</p>
+              <p className="mt-1 text-[13px] leading-snug text-gris-4">{d}</p>
+            </li>
+          ))}
+        </ul>
+        <a href="#preguntas" className="mt-4 inline-block text-sm text-gris-4 underline underline-offset-4">
+          Más sobre seguridad y compatibilidad →
+        </a>
       </Seccion>
 
       {/* 02 · TUS HORAS SENTADO — sigue a la pregunta del título */}
@@ -283,8 +348,8 @@ export function PaginaUnica() {
           Cambiá tu rutina.
         </Titulo>
         <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-gris-4">
-          Glasspot no reemplaza tu escritorio: le suma un hábito, la{" "}
-          <strong className="font-medium text-tinta">pausa activa</strong>. Con una diferencia:{" "}
+          Glasspot no reemplaza tu escritorio: le suma un hábito,{" "}
+          <strong className="font-medium text-tinta">cortar la sentada cada tanto</strong>. Con una diferencia:{" "}
           <strong className="font-medium text-tinta">te levantás de la silla, no de tu trabajo</strong>.
         </p>
         <Pasos
@@ -311,7 +376,7 @@ export function PaginaUnica() {
         />
         <div className="mt-10 rounded-3xl border border-gris-1 cuadricula p-6 sm:p-8">
           <p className="max-w-2xl text-lg sm:text-xl font-light leading-snug">
-            Queremos que la pausa activa sea un hábito al alcance de cualquiera.
+            Queremos que trabajar un rato de pie sea un hábito al alcance de cualquiera.
           </p>
           <ul className="mt-4 flex flex-wrap gap-2 text-sm">
             {["Sin grandes gastos", "Sin necesitar más espacio", "Sin cambiar tus muebles"].map((x) => (
@@ -325,63 +390,17 @@ export function PaginaUnica() {
       </Seccion>
 
       {/* 05 · EL PRODUCTO */}
-      <Seccion id="producto" etiqueta="El escritorio de ventana" className="mx-auto max-w-3xl px-5 pt-24 sm:pt-32">
-        <Etiqueta>El escritorio de ventana</Etiqueta>
-        <Titulo>
-          Aparece cuando lo necesitás.
-          <br />
-          Desaparece cuando no.
-        </Titulo>
-        <p className="mt-4 text-[17px] leading-relaxed text-gris-4">
-          Vive fijo en el vidrio de tu ventana. Lo abrís, apoyás la notebook y trabajás de pie. Cuando terminás, lo
-          plegás contra el vidrio y bajás la cortina como siempre.
-        </p>
-        <ul className="mt-5 flex flex-wrap gap-2 text-sm">
-          {["Sin perforar", "Sin ocupar lugar", "Sin desmontarlo"].map((x) => (
-            <li key={x} className="rounded-full border border-gris-2 px-3 py-1.5">
-              {x}
-            </li>
-          ))}
-        </ul>
-        {/* Los dos videos reales, lado a lado: la prueba de que existe y cómo se pliega */}
-        <figure className="mt-8 sm:mx-auto sm:max-w-xl">
-          <div className="grid grid-cols-2 gap-3">
-            {[
-              { id: "ventana", t: "Así se usa" },
-              { id: "plegado", t: "Así se pliega" },
-            ].map(({ id, t }) => (
-              <div key={id}>
-                <VideoReal
-                  id={id}
-                  src={`/productos/escritorio/real/video-${id}.mp4`}
-                  poster={`/productos/escritorio/real/video-${id}.jpg`}
-                  alt={`Video real del prototipo: ${t.toLowerCase()}`}
-                  className="aspect-[9/16]"
-                />
-                <p className="mt-2 text-[13px] text-gris-4">{t}</p>
-              </div>
-            ))}
-          </div>
-          <figcaption className="mt-3 flex items-center justify-between border-t border-gris-1 pt-3 text-sm text-gris-3">
-            <span>Prototipo real, en uso.</span>
-            <PrototipoReal />
-          </figcaption>
-        </figure>
-        <div id="probar" className="mt-10 scroll-mt-6">
+
+      {/* PROBALO: IA en tu ventana + 3D/AR a pedido */}
+      <Seccion id="probar-seccion" etiqueta="Probalo en tu ventana" className="mx-auto max-w-3xl px-5 pt-24 sm:pt-32">
+        <div id="probar" className="scroll-mt-6">
           <ProbarEnTuVentana />
         </div>
-        {product.modelo3d && (
-          <Viewer3D
-            src={product.modelo3d}
-            alt="Modelo 3D del escritorio de ventana"
-            product="escritorio"
-            orbita={product.orbita3d}
-            ar={product.ar}
-          />
-        )}
+        <div className="mt-6">
+          <Ver3D product={product} />
+        </div>
       </Seccion>
 
-      {/* 06 · RESERVA */}
       {/* POR QUÉ GLASSPOT — pilar fundacional: comparación honesta con los escritorios elevables */}
       <Seccion id="comparativa" etiqueta="Por qué glasspot" className="mx-auto max-w-3xl px-5 pt-24 sm:pt-32">
         <Comparativa />

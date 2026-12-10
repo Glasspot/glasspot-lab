@@ -45,6 +45,8 @@ export const EVENT_NAMES = [
   "micro_pause_completed",
   "faq_opened",
   "evidence_source_clicked",
+  "post_reserve_intent",
+  "post_reserve_objection",
 ] as const;
 
 export type EventName = (typeof EVENT_NAMES)[number];

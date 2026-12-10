@@ -3,6 +3,7 @@
 import { copy } from "@/content/copy";
 import { formatPrice, type Product } from "@/content/products";
 import type { ResultadoReserva } from "@/lib/reservas";
+import { EncuestaPostReserva } from "./EncuestaPostReserva";
 import { getCodigoRef, track } from "@/lib/analytics";
 import { ButtonLink } from "@/components/Button";
 
@@ -45,6 +46,7 @@ export function ReservaConfirmada({ product, resultado }: { product: Product; re
         </div>
       )}
       {resultado?.repetida && <p className="mt-4 text-sm text-gris-3">{t.repetida}</p>}
+      {!resultado?.repetida && <EncuestaPostReserva product={product.slug} />}
       <div className="mt-5 mx-auto max-w-md space-y-3 text-[15px] text-gris-4 leading-relaxed">
         {t.parrafos.map((p) => (
           <p key={p}>{p}</p>

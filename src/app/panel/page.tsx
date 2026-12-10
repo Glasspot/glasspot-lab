@@ -94,6 +94,13 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
     `select=tamano&tipo=eq.reserva&creado=gte.${encodeURIComponent(desde)}`,
   ).catch(() => [] as { tamano: string | null }[]);
   const cuenta = (v: string | null) => tamanos.filter((t) => t.tamano === v).length;
+  // Encuesta opcional después de reservar: intención de compra y objeción principal
+  const encuesta = await dbSelect<{ nombre: string; props: Record<string, string> }>(
+    "eventos",
+    `select=nombre,props&nombre=in.(post_reserve_intent,post_reserve_objection)&creado=gte.${encodeURIComponent(desde)}`,
+  ).catch(() => [] as { nombre: string; props: Record<string, string> }[]);
+  const encuestaCuenta = (evento: string, v: string) =>
+    encuesta.filter((e) => e.nombre === evento && e.props?.answer === v).length;
 
   let datos;
   try {
@@ -217,6 +224,34 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
             c.precio ? `$ ${c.precio.toLocaleString("es-AR")}` : "", c.recorrido ?? "", c.utm_campaign ?? "", c.dispositivo ?? "",
           ])}
         />
+      </Seccion>
+
+      <Seccion
+        titulo="Después de reservar"
+        nota="Encuesta opcional en la confirmación. Reservas calificadas = 'Sí' + 'Probablemente'."
+      >
+        <Tabla
+          columnas={["Si estuviera disponible hoy, ¿lo comprarías?", "Respuestas"]}
+          filas={[
+            ["Sí", encuestaCuenta("post_reserve_intent", "si")],
+            ["Probablemente", encuestaCuenta("post_reserve_intent", "probablemente")],
+            ["Depende", encuestaCuenta("post_reserve_intent", "depende")],
+            ["Solo curiosidad", encuestaCuenta("post_reserve_intent", "curiosidad")],
+          ]}
+        />
+        <div className="mt-6">
+          <Tabla
+            columnas={["¿Qué es lo que más te frena?", "Respuestas"]}
+            filas={[
+              ["Nada, me convence", encuestaCuenta("post_reserve_objection", "nada")],
+              ["La seguridad", encuestaCuenta("post_reserve_objection", "seguridad")],
+              ["El precio", encuestaCuenta("post_reserve_objection", "precio")],
+              ["Si entra en mi ventana", encuestaCuenta("post_reserve_objection", "compatibilidad")],
+              ["Si lo voy a usar", encuestaCuenta("post_reserve_objection", "utilidad")],
+              ["La entrega", encuestaCuenta("post_reserve_objection", "entrega")],
+            ]}
+          />
+        </div>
       </Seccion>
 
       <Seccion titulo="Tamaño preferido" nota="Pregunta opcional del formulario de reserva: ¿lo necesitarías más grande?">

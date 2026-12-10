@@ -16,6 +16,12 @@ const FILAS: { t: string; elevable: string; glasspot: (precio: string) => string
   { t: "Espacio", elevable: "Unos 120 × 60 cm de tu piso", glasspot: () => "Cero: queda en el vidrio" },
   { t: "Tu escritorio", elevable: "Lo reemplaza", glasspot: () => "Lo complementa" },
   { t: "Si te mudás", elevable: "Un mueble más para trasladar", glasspot: () => "Lo despegás y te lo llevás" },
+  // Honesto con lo que el elevable hace mejor (escritorio completo), con foco en lo de glasspot
+  {
+    t: "Ideal para",
+    elevable: "Armar un puesto completo que sube y baja",
+    glasspot: () => "Pararte un rato con tu notebook, sin gastar de más ni ocupar lugar",
+  },
 ];
 
 export function Comparativa() {

@@ -151,7 +151,7 @@ export const products: Product[] = [
       },
       {
         titulo: "Trabajá de pie",
-        texto: "Alterná sentado y parado: más pausas activas, menos sedentarismo.",
+        texto: "Alterná sentado y parado: cortás la sentada sin dejar de trabajar.",
         provisional: false,
       },
       {
