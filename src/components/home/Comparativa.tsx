@@ -6,10 +6,13 @@ import { usePreventa } from "@/lib/preventa";
 /**
  * Pilar fundacional (Martín, 10/12/2026): los escritorios elevables son una excelente solución;
  * glasspot democratiza trabajar de pie. Cuatro diferenciales: precio, espacio, complementariedad, portabilidad.
- * Precios de referencia: escritorios elevables eléctricos en Mercado Libre, relevados en dic-2026 (revisar).
+ * Precio de referencia: promedio de los 17 escritorios elevables eléctricos completos con +100 vendidos
+ * en Mercado Libre (búsqueda "escritorio elevable eléctrico", 10/12/2026): $330.996, mediana $324.780,
+ * rango $230.099–$530.000. Excluidos: tablas sueltas, estructuras sin tapa e importados. Revisar cada tanto.
  */
+const PROMEDIO_ELEVABLE = 331000;
 const FILAS: { t: string; elevable: string; glasspot: (precio: string) => string }[] = [
-  { t: "Precio", elevable: "De $240.000 a más de $800.000", glasspot: (p) => p },
+  { t: "Precio", elevable: "$331.000 en promedio", glasspot: (p) => p },
   { t: "Espacio", elevable: "Unos 120 × 60 cm de tu piso", glasspot: () => "Cero: queda en el vidrio" },
   { t: "Tu escritorio", elevable: "Lo reemplaza", glasspot: () => "Lo complementa" },
   { t: "Si te mudás", elevable: "Un mueble más para trasladar", glasspot: () => "Lo despegás y te lo llevás" },
@@ -19,6 +22,8 @@ export function Comparativa() {
   const product = getProduct("escritorio") as Product;
   const pv = usePreventa(product, product.precios[0]);
   const precio = formatPrice(pv.precio, product.moneda);
+  const proporcion = pv.precio / PROMEDIO_ELEVABLE;
+  const cierre = proporcion < 0.4 ? "Casi un tercio del precio." : "Menos de la mitad del precio.";
 
   return (
     <div>
@@ -56,10 +61,11 @@ export function Comparativa() {
       </div>
 
       <p className="mt-6 text-xl sm:text-2xl font-light leading-snug">
-        Menos de la mitad de precio. <strong className="font-medium">Cero espacio.</strong>
+        {cierre} <strong className="font-medium">Cero espacio.</strong>
       </p>
       <p className="mt-3 text-xs text-gris-3">
-        Precios de escritorios elevables eléctricos publicados en Mercado Libre, relevados en diciembre de 2026.
+        Promedio de los escritorios elevables eléctricos más vendidos en Mercado Libre (más de 100 ventas cada uno),
+        relevados en diciembre de 2026.
       </p>
     </div>
   );
