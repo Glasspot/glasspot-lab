@@ -22,6 +22,8 @@ export const metadata: Metadata = {
   // Evita que Safari (iPhone) convierta automáticamente teléfonos, emails y
   // direcciones en enlaces, lo que altera la página antes de que cargue React.
   formatDetection: { telephone: false, email: false, address: false, date: false },
+  // Verificación del dominio en Meta (portfolio comercial Glasspot).
+  other: { "facebook-domain-verification": "marrjyhv1qokgppvqqf5l06o8ikh2x" },
 };
 
 export const viewport: Viewport = {
