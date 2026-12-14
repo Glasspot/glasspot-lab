@@ -28,6 +28,14 @@ export default function PrivacyPage() {
           Registramos de forma anónima cómo se usa la web (qué pantallas se ven y qué botones se tocan)
           para mejorarla. Esos registros no incluyen tu correo ni tu teléfono.
         </p>
+        <h2 className="pt-2 text-base font-medium text-tinta">Publicidad y medición (Meta)</h2>
+        <p>
+          Usamos el píxel y la API de conversiones de Meta (Facebook e Instagram) para medir qué
+          anuncios llevan a la web y a una reserva. Meta puede guardar cookies propias en tu navegador.
+          Si reservás, le enviamos tu correo o teléfono solo en forma cifrada (hash), para asociar la
+          reserva al anuncio; nunca en texto legible. Podés limitar esto desde la configuración de
+          anuncios de tu cuenta de Meta o bloqueando cookies de terceros en tu navegador.
+        </p>
         <h2 className="pt-2 text-base font-medium text-tinta">Tus derechos</h2>
         <p>
           Podés pedirnos en cualquier momento que te demos de baja, o acceder, corregir o eliminar tus
